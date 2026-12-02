@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-11-25T06:45:11+00:00",
+  "generated_at": "2026-12-02T06:02:43+00:00",
   "shared_state_file": "/tmp/pif_data_repo/shared/state/provider_quota_daily.json",
   "provider_order": {
     "extract": [
@@ -64,15 +64,15 @@
   "task_failures": [
     {
       "task": "relevance_compact_review",
-      "at": "2026-11-25T05:16:41+00:00",
-      "failure_category": "rate_limited",
-      "error": "All configured LLM attempts failed (rate_limited): quota_exhausted",
+      "at": "2026-12-02T04:16:31+00:00",
+      "failure_category": "timeout",
+      "error": "All configured LLM attempts failed (timeout): quota_exhausted",
       "attempts": [
         {
           "task": "relevance_compact_review",
           "provider": "gemini",
           "model": "",
-          "at": "2026-11-25T05:15:00+00:00",
+          "at": "2026-12-02T04:14:48+00:00",
           "status": "skipped",
           "failure_category": "authentication_failed",
           "error": "authentication_failed"
@@ -81,7 +81,7 @@
           "task": "relevance_compact_review",
           "provider": "bigmodel",
           "model": "glm-5.3-flash",
-          "at": "2026-11-25T05:15:00+00:00",
+          "at": "2026-12-02T04:14:48+00:00",
           "status": "skipped",
           "failure_category": "model_cooldown",
           "error": "model is temporarily cooling down"
@@ -91,34 +91,29 @@
           "provider": "siliconflow",
           "model": "Qwen/Qwen3-8B",
           "retry_index": 0,
-          "at": "2026-11-25T05:15:00+00:00",
+          "at": "2026-12-02T04:14:48+00:00",
           "system_chars": 2207,
-          "prompt_chars": 15755,
+          "prompt_chars": 19550,
           "status": "failed",
           "failure_category": "timeout",
           "error_type": "RuntimeError",
           "error": "HTTP request failed: https://api.siliconflow.cn/v1/chat/completions: HTTPSConnectionPool(host='api.siliconflow.cn', port=443): Read timed out. (read timeout=90)",
-          "elapsed_ms": 90090
+          "elapsed_ms": 90036
         },
         {
           "task": "relevance_compact_review",
           "provider": "mistral",
-          "model": "mistral-small-latest",
-          "retry_index": 0,
-          "at": "2026-11-25T05:16:30+00:00",
-          "system_chars": 2207,
-          "prompt_chars": 15755,
-          "status": "failed",
-          "failure_category": "rate_limited",
-          "error_type": "RuntimeError",
-          "error": "HTTP request failed: https://api.mistral.ai/v1/chat/completions: HTTP status 429: retryable status 429; response={\"object\":\"error\",\"message\":\"Rate limit exceeded\",\"type\":\"rate_limited\",\"param\":null,\"code\":\"1300\",\"raw_status_code\":429}",
-          "elapsed_ms": 315
+          "model": "",
+          "at": "2026-12-02T04:16:18+00:00",
+          "status": "skipped",
+          "failure_category": "quota_exhausted",
+          "error": "quota_exhausted"
         },
         {
           "task": "relevance_compact_review",
           "provider": "deepseek",
           "model": "",
-          "at": "2026-11-25T05:16:30+00:00",
+          "at": "2026-12-02T04:16:18+00:00",
           "status": "skipped",
           "failure_category": "quota_exhausted",
           "error": "quota_exhausted"
@@ -128,20 +123,20 @@
           "provider": "openrouter",
           "model": "openrouter/free",
           "retry_index": 0,
-          "at": "2026-11-25T05:16:31+00:00",
+          "at": "2026-12-02T04:16:19+00:00",
           "system_chars": 2207,
-          "prompt_chars": 15755,
+          "prompt_chars": 19550,
           "status": "failed",
           "failure_category": "empty_response",
           "error_type": "LLMError",
-          "error": "openrouter returned empty content: {'id': 'gen-1795583791-4lRWaOOUTh7Iy3gBM4vz', 'object': 'chat.completion', 'created': 1795583791, 'model': 'nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free', 'provider': 'Nvidia', 'system_fingerprint': None, 'service_tier': None, 'choices': [{'index': 0, 'logprobs': None, 'finish_reason': 'length', 'native_finish_reason': 'length', 'message': {'role': 'assistant', 'content': None, 'refusal': None, 'reasoning': 'We need to decide for each record ID (r50 to r102) the decision code based on the contract.\\n\\nWe have target entities list includes Ebola virus, ebolavirus, Sudan virus, Bundibugyo virus, Taï Forest virus, Tai Forest virus, Zaire ebolavirus, Ebola virus disease, Ebola disease, Sudan virus disease, Ebola hemorrhagic fever.\\n\\nWe need to see if the record\\'s main subject is a target entity (A) with substantive evidence, or comparative/co-infect",
-          "elapsed_ms": 10297
+          "error": "openrouter returned empty content: {'id': 'gen-1796184979-RCUXpXCQKBsFCWfygpcQ', 'object': 'chat.completion', 'created': 1796184979, 'model': 'nvidia/nemotron-3.5-lightning:free', 'provider': 'Nvidia', 'system_fingerprint': None, 'service_tier': None, 'choices': [{'index': 0, 'logprobs': None, 'finish_reason': 'length', 'native_finish_reason': 'length', 'message': {'role': 'assistant', 'content': None, 'refusal': None, 'reasoning': 'Here\\'s a thinking process:\\n\\n1. **Understand User Input:**\\n - User provides a complex JSON task definition for biomedical relevance adjudication for Ebola viruses.\\n - The task is to evaluate records based on specific rules and assign decision codes A, C, S, B, N, or U.\\n - I need to output compact JSON with record IDs and their decision codes + short reason.\\n\\n2. **Analyze the Task Structure:**\\n - \"kind\": \"news\"\\n - \"scope\": profile_id \"ebola_viruses\", ",
+          "elapsed_ms": 12088
         },
         {
           "task": "relevance_compact_review",
           "provider": "groq",
           "model": "",
-          "at": "2026-11-25T05:16:41+00:00",
+          "at": "2026-12-02T04:16:31+00:00",
           "status": "skipped",
           "failure_category": "quota_exhausted",
           "error": "quota_exhausted"
@@ -150,11 +145,351 @@
       "context": {
         "kind": "news",
         "record_ids": [
+          "r0",
+          "r1",
+          "r2",
+          "r3",
+          "r4",
+          "r5",
+          "r6",
+          "r7",
+          "r8",
+          "r9",
+          "r10",
+          "r11",
+          "r12",
+          "r13",
+          "r14",
+          "r15",
+          "r16",
+          "r17",
+          "r18",
+          "r19",
+          "r20",
+          "r21",
+          "r22",
+          "r23",
+          "r24",
+          "r25",
+          "r26",
+          "r27",
+          "r28",
+          "r29",
+          "r30",
+          "r31",
+          "r32",
+          "r34",
+          "r35",
+          "r36",
+          "r37",
+          "r38",
+          "r39",
+          "r40",
+          "r41",
+          "r42",
+          "r43",
+          "r44",
+          "r46",
+          "r47",
+          "r48",
+          "r49",
           "r50",
           "r51",
           "r52",
           "r53",
-          "r54",
+          "r54"
+        ]
+      }
+    },
+    {
+      "task": "relevance_compact_review",
+      "at": "2026-12-02T04:16:43+00:00",
+      "failure_category": "rate_limited",
+      "error": "All configured LLM attempts failed (rate_limited): quota_exhausted",
+      "attempts": [
+        {
+          "task": "relevance_compact_review",
+          "provider": "gemini",
+          "model": "",
+          "at": "2026-12-02T04:16:31+00:00",
+          "status": "skipped",
+          "failure_category": "authentication_failed",
+          "error": "authentication_failed"
+        },
+        {
+          "task": "relevance_compact_review",
+          "provider": "bigmodel",
+          "model": "glm-5.3-flash",
+          "retry_index": 0,
+          "at": "2026-12-02T04:16:31+00:00",
+          "system_chars": 2207,
+          "prompt_chars": 12199,
+          "status": "failed",
+          "failure_category": "rate_limited",
+          "error_type": "RuntimeError",
+          "error": "HTTP request failed: https://open.bigmodel.cn/api/paas/v4/chat/completions: HTTP status 429: retryable status 429; response={\"error\":{\"code\":\"1113\",\"message\":\"Insufficient balance or no resource package. Please recharge.\"}}",
+          "elapsed_ms": 1008
+        },
+        {
+          "task": "relevance_compact_review",
+          "provider": "siliconflow",
+          "model": "",
+          "at": "2026-12-02T04:16:32+00:00",
+          "status": "skipped",
+          "failure_category": "cooldown",
+          "error": "timeout"
+        },
+        {
+          "task": "relevance_compact_review",
+          "provider": "mistral",
+          "model": "",
+          "at": "2026-12-02T04:16:32+00:00",
+          "status": "skipped",
+          "failure_category": "quota_exhausted",
+          "error": "quota_exhausted"
+        },
+        {
+          "task": "relevance_compact_review",
+          "provider": "deepseek",
+          "model": "",
+          "at": "2026-12-02T04:16:32+00:00",
+          "status": "skipped",
+          "failure_category": "quota_exhausted",
+          "error": "quota_exhausted"
+        },
+        {
+          "task": "relevance_compact_review",
+          "provider": "openrouter",
+          "model": "openrouter/free",
+          "retry_index": 0,
+          "at": "2026-12-02T04:16:32+00:00",
+          "system_chars": 2207,
+          "prompt_chars": 12199,
+          "status": "failed",
+          "failure_category": "empty_response",
+          "error_type": "LLMError",
+          "error": "openrouter returned empty content: {'id': 'gen-1796184992-rSNxsNIEcsRuVjDOTcP9', 'object': 'chat.completion', 'created': 1796184992, 'model': 'nvidia/nemotron-3.5-super-vl:free', 'provider': 'Nvidia', 'system_fingerprint': None, 'service_tier': None, 'choices': [{'index': 0, 'logprobs': None, 'finish_reason': 'length', 'native_finish_reason': 'length', 'message': {'role': 'assistant', 'content': None, 'refusal': None, 'reasoning': 'The user wants me to adjudicate biomedical relevance for records r0-r25 based on the Ebola viruses profile.\\n\\nLet me understand the contract:\\n- Target entities: Ebola virus, ebolavirus, Sudan virus, Bundibugyo virus, Taï Forest virus, Tai Forest virus, Zaire ebolavirus, Ebola virus disease, Ebola disease, Sudan virus disease, Ebola hemorrhagic fever\\n- Allowed: Sudan virus, Bundibugyo virus, Taï Forest virus, Tai Forest virus, Zaire ebolavirus\\n- Related ent",
+          "elapsed_ms": 11762
+        },
+        {
+          "task": "relevance_compact_review",
+          "provider": "groq",
+          "model": "",
+          "at": "2026-12-02T04:16:43+00:00",
+          "status": "skipped",
+          "failure_category": "quota_exhausted",
+          "error": "quota_exhausted"
+        }
+      ],
+      "context": {
+        "kind": "news",
+        "record_ids": [
+          "r0",
+          "r1",
+          "r2",
+          "r3",
+          "r4",
+          "r5",
+          "r6",
+          "r7",
+          "r8",
+          "r9",
+          "r10",
+          "r11",
+          "r12",
+          "r13",
+          "r14",
+          "r15",
+          "r16",
+          "r17",
+          "r18",
+          "r19",
+          "r20",
+          "r21",
+          "r22",
+          "r23",
+          "r24",
+          "r25"
+        ]
+      }
+    },
+    {
+      "task": "relevance_compact_review",
+      "at": "2026-12-02T04:17:37+00:00",
+      "failure_category": "empty_response",
+      "error": "All configured LLM attempts failed (empty_response): quota_exhausted",
+      "attempts": [
+        {
+          "task": "relevance_compact_review",
+          "provider": "gemini",
+          "model": "",
+          "at": "2026-12-02T04:16:43+00:00",
+          "status": "skipped",
+          "failure_category": "authentication_failed",
+          "error": "authentication_failed"
+        },
+        {
+          "task": "relevance_compact_review",
+          "provider": "bigmodel",
+          "model": "glm-5.3-flash",
+          "at": "2026-12-02T04:16:43+00:00",
+          "status": "skipped",
+          "failure_category": "model_cooldown",
+          "error": "model is temporarily cooling down"
+        },
+        {
+          "task": "relevance_compact_review",
+          "provider": "siliconflow",
+          "model": "",
+          "at": "2026-12-02T04:16:43+00:00",
+          "status": "skipped",
+          "failure_category": "cooldown",
+          "error": "timeout"
+        },
+        {
+          "task": "relevance_compact_review",
+          "provider": "mistral",
+          "model": "",
+          "at": "2026-12-02T04:16:43+00:00",
+          "status": "skipped",
+          "failure_category": "quota_exhausted",
+          "error": "quota_exhausted"
+        },
+        {
+          "task": "relevance_compact_review",
+          "provider": "deepseek",
+          "model": "",
+          "at": "2026-12-02T04:16:43+00:00",
+          "status": "skipped",
+          "failure_category": "quota_exhausted",
+          "error": "quota_exhausted"
+        },
+        {
+          "task": "relevance_compact_review",
+          "provider": "openrouter",
+          "model": "openrouter/free",
+          "retry_index": 0,
+          "at": "2026-12-02T04:16:43+00:00",
+          "system_chars": 2207,
+          "prompt_chars": 7942,
+          "status": "failed",
+          "failure_category": "empty_response",
+          "error_type": "LLMError",
+          "error": "openrouter returned empty content: {'id': 'gen-1796185003-7OLJARhcyYAM67ODxAWg', 'object': 'chat.completion', 'created': 1796185003, 'model': 'recursive/flint-v1.0:free', 'provider': 'Recursive', 'system_fingerprint': None, 'service_tier': None, 'choices': [{'index': 0, 'logprobs': None, 'finish_reason': 'length', 'native_finish_reason': 'length', 'message': {'role': 'assistant', 'content': None, 'refusal': None, 'reasoning': 'We need answer final JSON only. Need adjudicate records. We need parse task. We need decide for each requested record IDs? Output schema out.d array with id, c, p, r. Need use supplied topic contract etc.\\n\\nWe need act as final biomedical relevance adjudicator. Need apply rules. We have records r0-r12. Need likely output decisions for all? \"using exactly the requested record IDs and decision schema.\" The final JSON should include out.d maybe entries for records? N",
+          "elapsed_ms": 53451
+        },
+        {
+          "task": "relevance_compact_review",
+          "provider": "groq",
+          "model": "",
+          "at": "2026-12-02T04:17:37+00:00",
+          "status": "skipped",
+          "failure_category": "quota_exhausted",
+          "error": "quota_exhausted"
+        }
+      ],
+      "context": {
+        "kind": "news",
+        "record_ids": [
+          "r0",
+          "r1",
+          "r2",
+          "r3",
+          "r4",
+          "r5",
+          "r6",
+          "r7",
+          "r8",
+          "r9",
+          "r10",
+          "r11",
+          "r12"
+        ]
+      }
+    },
+    {
+      "task": "relevance_compact_review",
+      "at": "2026-12-02T04:20:08+00:00",
+      "failure_category": "timeout",
+      "error": "All configured LLM attempts failed (timeout): quota_exhausted",
+      "attempts": [
+        {
+          "task": "relevance_compact_review",
+          "provider": "gemini",
+          "model": "",
+          "at": "2026-12-02T04:18:26+00:00",
+          "status": "skipped",
+          "failure_category": "authentication_failed",
+          "error": "authentication_failed"
+        },
+        {
+          "task": "relevance_compact_review",
+          "provider": "bigmodel",
+          "model": "glm-5.3-flash",
+          "at": "2026-12-02T04:18:26+00:00",
+          "status": "skipped",
+          "failure_category": "model_cooldown",
+          "error": "model is temporarily cooling down"
+        },
+        {
+          "task": "relevance_compact_review",
+          "provider": "siliconflow",
+          "model": "Qwen/Qwen3-8B",
+          "retry_index": 0,
+          "at": "2026-12-02T04:18:26+00:00",
+          "system_chars": 2207,
+          "prompt_chars": 16733,
+          "status": "failed",
+          "failure_category": "timeout",
+          "error_type": "RuntimeError",
+          "error": "HTTP request failed: https://api.siliconflow.cn/v1/chat/completions: HTTPSConnectionPool(host='api.siliconflow.cn', port=443): Read timed out. (read timeout=90)",
+          "elapsed_ms": 90064
+        },
+        {
+          "task": "relevance_compact_review",
+          "provider": "mistral",
+          "model": "",
+          "at": "2026-12-02T04:19:56+00:00",
+          "status": "skipped",
+          "failure_category": "quota_exhausted",
+          "error": "quota_exhausted"
+        },
+        {
+          "task": "relevance_compact_review",
+          "provider": "deepseek",
+          "model": "",
+          "at": "2026-12-02T04:19:56+00:00",
+          "status": "skipped",
+          "failure_category": "quota_exhausted",
+          "error": "quota_exhausted"
+        },
+        {
+          "task": "relevance_compact_review",
+          "provider": "openrouter",
+          "model": "openrouter/free",
+          "retry_index": 0,
+          "at": "2026-12-02T04:19:56+00:00",
+          "system_chars": 2207,
+          "prompt_chars": 16733,
+          "status": "failed",
+          "failure_category": "empty_response",
+          "error_type": "LLMError",
+          "error": "openrouter returned empty content: {'id': 'gen-1796185196-8teFCQD6Cw2sXBus13d1', 'object': 'chat.completion', 'created': 1796185196, 'model': 'nvidia/nemotron-3.5-lightning:free', 'provider': 'Nvidia', 'system_fingerprint': None, 'service_tier': None, 'choices': [{'index': 0, 'logprobs': None, 'finish_reason': 'length', 'native_finish_reason': 'length', 'message': {'role': 'assistant', 'content': None, 'refusal': None, 'reasoning': 'Here\\'s a thinking process:\\n\\n1. **Analyze User Input:**\\n - The user provides a complex JSON structure for a biomedical relevance adjudication task.\\n - Task: Use compact Python-extracted evidence to assign decision codes (A, C, S, B, N, U) to records.\\n - Kind: \"news\"\\n - Scope: profile_id \"ebola_viruses\", topic [\"Ebola viruses\", \"埃博拉病毒类群\"]\\n - Scope statement, target entities, disease entities, include, allowed, related_entities, hard_excluded_entities, a",
+          "elapsed_ms": 11929
+        },
+        {
+          "task": "relevance_compact_review",
+          "provider": "groq",
+          "model": "",
+          "at": "2026-12-02T04:20:08+00:00",
+          "status": "skipped",
+          "failure_category": "quota_exhausted",
+          "error": "quota_exhausted"
+        }
+      ],
+      "context": {
+        "kind": "news",
+        "record_ids": [
           "r55",
           "r56",
           "r57",
@@ -166,14 +501,12 @@
           "r63",
           "r64",
           "r65",
-          "r66",
           "r67",
           "r68",
           "r69",
           "r70",
           "r71",
           "r72",
-          "r73",
           "r74",
           "r75",
           "r76",
@@ -183,6 +516,7 @@
           "r80",
           "r81",
           "r82",
+          "r83",
           "r84",
           "r85",
           "r86",
@@ -194,18 +528,28 @@
           "r92",
           "r93",
           "r94",
+          "r95",
           "r96",
+          "r97",
           "r98",
           "r99",
           "r100",
           "r101",
-          "r102"
+          "r102",
+          "r103",
+          "r104",
+          "r105",
+          "r106",
+          "r107",
+          "r108",
+          "r109",
+          "r110"
         ]
       }
     },
     {
       "task": "relevance_compact_review",
-      "at": "2026-11-25T05:16:48+00:00",
+      "at": "2026-12-02T04:20:16+00:00",
       "failure_category": "rate_limited",
       "error": "All configured LLM attempts failed (rate_limited): quota_exhausted",
       "attempts": [
@@ -213,7 +557,7 @@
           "task": "relevance_compact_review",
           "provider": "gemini",
           "model": "",
-          "at": "2026-11-25T05:16:41+00:00",
+          "at": "2026-12-02T04:20:08+00:00",
           "status": "skipped",
           "failure_category": "authentication_failed",
           "error": "authentication_failed"
@@ -223,20 +567,20 @@
           "provider": "bigmodel",
           "model": "glm-5.3-flash",
           "retry_index": 0,
-          "at": "2026-11-25T05:16:41+00:00",
+          "at": "2026-12-02T04:20:08+00:00",
           "system_chars": 2207,
-          "prompt_chars": 10263,
+          "prompt_chars": 10805,
           "status": "failed",
           "failure_category": "rate_limited",
           "error_type": "RuntimeError",
           "error": "HTTP request failed: https://open.bigmodel.cn/api/paas/v4/chat/completions: HTTP status 429: retryable status 429; response={\"error\":{\"code\":\"1113\",\"message\":\"Insufficient balance or no resource package. Please recharge.\"}}",
-          "elapsed_ms": 706
+          "elapsed_ms": 775
         },
         {
           "task": "relevance_compact_review",
           "provider": "siliconflow",
           "model": "",
-          "at": "2026-11-25T05:16:42+00:00",
+          "at": "2026-12-02T04:20:08+00:00",
           "status": "skipped",
           "failure_category": "cooldown",
           "error": "timeout"
@@ -244,17 +588,17 @@
         {
           "task": "relevance_compact_review",
           "provider": "mistral",
-          "model": "mistral-small-latest",
-          "at": "2026-11-25T05:16:42+00:00",
+          "model": "",
+          "at": "2026-12-02T04:20:08+00:00",
           "status": "skipped",
-          "failure_category": "model_cooldown",
-          "error": "model is temporarily cooling down"
+          "failure_category": "quota_exhausted",
+          "error": "quota_exhausted"
         },
         {
           "task": "relevance_compact_review",
           "provider": "deepseek",
           "model": "",
-          "at": "2026-11-25T05:16:42+00:00",
+          "at": "2026-12-02T04:20:08+00:00",
           "status": "skipped",
           "failure_category": "quota_exhausted",
           "error": "quota_exhausted"
@@ -264,20 +608,20 @@
           "provider": "openrouter",
           "model": "openrouter/free",
           "retry_index": 0,
-          "at": "2026-11-25T05:16:42+00:00",
+          "at": "2026-12-02T04:20:08+00:00",
           "system_chars": 2207,
-          "prompt_chars": 10263,
+          "prompt_chars": 10805,
           "status": "failed",
           "failure_category": "empty_response",
           "error_type": "LLMError",
-          "error": "openrouter returned empty content: {'id': 'gen-1795583802-9FcJsFdQrWNUZHtAixrR', 'object': 'chat.completion', 'created': 1795583802, 'model': 'baidu/ernie-5.5-flash-preview:free', 'provider': 'Baidu', 'system_fingerprint': None, 'service_tier': None, 'choices': [{'index': 0, 'logprobs': None, 'finish_reason': 'length', 'native_finish_reason': 'length', 'message': {'role': 'assistant', 'content': None, 'refusal': None, 'reasoning': 'Let me analyze each record carefully according to the decision codes and rules.\\n\\nThe profile is ebola_viruses. Target entities include Ebola virus, ebolavirus, Sudan virus, Bundibugyo virus, Taï Forest virus, Zaire ebolavirus, Ebola virus disease, Ebola disease, Sudan virus disease, Ebola hemorrhagic fever.\\n\\nAllowed members: Sudan virus, Bundibugyo virus, Taï Forest virus, Tai Forest virus, Zaire ebolavirus.\\n\\nRelated entities (supplementary-only): Marbur",
-          "elapsed_ms": 6109
+          "error": "openrouter returned empty content: {'id': 'gen-1796185208-Ec0cbwFKfPlDusrr9JAk', 'object': 'chat.completion', 'created': 1796185208, 'model': 'baidu/ernie-5.5-flash-preview:free', 'provider': 'Baidu', 'system_fingerprint': None, 'service_tier': None, 'choices': [{'index': 0, 'logprobs': None, 'finish_reason': 'length', 'native_finish_reason': 'length', 'message': {'role': 'assistant', 'content': None, 'refusal': None, 'reasoning': 'We need answer user\\'s request: adjudicate records into compact JSON only. Need produce final JSON only. Need analyze each record with given schema. Need use compact Python-extracted evidence. Target profile Ebola viruses. Need assign c codes A/C/S/B/N/U, p? likely priority? The output schema says {\"id\":\"record id\",\"c\":\"A|C|S|B|N|U\",\"p\":0,\"r\":\"short reason code\"}. Need provide p maybe 0 for all? Probably p is priority/score? In examples? We must output JSON ob",
+          "elapsed_ms": 7095
         },
         {
           "task": "relevance_compact_review",
           "provider": "groq",
           "model": "",
-          "at": "2026-11-25T05:16:48+00:00",
+          "at": "2026-12-02T04:20:16+00:00",
           "status": "skipped",
           "failure_category": "quota_exhausted",
           "error": "quota_exhausted"
@@ -286,11 +630,6 @@
       "context": {
         "kind": "news",
         "record_ids": [
-          "r50",
-          "r51",
-          "r52",
-          "r53",
-          "r54",
           "r55",
           "r56",
           "r57",
@@ -302,6 +641,397 @@
           "r63",
           "r64",
           "r65",
+          "r67",
+          "r68",
+          "r69",
+          "r70",
+          "r71",
+          "r72",
+          "r74",
+          "r75",
+          "r76",
+          "r77",
+          "r78",
+          "r79",
+          "r80",
+          "r81",
+          "r82",
+          "r83"
+        ]
+      }
+    },
+    {
+      "task": "relevance_compact_review",
+      "at": "2026-12-02T04:20:28+00:00",
+      "failure_category": "empty_response",
+      "error": "All configured LLM attempts failed (empty_response): quota_exhausted",
+      "attempts": [
+        {
+          "task": "relevance_compact_review",
+          "provider": "gemini",
+          "model": "",
+          "at": "2026-12-02T04:20:16+00:00",
+          "status": "skipped",
+          "failure_category": "authentication_failed",
+          "error": "authentication_failed"
+        },
+        {
+          "task": "relevance_compact_review",
+          "provider": "bigmodel",
+          "model": "glm-5.3-flash",
+          "at": "2026-12-02T04:20:16+00:00",
+          "status": "skipped",
+          "failure_category": "model_cooldown",
+          "error": "model is temporarily cooling down"
+        },
+        {
+          "task": "relevance_compact_review",
+          "provider": "siliconflow",
+          "model": "",
+          "at": "2026-12-02T04:20:16+00:00",
+          "status": "skipped",
+          "failure_category": "cooldown",
+          "error": "timeout"
+        },
+        {
+          "task": "relevance_compact_review",
+          "provider": "mistral",
+          "model": "",
+          "at": "2026-12-02T04:20:16+00:00",
+          "status": "skipped",
+          "failure_category": "quota_exhausted",
+          "error": "quota_exhausted"
+        },
+        {
+          "task": "relevance_compact_review",
+          "provider": "deepseek",
+          "model": "",
+          "at": "2026-12-02T04:20:16+00:00",
+          "status": "skipped",
+          "failure_category": "quota_exhausted",
+          "error": "quota_exhausted"
+        },
+        {
+          "task": "relevance_compact_review",
+          "provider": "openrouter",
+          "model": "openrouter/free",
+          "retry_index": 0,
+          "at": "2026-12-02T04:20:16+00:00",
+          "system_chars": 2207,
+          "prompt_chars": 7352,
+          "status": "failed",
+          "failure_category": "empty_response",
+          "error_type": "LLMError",
+          "error": "openrouter returned empty content: {'id': 'gen-1796185216-t2qMDNpYPG56WnOqQBUw', 'object': 'chat.completion', 'created': 1796185216, 'model': 'nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free', 'provider': 'Nvidia', 'system_fingerprint': None, 'service_tier': None, 'choices': [{'index': 0, 'logprobs': None, 'finish_reason': 'length', 'native_finish_reason': 'length', 'message': {'role': 'assistant', 'content': None, 'refusal': None, 'reasoning': 'We need to decide for each record ID (r55 to r68) a decision code A, C, S, B, N, U based on the rules.\\n\\nWe have target entities list includes Ebola virus, ebolavirus, Sudan virus, Bundibugyo virus, Taï Forest virus, Tai Forest virus, Zaire ebolavirus, Ebola virus disease, Ebola disease, Sudan virus disease, Ebola hemorrhagic fever.\\n\\nWe need to see if the record\\'s main subject is a target entity with substantive evidence (A). If it\\'s comp",
+          "elapsed_ms": 12616
+        },
+        {
+          "task": "relevance_compact_review",
+          "provider": "groq",
+          "model": "",
+          "at": "2026-12-02T04:20:28+00:00",
+          "status": "skipped",
+          "failure_category": "quota_exhausted",
+          "error": "quota_exhausted"
+        }
+      ],
+      "context": {
+        "kind": "news",
+        "record_ids": [
+          "r55",
+          "r56",
+          "r57",
+          "r58",
+          "r59",
+          "r60",
+          "r61",
+          "r62",
+          "r63",
+          "r64",
+          "r65",
+          "r67",
+          "r68"
+        ]
+      }
+    },
+    {
+      "task": "relevance_compact_review",
+      "at": "2026-12-02T04:20:42+00:00",
+      "failure_category": "empty_response",
+      "error": "All configured LLM attempts failed (empty_response): quota_exhausted",
+      "attempts": [
+        {
+          "task": "relevance_compact_review",
+          "provider": "gemini",
+          "model": "",
+          "at": "2026-12-02T04:20:28+00:00",
+          "status": "skipped",
+          "failure_category": "authentication_failed",
+          "error": "authentication_failed"
+        },
+        {
+          "task": "relevance_compact_review",
+          "provider": "bigmodel",
+          "model": "glm-5.3-flash",
+          "at": "2026-12-02T04:20:28+00:00",
+          "status": "skipped",
+          "failure_category": "model_cooldown",
+          "error": "model is temporarily cooling down"
+        },
+        {
+          "task": "relevance_compact_review",
+          "provider": "siliconflow",
+          "model": "",
+          "at": "2026-12-02T04:20:28+00:00",
+          "status": "skipped",
+          "failure_category": "cooldown",
+          "error": "timeout"
+        },
+        {
+          "task": "relevance_compact_review",
+          "provider": "mistral",
+          "model": "",
+          "at": "2026-12-02T04:20:28+00:00",
+          "status": "skipped",
+          "failure_category": "quota_exhausted",
+          "error": "quota_exhausted"
+        },
+        {
+          "task": "relevance_compact_review",
+          "provider": "deepseek",
+          "model": "",
+          "at": "2026-12-02T04:20:28+00:00",
+          "status": "skipped",
+          "failure_category": "quota_exhausted",
+          "error": "quota_exhausted"
+        },
+        {
+          "task": "relevance_compact_review",
+          "provider": "openrouter",
+          "model": "openrouter/free",
+          "retry_index": 0,
+          "at": "2026-12-02T04:20:28+00:00",
+          "system_chars": 2207,
+          "prompt_chars": 5516,
+          "status": "failed",
+          "failure_category": "empty_response",
+          "error_type": "LLMError",
+          "error": "openrouter returned empty content: {'id': 'gen-1796185228-VRV9mYe7lhHlWPCftOaG', 'object': 'chat.completion', 'created': 1796185228, 'model': 'nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free', 'provider': 'Nvidia', 'system_fingerprint': None, 'service_tier': None, 'choices': [{'index': 0, 'logprobs': None, 'finish_reason': 'length', 'native_finish_reason': 'length', 'message': {'role': 'assistant', 'content': None, 'refusal': None, 'reasoning': 'We need to evaluate each record according to rules, produce compact JSON with record IDs and decision codes.\\n\\nWe have records r55 to r60 (6 records). Need to decide A, C, S, B, N, U.\\n\\nWe must use only supplied evidence (ev) and other info. Let\\'s parse each record.\\n\\nRecord r55:\\n- id \"r55\"\\n- t: \"Democratic Republic of the Congo launches Ebola vaccine trial - Nessma TV\"\\n- q: [\"Zaire ebolavirus\"]\\n- ev: [] (empty)\\n- route: \"reject\"\\n- p",
+          "elapsed_ms": 13676
+        },
+        {
+          "task": "relevance_compact_review",
+          "provider": "groq",
+          "model": "",
+          "at": "2026-12-02T04:20:42+00:00",
+          "status": "skipped",
+          "failure_category": "quota_exhausted",
+          "error": "quota_exhausted"
+        }
+      ],
+      "context": {
+        "kind": "news",
+        "record_ids": [
+          "r55",
+          "r56",
+          "r57",
+          "r58",
+          "r59",
+          "r60"
+        ]
+      }
+    },
+    {
+      "task": "relevance_compact_review",
+      "at": "2026-12-02T04:21:16+00:00",
+      "failure_category": "empty_response",
+      "error": "All configured LLM attempts failed (empty_response): quota_exhausted",
+      "attempts": [
+        {
+          "task": "relevance_compact_review",
+          "provider": "gemini",
+          "model": "",
+          "at": "2026-12-02T04:20:42+00:00",
+          "status": "skipped",
+          "failure_category": "authentication_failed",
+          "error": "authentication_failed"
+        },
+        {
+          "task": "relevance_compact_review",
+          "provider": "bigmodel",
+          "model": "glm-5.3-flash",
+          "at": "2026-12-02T04:20:42+00:00",
+          "status": "skipped",
+          "failure_category": "model_cooldown",
+          "error": "model is temporarily cooling down"
+        },
+        {
+          "task": "relevance_compact_review",
+          "provider": "siliconflow",
+          "model": "",
+          "at": "2026-12-02T04:20:42+00:00",
+          "status": "skipped",
+          "failure_category": "cooldown",
+          "error": "timeout"
+        },
+        {
+          "task": "relevance_compact_review",
+          "provider": "mistral",
+          "model": "",
+          "at": "2026-12-02T04:20:42+00:00",
+          "status": "skipped",
+          "failure_category": "quota_exhausted",
+          "error": "quota_exhausted"
+        },
+        {
+          "task": "relevance_compact_review",
+          "provider": "deepseek",
+          "model": "",
+          "at": "2026-12-02T04:20:42+00:00",
+          "status": "skipped",
+          "failure_category": "quota_exhausted",
+          "error": "quota_exhausted"
+        },
+        {
+          "task": "relevance_compact_review",
+          "provider": "openrouter",
+          "model": "openrouter/free",
+          "retry_index": 0,
+          "at": "2026-12-02T04:20:42+00:00",
+          "system_chars": 2207,
+          "prompt_chars": 4561,
+          "status": "failed",
+          "failure_category": "empty_response",
+          "error_type": "LLMError",
+          "error": "openrouter returned empty content: {'id': 'gen-1796185242-e63xPOqYiRVcGIgtb5l4', 'object': 'chat.completion', 'created': 1796185242, 'model': 'recursive/flint-v1.0:free', 'provider': 'Recursive', 'system_fingerprint': None, 'service_tier': None, 'choices': [{'index': 0, 'logprobs': None, 'finish_reason': 'length', 'native_finish_reason': 'length', 'message': {'role': 'assistant', 'content': None, 'refusal': None, 'reasoning': 'We need answer final JSON only. Need adjudicate given records. Need parse task. We need decide for each requested record IDs? Output schema out.d with id, c, p, r. Probably include records? \"using exactly the requested record IDs and decision schema.\" We have three records r55-r57. Need assign decision codes.\\n\\nWe need use supplied topic contract, retrieval provenance, entity matches, evidence sentences. We have records with route reject, py reject, ps negative et",
+          "elapsed_ms": 33662
+        },
+        {
+          "task": "relevance_compact_review",
+          "provider": "groq",
+          "model": "",
+          "at": "2026-12-02T04:21:16+00:00",
+          "status": "skipped",
+          "failure_category": "quota_exhausted",
+          "error": "quota_exhausted"
+        }
+      ],
+      "context": {
+        "kind": "news",
+        "record_ids": [
+          "r55",
+          "r56",
+          "r57"
+        ]
+      }
+    },
+    {
+      "task": "relevance_compact_review",
+      "at": "2026-12-02T04:25:31+00:00",
+      "failure_category": "timeout",
+      "error": "All configured LLM attempts failed (timeout): quota_exhausted",
+      "attempts": [
+        {
+          "task": "relevance_compact_review",
+          "provider": "gemini",
+          "model": "",
+          "at": "2026-12-02T04:23:51+00:00",
+          "status": "skipped",
+          "failure_category": "authentication_failed",
+          "error": "authentication_failed"
+        },
+        {
+          "task": "relevance_compact_review",
+          "provider": "bigmodel",
+          "model": "glm-5.3-flash",
+          "at": "2026-12-02T04:23:51+00:00",
+          "status": "skipped",
+          "failure_category": "model_cooldown",
+          "error": "model is temporarily cooling down"
+        },
+        {
+          "task": "relevance_compact_review",
+          "provider": "siliconflow",
+          "model": "Qwen/Qwen3-8B",
+          "retry_index": 0,
+          "at": "2026-12-02T04:23:51+00:00",
+          "system_chars": 2207,
+          "prompt_chars": 40283,
+          "status": "failed",
+          "failure_category": "timeout",
+          "error_type": "RuntimeError",
+          "error": "HTTP request failed: https://api.siliconflow.cn/v1/chat/completions: HTTPSConnectionPool(host='api.siliconflow.cn', port=443): Read timed out. (read timeout=90)",
+          "elapsed_ms": 90003
+        },
+        {
+          "task": "relevance_compact_review",
+          "provider": "mistral",
+          "model": "",
+          "at": "2026-12-02T04:25:21+00:00",
+          "status": "skipped",
+          "failure_category": "quota_exhausted",
+          "error": "quota_exhausted"
+        },
+        {
+          "task": "relevance_compact_review",
+          "provider": "deepseek",
+          "model": "",
+          "at": "2026-12-02T04:25:21+00:00",
+          "status": "skipped",
+          "failure_category": "quota_exhausted",
+          "error": "quota_exhausted"
+        },
+        {
+          "task": "relevance_compact_review",
+          "provider": "openrouter",
+          "model": "openrouter/free",
+          "retry_index": 0,
+          "at": "2026-12-02T04:25:21+00:00",
+          "system_chars": 2207,
+          "prompt_chars": 40283,
+          "status": "failed",
+          "failure_category": "empty_response",
+          "error_type": "LLMError",
+          "error": "openrouter returned empty content: {'id': 'gen-1796185521-LiC17gas9vi8X2GJISuC', 'object': 'chat.completion', 'created': 1796185521, 'model': 'nvidia/nemotron-3.5-lightning:free', 'provider': 'Nvidia', 'system_fingerprint': None, 'service_tier': None, 'choices': [{'index': 0, 'logprobs': None, 'finish_reason': 'length', 'native_finish_reason': 'length', 'message': {'role': 'assistant', 'content': None, 'refusal': None, 'reasoning': 'Here\\'s a thinking process:\\n\\n1. **Analyze User Input:**\\n - **Task:** Use compact Python-extracted evidence to assign decision codes (A, C, S, B, N, U) to records.\\n - **Kind:** paper\\n - **Scope:** `ebola_viruses` profile\\n - **Topic:** [\"Ebola viruses\", \"埃博拉病毒类群\"]\\n - **Scope Statement:** Human-pathogenic orthoebolaviruses and Ebola virus disease; Reston and Bombali viruses are comparison/background entities unless human disease evidence is explicit. Biol",
+          "elapsed_ms": 10331
+        },
+        {
+          "task": "relevance_compact_review",
+          "provider": "groq",
+          "model": "",
+          "at": "2026-12-02T04:25:31+00:00",
+          "status": "skipped",
+          "failure_category": "quota_exhausted",
+          "error": "quota_exhausted"
+        }
+      ],
+      "context": {
+        "kind": "paper",
+        "record_ids": [
+          "r35",
+          "r36",
+          "r37",
+          "r38",
+          "r39",
+          "r40",
+          "r41",
+          "r43",
+          "r44",
+          "r45",
+          "r46",
+          "r47",
+          "r49",
+          "r50",
+          "r51",
+          "r52",
+          "r54",
+          "r55",
+          "r56",
+          "r57",
+          "r59",
+          "r60",
+          "r61",
+          "r62",
           "r66",
           "r67",
           "r68",
@@ -309,22 +1039,26 @@
           "r70",
           "r71",
           "r72",
-          "r73",
-          "r74"
+          "r74",
+          "r75",
+          "r76",
+          "r77",
+          "r78",
+          "r79"
         ]
       }
     },
     {
       "task": "relevance_compact_review",
-      "at": "2026-11-25T05:17:00+00:00",
-      "failure_category": "empty_response",
-      "error": "All configured LLM attempts failed (empty_response): quota_exhausted",
+      "at": "2026-12-02T04:25:38+00:00",
+      "failure_category": "rate_limited",
+      "error": "All configured LLM attempts failed (rate_limited): quota_exhausted",
       "attempts": [
         {
           "task": "relevance_compact_review",
           "provider": "gemini",
           "model": "",
-          "at": "2026-11-25T05:16:48+00:00",
+          "at": "2026-12-02T04:25:31+00:00",
           "status": "skipped",
           "failure_category": "authentication_failed",
           "error": "authentication_failed"
@@ -333,16 +1067,21 @@
           "task": "relevance_compact_review",
           "provider": "bigmodel",
           "model": "glm-5.3-flash",
-          "at": "2026-11-25T05:16:48+00:00",
-          "status": "skipped",
-          "failure_category": "model_cooldown",
-          "error": "model is temporarily cooling down"
+          "retry_index": 0,
+          "at": "2026-12-02T04:25:31+00:00",
+          "system_chars": 2207,
+          "prompt_chars": 23766,
+          "status": "failed",
+          "failure_category": "rate_limited",
+          "error_type": "RuntimeError",
+          "error": "HTTP request failed: https://open.bigmodel.cn/api/paas/v4/chat/completions: HTTP status 429: retryable status 429; response={\"error\":{\"code\":\"1113\",\"message\":\"Insufficient balance or no resource package. Please recharge.\"}}",
+          "elapsed_ms": 771
         },
         {
           "task": "relevance_compact_review",
           "provider": "siliconflow",
           "model": "",
-          "at": "2026-11-25T05:16:48+00:00",
+          "at": "2026-12-02T04:25:32+00:00",
           "status": "skipped",
           "failure_category": "cooldown",
           "error": "timeout"
@@ -350,17 +1089,17 @@
         {
           "task": "relevance_compact_review",
           "provider": "mistral",
-          "model": "mistral-small-latest",
-          "at": "2026-11-25T05:16:48+00:00",
+          "model": "",
+          "at": "2026-12-02T04:25:32+00:00",
           "status": "skipped",
-          "failure_category": "model_cooldown",
-          "error": "model is temporarily cooling down"
+          "failure_category": "quota_exhausted",
+          "error": "quota_exhausted"
         },
         {
           "task": "relevance_compact_review",
           "provider": "deepseek",
           "model": "",
-          "at": "2026-11-25T05:16:48+00:00",
+          "at": "2026-12-02T04:25:32+00:00",
           "status": "skipped",
           "failure_category": "quota_exhausted",
           "error": "quota_exhausted"
@@ -370,125 +1109,44 @@
           "provider": "openrouter",
           "model": "openrouter/free",
           "retry_index": 0,
-          "at": "2026-11-25T05:16:48+00:00",
+          "at": "2026-12-02T04:25:32+00:00",
           "system_chars": 2207,
-          "prompt_chars": 7022,
+          "prompt_chars": 23766,
           "status": "failed",
           "failure_category": "empty_response",
           "error_type": "LLMError",
-          "error": "openrouter returned empty content: {'id': 'gen-1795583808-XuzWsRtjRAjH4tYmtyu2', 'object': 'chat.completion', 'created': 1795583808, 'model': 'nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free', 'provider': 'Nvidia', 'system_fingerprint': None, 'service_tier': None, 'choices': [{'index': 0, 'logprobs': None, 'finish_reason': 'length', 'native_finish_reason': 'length', 'message': {'role': 'assistant', 'content': None, 'refusal': None, 'reasoning': 'We need to decide for each record (r50 to r61) the decision code based on the contract.\\n\\nWe have target entities list includes Ebola virus, ebolavirus, Sudan virus, Bundibugyo virus, Taï Forest virus, Tai Forest virus, Zaire ebolavirus, Ebola virus disease, Ebola disease, Sudan virus disease, Ebola hemorrhagic fever.\\n\\nWe need to see if the record\\'s main subject is a target entity (A) with substantive evidence. Or C (comparative/co-infecti",
-          "elapsed_ms": 12115
+          "error": "openrouter returned empty content: {'id': 'gen-1796185532-Rlkm0c2lkF0iwwC94Gn7', 'object': 'chat.completion', 'created': 1796185532, 'model': 'liquid/lfm-3-1.7b:free', 'provider': 'Liquid', 'system_fingerprint': None, 'service_tier': None, 'choices': [{'index': 0, 'logprobs': None, 'finish_reason': 'length', 'native_finish_reason': 'length', 'message': {'role': 'assistant', 'content': None, 'refusal': None, 'reasoning': 'We need to parse the task. The user gave a \"compact Python-extracted evidence\" and a \"topic contract\". We must produce output as compact JSON only, using exactly requested record IDs and decision schema.\\n\\nThe input includes:\\n\\n- A dictionary-like structure: {\"task\":\"paper\", ...} with many fields: kind, scope, target_entities, disease_entities, include, allowed, related_entities, hard_excluded_entities, authoritative_evidence, abbr, records, out (with d array). This is",
+          "elapsed_ms": 5744
         },
         {
           "task": "relevance_compact_review",
           "provider": "groq",
           "model": "",
-          "at": "2026-11-25T05:17:00+00:00",
+          "at": "2026-12-02T04:25:38+00:00",
           "status": "skipped",
           "failure_category": "quota_exhausted",
           "error": "quota_exhausted"
         }
       ],
       "context": {
-        "kind": "news",
+        "kind": "paper",
         "record_ids": [
+          "r35",
+          "r36",
+          "r37",
+          "r38",
+          "r39",
+          "r40",
+          "r41",
+          "r43",
+          "r44",
+          "r45",
+          "r46",
+          "r47",
+          "r49",
           "r50",
           "r51",
           "r52",
-          "r53",
-          "r54",
-          "r55",
-          "r56",
-          "r57",
-          "r58",
-          "r59",
-          "r60",
-          "r61"
-        ]
-      }
-    },
-    {
-      "task": "relevance_compact_review",
-      "at": "2026-11-25T05:17:07+00:00",
-      "failure_category": "empty_response",
-      "error": "All configured LLM attempts failed (empty_response): quota_exhausted",
-      "attempts": [
-        {
-          "task": "relevance_compact_review",
-          "provider": "gemini",
-          "model": "",
-          "at": "2026-11-25T05:17:00+00:00",
-          "status": "skipped",
-          "failure_category": "authentication_failed",
-          "error": "authentication_failed"
-        },
-        {
-          "task": "relevance_compact_review",
-          "provider": "bigmodel",
-          "model": "glm-5.3-flash",
-          "at": "2026-11-25T05:17:00+00:00",
-          "status": "skipped",
-          "failure_category": "model_cooldown",
-          "error": "model is temporarily cooling down"
-        },
-        {
-          "task": "relevance_compact_review",
-          "provider": "siliconflow",
-          "model": "",
-          "at": "2026-11-25T05:17:00+00:00",
-          "status": "skipped",
-          "failure_category": "cooldown",
-          "error": "timeout"
-        },
-        {
-          "task": "relevance_compact_review",
-          "provider": "mistral",
-          "model": "mistral-small-latest",
-          "at": "2026-11-25T05:17:00+00:00",
-          "status": "skipped",
-          "failure_category": "model_cooldown",
-          "error": "model is temporarily cooling down"
-        },
-        {
-          "task": "relevance_compact_review",
-          "provider": "deepseek",
-          "model": "",
-          "at": "2026-11-25T05:17:00+00:00",
-          "status": "skipped",
-          "failure_category": "quota_exhausted",
-          "error": "quota_exhausted"
-        },
-        {
-          "task": "relevance_compact_review",
-          "provider": "openrouter",
-          "model": "openrouter/free",
-          "retry_index": 0,
-          "at": "2026-11-25T05:17:00+00:00",
-          "system_chars": 2207,
-          "prompt_chars": 5423,
-          "status": "failed",
-          "failure_category": "empty_response",
-          "error_type": "LLMError",
-          "error": "openrouter returned empty content: {'id': 'gen-1795583820-gbUdhlPcpL8pJVwMK0AQ', 'object': 'chat.completion', 'created': 1795583820, 'model': 'baidu/ernie-5.5-flash-preview:free', 'provider': 'Baidu', 'system_fingerprint': None, 'service_tier': None, 'choices': [{'index': 0, 'logprobs': None, 'finish_reason': 'length', 'native_finish_reason': 'length', 'message': {'role': 'assistant', 'content': None, 'refusal': None, 'reasoning': 'Let me analyze each record carefully using the topic contract for ebola_viruses.\\n\\nThe scope: Human-pathogenic orthoebolaviruses and Ebola virus disease. Target entities include Ebola virus, ebolavirus, Sudan virus, Bundibugyo virus, Taï Forest virus, Zaire ebolavirus, Ebola virus disease, etc. Allowed members: Sudan virus, Bundibugyo virus, Taï Forest virus, Zaire ebolavirus.\\n\\nReston and Bombali are comparison/background entities unless human disease evide",
-          "elapsed_ms": 7102
-        },
-        {
-          "task": "relevance_compact_review",
-          "provider": "groq",
-          "model": "",
-          "at": "2026-11-25T05:17:07+00:00",
-          "status": "skipped",
-          "failure_category": "quota_exhausted",
-          "error": "quota_exhausted"
-        }
-      ],
-      "context": {
-        "kind": "news",
-        "record_ids": [
-          "r50",
-          "r51",
-          "r52",
-          "r53",
           "r54",
           "r55"
         ]
@@ -496,7 +1154,7 @@
     },
     {
       "task": "relevance_compact_review",
-      "at": "2026-11-25T05:17:17+00:00",
+      "at": "2026-12-02T04:25:45+00:00",
       "failure_category": "empty_response",
       "error": "All configured LLM attempts failed (empty_response): quota_exhausted",
       "attempts": [
@@ -504,7 +1162,7 @@
           "task": "relevance_compact_review",
           "provider": "gemini",
           "model": "",
-          "at": "2026-11-25T05:17:07+00:00",
+          "at": "2026-12-02T04:25:38+00:00",
           "status": "skipped",
           "failure_category": "authentication_failed",
           "error": "authentication_failed"
@@ -513,7 +1171,7 @@
           "task": "relevance_compact_review",
           "provider": "bigmodel",
           "model": "glm-5.3-flash",
-          "at": "2026-11-25T05:17:07+00:00",
+          "at": "2026-12-02T04:25:38+00:00",
           "status": "skipped",
           "failure_category": "model_cooldown",
           "error": "model is temporarily cooling down"
@@ -522,7 +1180,7 @@
           "task": "relevance_compact_review",
           "provider": "siliconflow",
           "model": "",
-          "at": "2026-11-25T05:17:07+00:00",
+          "at": "2026-12-02T04:25:38+00:00",
           "status": "skipped",
           "failure_category": "cooldown",
           "error": "timeout"
@@ -530,17 +1188,17 @@
         {
           "task": "relevance_compact_review",
           "provider": "mistral",
-          "model": "mistral-small-latest",
-          "at": "2026-11-25T05:17:07+00:00",
+          "model": "",
+          "at": "2026-12-02T04:25:38+00:00",
           "status": "skipped",
-          "failure_category": "model_cooldown",
-          "error": "model is temporarily cooling down"
+          "failure_category": "quota_exhausted",
+          "error": "quota_exhausted"
         },
         {
           "task": "relevance_compact_review",
           "provider": "deepseek",
           "model": "",
-          "at": "2026-11-25T05:17:07+00:00",
+          "at": "2026-12-02T04:25:38+00:00",
           "status": "skipped",
           "failure_category": "quota_exhausted",
           "error": "quota_exhausted"
@@ -550,37 +1208,43 @@
           "provider": "openrouter",
           "model": "openrouter/free",
           "retry_index": 0,
-          "at": "2026-11-25T05:17:07+00:00",
+          "at": "2026-12-02T04:25:38+00:00",
           "system_chars": 2207,
-          "prompt_chars": 4570,
+          "prompt_chars": 14132,
           "status": "failed",
           "failure_category": "empty_response",
           "error_type": "LLMError",
-          "error": "openrouter returned empty content: {'id': 'gen-1795583827-7Gwu74muQ9oIXAd5VIWe', 'object': 'chat.completion', 'created': 1795583827, 'model': 'liquid/lfm-3-1.7b:free', 'provider': 'Liquid', 'system_fingerprint': None, 'service_tier': None, 'choices': [{'index': 0, 'logprobs': None, 'finish_reason': 'length', 'native_finish_reason': 'length', 'message': {'role': 'assistant', 'content': None, 'refusal': None, 'reasoning': 'We need to parse the task. The user gave a \"compact Python-extracted evidence\" and a JSON-like structure with many fields: kind, task, etc. We must produce output as compact JSON only using exactly requested record IDs and decision schema.\\n\\nWe need to understand the contract:\\n\\n- There\\'s a topic profile: ebola_viruses (profile_id). Topic: Ebola viruses, 埃博拉病毒类群. Scope statement about human-pathogenic orthoebolaviruses and Ebola virus disease; Reston and Bombali virus",
-          "elapsed_ms": 9195
+          "error": "openrouter returned empty content: {'id': 'gen-1796185538-10rN5wqwhM9vuAkfmquz', 'object': 'chat.completion', 'created': 1796185538, 'model': 'baidu/ernie-5.5-flash-preview:free', 'provider': 'Baidu', 'system_fingerprint': None, 'service_tier': None, 'choices': [{'index': 0, 'logprobs': None, 'finish_reason': 'length', 'native_finish_reason': 'length', 'message': {'role': 'assistant', 'content': None, 'refusal': None, 'reasoning': 'We need answer user\\'s request. Need output only JSON object. Need classify records r35-r44 for ebola_viruses profile. Need use supplied evidence. Need decide codes A/C/S/B/N/U. Need likely all B or N? Let\\'s analyze each.\\n\\nScope: target ebola viruses, human-pathogenic orthoebolaviruses and Ebola virus disease. Related entities include Marburg, Ravn, cuevavirus, Lassa, Reston, Bombali etc supplementary. Hard excluded none. Records mostly unrelated viruses, q",
+          "elapsed_ms": 7825
         },
         {
           "task": "relevance_compact_review",
           "provider": "groq",
           "model": "",
-          "at": "2026-11-25T05:17:17+00:00",
+          "at": "2026-12-02T04:25:45+00:00",
           "status": "skipped",
           "failure_category": "quota_exhausted",
           "error": "quota_exhausted"
         }
       ],
       "context": {
-        "kind": "news",
+        "kind": "paper",
         "record_ids": [
-          "r50",
-          "r51",
-          "r52"
+          "r35",
+          "r36",
+          "r37",
+          "r38",
+          "r39",
+          "r40",
+          "r41",
+          "r43",
+          "r44"
         ]
       }
     },
     {
       "task": "relevance_compact_review",
-      "at": "2026-11-25T05:17:35+00:00",
+      "at": "2026-12-02T04:26:08+00:00",
       "failure_category": "empty_response",
       "error": "All configured LLM attempts failed (empty_response): quota_exhausted",
       "attempts": [
@@ -588,7 +1252,7 @@
           "task": "relevance_compact_review",
           "provider": "gemini",
           "model": "",
-          "at": "2026-11-25T05:17:17+00:00",
+          "at": "2026-12-02T04:25:45+00:00",
           "status": "skipped",
           "failure_category": "authentication_failed",
           "error": "authentication_failed"
@@ -597,7 +1261,7 @@
           "task": "relevance_compact_review",
           "provider": "bigmodel",
           "model": "glm-5.3-flash",
-          "at": "2026-11-25T05:17:17+00:00",
+          "at": "2026-12-02T04:25:45+00:00",
           "status": "skipped",
           "failure_category": "model_cooldown",
           "error": "model is temporarily cooling down"
@@ -606,7 +1270,7 @@
           "task": "relevance_compact_review",
           "provider": "siliconflow",
           "model": "",
-          "at": "2026-11-25T05:17:17+00:00",
+          "at": "2026-12-02T04:25:45+00:00",
           "status": "skipped",
           "failure_category": "cooldown",
           "error": "timeout"
@@ -614,17 +1278,17 @@
         {
           "task": "relevance_compact_review",
           "provider": "mistral",
-          "model": "mistral-small-latest",
-          "at": "2026-11-25T05:17:17+00:00",
+          "model": "",
+          "at": "2026-12-02T04:25:45+00:00",
           "status": "skipped",
-          "failure_category": "model_cooldown",
-          "error": "model is temporarily cooling down"
+          "failure_category": "quota_exhausted",
+          "error": "quota_exhausted"
         },
         {
           "task": "relevance_compact_review",
           "provider": "deepseek",
           "model": "",
-          "at": "2026-11-25T05:17:17+00:00",
+          "at": "2026-12-02T04:25:45+00:00",
           "status": "skipped",
           "failure_category": "quota_exhausted",
           "error": "quota_exhausted"
@@ -634,29 +1298,451 @@
           "provider": "openrouter",
           "model": "openrouter/free",
           "retry_index": 0,
-          "at": "2026-11-25T05:17:17+00:00",
+          "at": "2026-12-02T04:25:45+00:00",
           "system_chars": 2207,
-          "prompt_chars": 4035,
+          "prompt_chars": 8230,
           "status": "failed",
           "failure_category": "empty_response",
           "error_type": "LLMError",
-          "error": "openrouter returned empty content: {'id': 'gen-1795583837-F0aK8wCaIeWrWug92Dwq', 'object': 'chat.completion', 'created': 1795583837, 'model': 'recursive/flint-v1.0:free', 'provider': 'Recursive', 'system_fingerprint': None, 'service_tier': None, 'choices': [{'index': 0, 'logprobs': None, 'finish_reason': 'length', 'native_finish_reason': 'length', 'message': {'role': 'assistant', 'content': None, 'refusal': None, 'reasoning': 'We need answer final JSON only. Need adjudicate record. We have task contract. Need decide code for record r50. Need use supplied topic contract, retrieval provenance, entity matches, evidence sentences. But only given record fields. Need infer.\\n\\nRecord r50: t \"Human movement emerges as key predictor of Bundibugyo Ebola spread - Digital Journal\"\\nq [\"Bundibugyo virus\",\"Zaire ebolavirus\"]\\nch [], ih [], qh [], cx [\"human\"], rh [], xh [], route reject, ev [], py re",
-          "elapsed_ms": 18643
+          "error": "openrouter returned empty content: {'id': 'gen-1796185545-GwCGnk0fvoc0yamXvjGC', 'object': 'chat.completion', 'created': 1796185545, 'model': 'nvidia/nemotron-3.5-lightning:free', 'provider': 'Nvidia', 'system_fingerprint': None, 'service_tier': None, 'choices': [{'index': 0, 'logprobs': None, 'finish_reason': 'length', 'native_finish_reason': 'length', 'message': {'role': 'assistant', 'content': None, 'refusal': None, 'reasoning': 'Here\\'s a thinking process:\\n\\n1. **Understand the Goal**: The user wants me to act as a biomedical relevance adjudicator for a specific pathogen profile (Ebola viruses). I need to evaluate a set of records based on detailed rules and output compact JSON with decision codes (A, C, S, B, N, U) for each record ID.\\n\\n2. **Analyze the Input Structure**:\\n - `task`: \"Use the compact Python-extracted evidence. A=target main subject; C=material comparative/co-infec",
+          "elapsed_ms": 22699
         },
         {
           "task": "relevance_compact_review",
           "provider": "groq",
           "model": "",
-          "at": "2026-11-25T05:17:35+00:00",
+          "at": "2026-12-02T04:26:08+00:00",
           "status": "skipped",
           "failure_category": "quota_exhausted",
           "error": "quota_exhausted"
         }
       ],
       "context": {
-        "kind": "news",
+        "kind": "paper",
         "record_ids": [
-          "r50"
+          "r35",
+          "r36",
+          "r37",
+          "r38"
+        ]
+      }
+    },
+    {
+      "task": "relevance_compact_review",
+      "at": "2026-12-02T04:29:16+00:00",
+      "failure_category": "timeout",
+      "error": "All configured LLM attempts failed (timeout): quota_exhausted",
+      "attempts": [
+        {
+          "task": "relevance_compact_review",
+          "provider": "gemini",
+          "model": "",
+          "at": "2026-12-02T04:27:17+00:00",
+          "status": "skipped",
+          "failure_category": "authentication_failed",
+          "error": "authentication_failed"
+        },
+        {
+          "task": "relevance_compact_review",
+          "provider": "bigmodel",
+          "model": "glm-5.3-flash",
+          "at": "2026-12-02T04:27:17+00:00",
+          "status": "skipped",
+          "failure_category": "model_cooldown",
+          "error": "model is temporarily cooling down"
+        },
+        {
+          "task": "relevance_compact_review",
+          "provider": "siliconflow",
+          "model": "Qwen/Qwen3-8B",
+          "retry_index": 0,
+          "at": "2026-12-02T04:27:17+00:00",
+          "system_chars": 2207,
+          "prompt_chars": 40317,
+          "status": "failed",
+          "failure_category": "timeout",
+          "error_type": "RuntimeError",
+          "error": "HTTP request failed: https://api.siliconflow.cn/v1/chat/completions: HTTPSConnectionPool(host='api.siliconflow.cn', port=443): Read timed out. (read timeout=90)",
+          "elapsed_ms": 90021
+        },
+        {
+          "task": "relevance_compact_review",
+          "provider": "mistral",
+          "model": "",
+          "at": "2026-12-02T04:28:47+00:00",
+          "status": "skipped",
+          "failure_category": "quota_exhausted",
+          "error": "quota_exhausted"
+        },
+        {
+          "task": "relevance_compact_review",
+          "provider": "deepseek",
+          "model": "",
+          "at": "2026-12-02T04:28:47+00:00",
+          "status": "skipped",
+          "failure_category": "quota_exhausted",
+          "error": "quota_exhausted"
+        },
+        {
+          "task": "relevance_compact_review",
+          "provider": "openrouter",
+          "model": "openrouter/free",
+          "retry_index": 0,
+          "at": "2026-12-02T04:28:47+00:00",
+          "system_chars": 2207,
+          "prompt_chars": 40317,
+          "status": "failed",
+          "failure_category": "empty_response",
+          "error_type": "LLMError",
+          "error": "openrouter returned empty content: {'id': 'gen-1796185727-lbvGKpOiINmDOkeIWQDA', 'object': 'chat.completion', 'created': 1796185727, 'model': 'nvidia/nemotron-3.5-super-vl:free', 'provider': 'Nvidia', 'system_fingerprint': None, 'service_tier': None, 'choices': [{'index': 0, 'logprobs': None, 'finish_reason': 'length', 'native_finish_reason': 'length', 'message': {'role': 'assistant', 'content': None, 'refusal': None, 'reasoning': 'The user wants me to adjudicate biomedical relevance for a set of records against an Ebola virus profile. I need to output compact JSON only with exactly the requested record IDs and decision schema: {\"d\":[{\"id\":\"record id\",\"c\":\"A|C|S|B|N|U\",\"p\":0,\"r\":\"short reason code\"}]}\\n\\nLet me analyze each record carefully against the topic contract.\\n\\nProfile: Ebola viruses / orthoebolaviruses and Ebola virus disease. Target entities: Ebola virus, ebolavirus, Sudan vi",
+          "elapsed_ms": 29062
+        },
+        {
+          "task": "relevance_compact_review",
+          "provider": "groq",
+          "model": "",
+          "at": "2026-12-02T04:29:16+00:00",
+          "status": "skipped",
+          "failure_category": "quota_exhausted",
+          "error": "quota_exhausted"
+        }
+      ],
+      "context": {
+        "kind": "paper",
+        "record_ids": [
+          "r80",
+          "r81",
+          "r82",
+          "r83",
+          "r84",
+          "r85",
+          "r86",
+          "r87",
+          "r88",
+          "r89",
+          "r90",
+          "r91",
+          "r93",
+          "r94",
+          "r95",
+          "r96",
+          "r97",
+          "r98",
+          "r99",
+          "r100",
+          "r101",
+          "r102",
+          "r103",
+          "r104",
+          "r105",
+          "r106",
+          "r107",
+          "r108",
+          "r109",
+          "r110",
+          "r111",
+          "r112",
+          "r113",
+          "r114",
+          "r115",
+          "r116",
+          "r117",
+          "r118",
+          "r119",
+          "r120",
+          "r121",
+          "r122",
+          "r123",
+          "r124",
+          "r125",
+          "r126"
+        ]
+      }
+    },
+    {
+      "task": "relevance_compact_review",
+      "at": "2026-12-02T04:29:25+00:00",
+      "failure_category": "rate_limited",
+      "error": "All configured LLM attempts failed (rate_limited): quota_exhausted",
+      "attempts": [
+        {
+          "task": "relevance_compact_review",
+          "provider": "gemini",
+          "model": "",
+          "at": "2026-12-02T04:29:16+00:00",
+          "status": "skipped",
+          "failure_category": "authentication_failed",
+          "error": "authentication_failed"
+        },
+        {
+          "task": "relevance_compact_review",
+          "provider": "bigmodel",
+          "model": "glm-5.3-flash",
+          "retry_index": 0,
+          "at": "2026-12-02T04:29:16+00:00",
+          "system_chars": 2207,
+          "prompt_chars": 24048,
+          "status": "failed",
+          "failure_category": "rate_limited",
+          "error_type": "RuntimeError",
+          "error": "HTTP request failed: https://open.bigmodel.cn/api/paas/v4/chat/completions: HTTP status 429: retryable status 429; response={\"error\":{\"code\":\"1113\",\"message\":\"Insufficient balance or no resource package. Please recharge.\"}}",
+          "elapsed_ms": 1036
+        },
+        {
+          "task": "relevance_compact_review",
+          "provider": "siliconflow",
+          "model": "",
+          "at": "2026-12-02T04:29:17+00:00",
+          "status": "skipped",
+          "failure_category": "cooldown",
+          "error": "timeout"
+        },
+        {
+          "task": "relevance_compact_review",
+          "provider": "mistral",
+          "model": "",
+          "at": "2026-12-02T04:29:17+00:00",
+          "status": "skipped",
+          "failure_category": "quota_exhausted",
+          "error": "quota_exhausted"
+        },
+        {
+          "task": "relevance_compact_review",
+          "provider": "deepseek",
+          "model": "",
+          "at": "2026-12-02T04:29:17+00:00",
+          "status": "skipped",
+          "failure_category": "quota_exhausted",
+          "error": "quota_exhausted"
+        },
+        {
+          "task": "relevance_compact_review",
+          "provider": "openrouter",
+          "model": "openrouter/free",
+          "retry_index": 0,
+          "at": "2026-12-02T04:29:17+00:00",
+          "system_chars": 2207,
+          "prompt_chars": 24048,
+          "status": "failed",
+          "failure_category": "empty_response",
+          "error_type": "LLMError",
+          "error": "openrouter returned empty content: {'id': 'gen-1796185757-OA1SeK9Bg4LImDQmZlwq', 'object': 'chat.completion', 'created': 1796185757, 'model': 'baidu/ernie-5.5-flash-preview:free', 'provider': 'Baidu', 'system_fingerprint': None, 'service_tier': None, 'choices': [{'index': 0, 'logprobs': None, 'finish_reason': 'length', 'native_finish_reason': 'length', 'message': {'role': 'assistant', 'content': None, 'refusal': None, 'reasoning': 'We need answer only JSON object. Need adjudicate records r80-r103 (some missing r92?). Need use compact evidence. Scope Ebola viruses. Need decide codes A/C/S/B/N/U. Need output exactly requested record IDs and decision schema. Need reason compact.\\n\\nWe need analyze each record. Target entities include Ebola virus, ebolavirus, Sudan virus, Bundibugyo, Tai Forest, Zaire, diseases. Related entities Marburg, Ravn, cuevavirus, Lassa, Reston, Bombali etc. Hard exc",
+          "elapsed_ms": 8138
+        },
+        {
+          "task": "relevance_compact_review",
+          "provider": "groq",
+          "model": "",
+          "at": "2026-12-02T04:29:25+00:00",
+          "status": "skipped",
+          "failure_category": "quota_exhausted",
+          "error": "quota_exhausted"
+        }
+      ],
+      "context": {
+        "kind": "paper",
+        "record_ids": [
+          "r80",
+          "r81",
+          "r82",
+          "r83",
+          "r84",
+          "r85",
+          "r86",
+          "r87",
+          "r88",
+          "r89",
+          "r90",
+          "r91",
+          "r93",
+          "r94",
+          "r95",
+          "r96",
+          "r97",
+          "r98",
+          "r99",
+          "r100",
+          "r101",
+          "r102",
+          "r103"
+        ]
+      }
+    },
+    {
+      "task": "relevance_compact_review",
+      "at": "2026-12-02T04:29:39+00:00",
+      "failure_category": "empty_response",
+      "error": "All configured LLM attempts failed (empty_response): quota_exhausted",
+      "attempts": [
+        {
+          "task": "relevance_compact_review",
+          "provider": "gemini",
+          "model": "",
+          "at": "2026-12-02T04:29:25+00:00",
+          "status": "skipped",
+          "failure_category": "authentication_failed",
+          "error": "authentication_failed"
+        },
+        {
+          "task": "relevance_compact_review",
+          "provider": "bigmodel",
+          "model": "glm-5.3-flash",
+          "at": "2026-12-02T04:29:25+00:00",
+          "status": "skipped",
+          "failure_category": "model_cooldown",
+          "error": "model is temporarily cooling down"
+        },
+        {
+          "task": "relevance_compact_review",
+          "provider": "siliconflow",
+          "model": "",
+          "at": "2026-12-02T04:29:25+00:00",
+          "status": "skipped",
+          "failure_category": "cooldown",
+          "error": "timeout"
+        },
+        {
+          "task": "relevance_compact_review",
+          "provider": "mistral",
+          "model": "",
+          "at": "2026-12-02T04:29:25+00:00",
+          "status": "skipped",
+          "failure_category": "quota_exhausted",
+          "error": "quota_exhausted"
+        },
+        {
+          "task": "relevance_compact_review",
+          "provider": "deepseek",
+          "model": "",
+          "at": "2026-12-02T04:29:25+00:00",
+          "status": "skipped",
+          "failure_category": "quota_exhausted",
+          "error": "quota_exhausted"
+        },
+        {
+          "task": "relevance_compact_review",
+          "provider": "openrouter",
+          "model": "openrouter/free",
+          "retry_index": 0,
+          "at": "2026-12-02T04:29:25+00:00",
+          "system_chars": 2207,
+          "prompt_chars": 13467,
+          "status": "failed",
+          "failure_category": "empty_response",
+          "error_type": "LLMError",
+          "error": "openrouter returned empty content: {'id': 'gen-1796185765-hyA1rF1Lx6oFEgxJIM5j', 'object': 'chat.completion', 'created': 1796185765, 'model': 'nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free', 'provider': 'Nvidia', 'system_fingerprint': None, 'service_tier': None, 'choices': [{'index': 0, 'logprobs': None, 'finish_reason': 'length', 'native_finish_reason': 'length', 'message': {'role': 'assistant', 'content': None, 'refusal': None, 'reasoning': 'We need to read the task: Use compact Python-extracted evidence. Determine decision codes A, C, S, B, N, U for each record ID.\\n\\nWe have records list with ids r80 to r90. For each record, we need to decide based on the evidence and the topic contract.\\n\\nWe must consider target entities list: includes Ebola virus, ebolavirus, Sudan virus, Bundibugyo virus, Taï Forest virus, Tai Forest virus, Zaire ebolavirus, Ebola virus disease, Ebola diseas",
+          "elapsed_ms": 13422
+        },
+        {
+          "task": "relevance_compact_review",
+          "provider": "groq",
+          "model": "",
+          "at": "2026-12-02T04:29:39+00:00",
+          "status": "skipped",
+          "failure_category": "quota_exhausted",
+          "error": "quota_exhausted"
+        }
+      ],
+      "context": {
+        "kind": "paper",
+        "record_ids": [
+          "r80",
+          "r81",
+          "r82",
+          "r83",
+          "r84",
+          "r85",
+          "r86",
+          "r87",
+          "r88",
+          "r89",
+          "r90"
+        ]
+      }
+    },
+    {
+      "task": "relevance_compact_review",
+      "at": "2026-12-02T04:30:07+00:00",
+      "failure_category": "empty_response",
+      "error": "All configured LLM attempts failed (empty_response): quota_exhausted",
+      "attempts": [
+        {
+          "task": "relevance_compact_review",
+          "provider": "gemini",
+          "model": "",
+          "at": "2026-12-02T04:29:39+00:00",
+          "status": "skipped",
+          "failure_category": "authentication_failed",
+          "error": "authentication_failed"
+        },
+        {
+          "task": "relevance_compact_review",
+          "provider": "bigmodel",
+          "model": "glm-5.3-flash",
+          "at": "2026-12-02T04:29:39+00:00",
+          "status": "skipped",
+          "failure_category": "model_cooldown",
+          "error": "model is temporarily cooling down"
+        },
+        {
+          "task": "relevance_compact_review",
+          "provider": "siliconflow",
+          "model": "",
+          "at": "2026-12-02T04:29:39+00:00",
+          "status": "skipped",
+          "failure_category": "cooldown",
+          "error": "timeout"
+        },
+        {
+          "task": "relevance_compact_review",
+          "provider": "mistral",
+          "model": "",
+          "at": "2026-12-02T04:29:39+00:00",
+          "status": "skipped",
+          "failure_category": "quota_exhausted",
+          "error": "quota_exhausted"
+        },
+        {
+          "task": "relevance_compact_review",
+          "provider": "deepseek",
+          "model": "",
+          "at": "2026-12-02T04:29:39+00:00",
+          "status": "skipped",
+          "failure_category": "quota_exhausted",
+          "error": "quota_exhausted"
+        },
+        {
+          "task": "relevance_compact_review",
+          "provider": "openrouter",
+          "model": "openrouter/free",
+          "retry_index": 0,
+          "at": "2026-12-02T04:29:39+00:00",
+          "system_chars": 2207,
+          "prompt_chars": 9560,
+          "status": "failed",
+          "failure_category": "empty_response",
+          "error_type": "LLMError",
+          "error": "openrouter returned empty content: {'id': 'gen-1796185779-ebCkRh3OzxQRCrRKHmjP', 'object': 'chat.completion', 'created': 1796185779, 'model': 'nvidia/nemotron-3.5-lightning:free', 'provider': 'Nvidia', 'system_fingerprint': None, 'service_tier': None, 'choices': [{'index': 0, 'logprobs': None, 'finish_reason': 'length', 'native_finish_reason': 'length', 'message': {'role': 'assistant', 'content': None, 'refusal': None, 'reasoning': 'Here\\'s a thinking process:\\n\\n1. **Analyze User Input:**\\n - **Task:** Use compact Python-extracted evidence to assign decision codes (A, C, S, B, N, U) to records.\\n - **Kind:** paper\\n - **Scope:** `profile_id: \"ebola_viruses\"`, topic: [\"Ebola viruses\", \"埃博拉病毒类群\"]\\n - **Scope Statement:** Human-pathogenic orthoebolaviruses and Ebola virus disease; Reston and Bombali viruses are comparison/background entities unless human disease evidence is explicit. Biolo",
+          "elapsed_ms": 28847
+        },
+        {
+          "task": "relevance_compact_review",
+          "provider": "groq",
+          "model": "",
+          "at": "2026-12-02T04:30:07+00:00",
+          "status": "skipped",
+          "failure_category": "quota_exhausted",
+          "error": "quota_exhausted"
+        }
+      ],
+      "context": {
+        "kind": "paper",
+        "record_ids": [
+          "r80",
+          "r81",
+          "r82",
+          "r83",
+          "r84"
         ]
       }
     }
@@ -713,7 +1799,7 @@
       "status": "discovered",
       "endpoint": "https://api.siliconflow.cn/v1/models",
       "discovery_enabled": true,
-      "discovered_count": 57,
+      "discovered_count": 58,
       "discovered_models": [
         "Qwen/Qwen3-8B",
         "LoRA/Qwen/Qwen2.5-7B-Instruct",
@@ -783,76 +1869,6 @@
         "Qwen/Qwen3-32B",
         "Qwen/Qwen3-Coder-30B-A3B-Instruct",
         "Qwen/Qwen3-Omni-30B-A3B-Captioner"
-      ],
-      "ignored_retired_models": [],
-      "gemini_lite_preferred": false,
-      "failure_category": "",
-      "error": ""
-    },
-    "mistral": {
-      "status": "discovered",
-      "endpoint": "https://api.mistral.ai/v1/models",
-      "discovery_enabled": true,
-      "discovered_count": 25,
-      "discovered_models": [
-        "mistral-small-latest",
-        "mistral-small-2603",
-        "magistral-small-latest",
-        "ministral-14b-2512",
-        "ministral-14b-latest",
-        "ministral-3b-2512",
-        "ministral-3b-latest",
-        "ministral-8b-2512",
-        "ministral-8b-latest",
-        "voxtral-small-2507",
-        "voxtral-small-latest",
-        "mistral-code-fim-latest",
-        "mistral-code-latest",
-        "mistral-medium",
-        "mistral-medium-2604",
-        "mistral-medium-3",
-        "mistral-medium-3-5",
-        "mistral-medium-3.5",
-        "mistral-medium-latest",
-        "mistral-vibe-cli-fast",
-        "mistral-vibe-cli-latest",
-        "mistral-vibe-cli-with-tools",
-        "codestral-2508",
-        "codestral-latest",
-        "magistral-medium-latest"
-      ],
-      "explicit_preferences": [
-        "mistral-small-latest"
-      ],
-      "fallback_models": [
-        "mistral-small-latest"
-      ],
-      "selected_candidates": [
-        "mistral-small-latest",
-        "mistral-small-2603",
-        "magistral-small-latest",
-        "ministral-14b-2512",
-        "ministral-14b-latest",
-        "ministral-3b-2512",
-        "ministral-3b-latest",
-        "ministral-8b-2512",
-        "ministral-8b-latest",
-        "voxtral-small-2507",
-        "voxtral-small-latest",
-        "mistral-code-fim-latest",
-        "mistral-code-latest",
-        "mistral-medium",
-        "mistral-medium-2604",
-        "mistral-medium-3",
-        "mistral-medium-3-5",
-        "mistral-medium-3.5",
-        "mistral-medium-latest",
-        "mistral-vibe-cli-fast",
-        "mistral-vibe-cli-latest",
-        "mistral-vibe-cli-with-tools",
-        "codestral-2508",
-        "codestral-latest",
-        "magistral-medium-latest"
       ],
       "ignored_retired_models": [],
       "gemini_lite_preferred": false,
@@ -863,18 +1879,17 @@
       "status": "discovered",
       "endpoint": "https://openrouter.ai/api/v1/models",
       "discovery_enabled": true,
-      "discovered_count": 14,
+      "discovered_count": 13,
       "discovered_models": [
         "openrouter/free",
         "liquid/lfm-3-1.7b:free",
-        "inclusionai/ling-3.2-flash:free",
         "google/gemma-4-26b-a4b-it:free",
         "google/gemma-4-31b-it:free",
         "nvidia/nemotron-3-ultra-550b-a55b:free",
         "nvidia/nemotron-3.5-lightning:free",
         "nvidia/nemotron-3.5-super-vl:free",
-        "particle-ai/particle-1:free",
         "recursive/flint-v1.0:free",
+        "scaledown/toolcall:free",
         "baidu/ernie-5.5-flash-preview:free",
         "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
         "google/lyria-3-clip-preview",
@@ -889,14 +1904,13 @@
       "selected_candidates": [
         "openrouter/free",
         "liquid/lfm-3-1.7b:free",
-        "inclusionai/ling-3.2-flash:free",
         "google/gemma-4-26b-a4b-it:free",
         "google/gemma-4-31b-it:free",
         "nvidia/nemotron-3-ultra-550b-a55b:free",
         "nvidia/nemotron-3.5-lightning:free",
         "nvidia/nemotron-3.5-super-vl:free",
-        "particle-ai/particle-1:free",
         "recursive/flint-v1.0:free",
+        "scaledown/toolcall:free",
         "baidu/ernie-5.5-flash-preview:free",
         "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
         "google/lyria-3-clip-preview",
@@ -954,7 +1968,7 @@
         "status": "not_supported"
       },
       "last_failure_category": "authentication_failed",
-      "last_failure_at": 1795571382.3741028,
+      "last_failure_at": 1796173682.187419,
       "cooldown_remaining_seconds": 0
     },
     "groq": {
@@ -962,22 +1976,29 @@
       "provider": "groq",
       "status": "quota_exhausted",
       "disabled_reason": "quota_exhausted",
-      "requests": 2,
-      "successes": 1,
-      "failures": 1,
-      "prompt_tokens": 119,
-      "completion_tokens": 81,
-      "total_tokens": 200,
+      "requests": 20,
+      "successes": 2,
+      "failures": 18,
+      "prompt_tokens": 3638,
+      "completion_tokens": 1167,
+      "total_tokens": 4805,
       "models": {
         "openai/gpt-oss-120b": {
           "status": "quota_exhausted",
-          "requests": 2,
-          "successes": 1,
-          "prompt_tokens": 119,
-          "completion_tokens": 81,
-          "total_tokens": 200,
-          "failures": 1,
+          "requests": 16,
+          "successes": 2,
+          "prompt_tokens": 3638,
+          "completion_tokens": 1167,
+          "total_tokens": 4805,
+          "failures": 14,
           "last_failure_category": "quota_exhausted",
+          "cooldown_remaining_seconds": 0
+        },
+        "openai/gpt-oss-20b": {
+          "requests": 4,
+          "failures": 4,
+          "last_failure_category": "quota_exhausted",
+          "status": "quota_exhausted",
           "cooldown_remaining_seconds": 0
         }
       },
@@ -985,7 +2006,7 @@
         "status": "not_supported"
       },
       "last_failure_category": "quota_exhausted",
-      "last_failure_at": 1795571746.7616804,
+      "last_failure_at": 1796184148.792521,
       "cooldown_remaining_seconds": 0
     },
     "openrouter": {
@@ -993,30 +2014,30 @@
       "provider": "openrouter",
       "status": "healthy",
       "disabled_reason": "",
-      "requests": 54,
-      "successes": 2,
-      "failures": 52,
-      "prompt_tokens": 3958,
-      "completion_tokens": 1061,
-      "total_tokens": 5019,
+      "requests": 67,
+      "successes": 3,
+      "failures": 64,
+      "prompt_tokens": 3224,
+      "completion_tokens": 1317,
+      "total_tokens": 4541,
       "models": {
         "openrouter/free": {
           "status": "cooldown",
-          "requests": 42,
-          "successes": 2,
-          "prompt_tokens": 3958,
-          "completion_tokens": 1061,
-          "total_tokens": 5019,
-          "failures": 40,
+          "requests": 50,
+          "successes": 3,
+          "prompt_tokens": 3224,
+          "completion_tokens": 1317,
+          "total_tokens": 4541,
+          "failures": 47,
           "last_failure_category": "rate_limited",
-          "cooldown_remaining_seconds": 53.5
+          "cooldown_remaining_seconds": 49.9
         },
         "liquid/lfm-3-1.7b:free": {
-          "requests": 12,
-          "failures": 12,
+          "requests": 17,
+          "failures": 17,
           "last_failure_category": "rate_limited",
           "status": "cooldown",
-          "cooldown_remaining_seconds": 53.5
+          "cooldown_remaining_seconds": 50.0
         }
       },
       "account": {
@@ -1029,41 +2050,41 @@
         "usage_monthly": 0
       },
       "last_failure_category": "rate_limited",
-      "last_failure_at": 1795589105.2412875,
+      "last_failure_at": 1796191353.689263,
       "cooldown_remaining_seconds": 0
     },
     "mistral": {
       "configured": true,
       "provider": "mistral",
-      "status": "healthy",
-      "disabled_reason": "",
-      "requests": 148,
+      "status": "quota_exhausted",
+      "disabled_reason": "quota_exhausted",
+      "requests": 2,
       "successes": 0,
-      "failures": 148,
+      "failures": 2,
       "prompt_tokens": 0,
       "completion_tokens": 0,
       "total_tokens": 0,
       "models": {
         "mistral-small-latest": {
-          "requests": 82,
-          "failures": 82,
-          "last_failure_category": "rate_limited",
-          "status": "cooldown",
+          "requests": 1,
+          "failures": 1,
+          "last_failure_category": "quota_exhausted",
+          "status": "quota_exhausted",
           "cooldown_remaining_seconds": 0
         },
         "mistral-small-2603": {
-          "requests": 66,
-          "failures": 66,
-          "last_failure_category": "rate_limited",
-          "status": "cooldown",
+          "requests": 1,
+          "failures": 1,
+          "last_failure_category": "quota_exhausted",
+          "status": "quota_exhausted",
           "cooldown_remaining_seconds": 0
         }
       },
       "account": {
         "status": "not_supported"
       },
-      "last_failure_category": "rate_limited",
-      "last_failure_at": 1795588987.484,
+      "last_failure_category": "quota_exhausted",
+      "last_failure_at": 1796173685.958687,
       "cooldown_remaining_seconds": 0
     },
     "siliconflow": {
@@ -1071,33 +2092,33 @@
       "provider": "siliconflow",
       "status": "healthy",
       "disabled_reason": "",
-      "requests": 409,
-      "successes": 369,
-      "failures": 40,
-      "prompt_tokens": 933168,
-      "completion_tokens": 165534,
-      "total_tokens": 1098702,
+      "requests": 405,
+      "successes": 355,
+      "failures": 50,
+      "prompt_tokens": 936912,
+      "completion_tokens": 177303,
+      "total_tokens": 1114215,
       "models": {
         "Qwen/Qwen3-8B": {
           "status": "failed",
-          "requests": 385,
-          "successes": 357,
-          "prompt_tokens": 892544,
-          "completion_tokens": 158356,
-          "total_tokens": 1050900,
-          "failures": 28,
+          "requests": 374,
+          "successes": 339,
+          "prompt_tokens": 877721,
+          "completion_tokens": 166959,
+          "total_tokens": 1044680,
+          "failures": 35,
           "last_failure_category": "validation_failed",
           "cooldown_remaining_seconds": 0
         },
         "LoRA/Qwen/Qwen2.5-7B-Instruct": {
-          "requests": 24,
-          "failures": 12,
-          "last_failure_category": "validation_failed",
           "status": "failed",
-          "successes": 12,
-          "prompt_tokens": 40624,
-          "completion_tokens": 7178,
-          "total_tokens": 47802,
+          "requests": 31,
+          "successes": 16,
+          "prompt_tokens": 59191,
+          "completion_tokens": 10344,
+          "total_tokens": 69535,
+          "failures": 15,
+          "last_failure_category": "validation_failed",
           "cooldown_remaining_seconds": 0
         }
       },
@@ -1107,7 +2128,7 @@
         "error": "HTTP request failed: https://api.siliconflow.cn/v1/user/info: HTTP status 410: 410 Client Error: Gone for url: https://api.siliconflow.cn/v1/user/info; response={\"code\":20092,\"message\":\"This endpoint is deprecated and is no longer available.\",\"data\":null}"
       },
       "last_failure_category": "validation_failed",
-      "last_failure_at": 1795589105.0105562,
+      "last_failure_at": 1796191353.523984,
       "cooldown_remaining_seconds": 0
     },
     "bigmodel": {
@@ -1115,23 +2136,23 @@
       "provider": "bigmodel",
       "status": "healthy",
       "disabled_reason": "",
-      "requests": 318,
+      "requests": 294,
       "successes": 0,
-      "failures": 318,
+      "failures": 294,
       "prompt_tokens": 0,
       "completion_tokens": 0,
       "total_tokens": 0,
       "models": {
         "glm-5.3-flash": {
-          "requests": 175,
-          "failures": 175,
+          "requests": 162,
+          "failures": 162,
           "last_failure_category": "rate_limited",
           "status": "cooldown",
           "cooldown_remaining_seconds": 0
         },
         "glm-5.3-flashx": {
-          "requests": 143,
-          "failures": 143,
+          "requests": 132,
+          "failures": 132,
           "last_failure_category": "rate_limited",
           "status": "cooldown",
           "cooldown_remaining_seconds": 0
@@ -1141,7 +2162,7 @@
         "status": "not_supported"
       },
       "last_failure_category": "rate_limited",
-      "last_failure_at": 1795588984.8357272,
+      "last_failure_at": 1796191219.9702542,
       "cooldown_remaining_seconds": 0
     },
     "deepseek": {
@@ -1188,7 +2209,7 @@
         ]
       },
       "last_failure_category": "quota_exhausted",
-      "last_failure_at": 1795571394.6133015,
+      "last_failure_at": 1796173693.043694,
       "cooldown_remaining_seconds": 0
     }
   }
