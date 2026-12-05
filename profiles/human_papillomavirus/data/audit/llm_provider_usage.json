@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-05T01:59:14+00:00",
+  "generated_at": "2026-12-05T06:09:43+00:00",
   "shared_state_file": "/tmp/pif_data_repo/shared/state/provider_quota_daily.json",
   "provider_order": {
     "extract": [
@@ -64,15 +64,15 @@
   "task_failures": [
     {
       "task": "relevance_compact_review",
-      "at": "2026-12-05T00:10:24+00:00",
-      "failure_category": "quota_exhausted",
-      "error": "All configured LLM attempts failed (quota_exhausted): HTTP request failed: https://api.groq.com/openai/v1/chat/completions: HTTP status 413: 413 Client Error: Payload Too Large for url: https://api.groq.com/openai/v1/chat/completions; response={\"error\":{\"message\":\"Request too large for model `openai/gpt-oss-120b` in organization `org_01kxfxy383e72t9rgc2e5r3bja` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Requested 9126, please reduce your message size and try again. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing\",\"type\":\"tokens\",\"code\":\"rate_limit_exceeded\"}}",
+      "at": "2026-12-05T04:40:39+00:00",
+      "failure_category": "rate_limited",
+      "error": "All configured LLM attempts failed (rate_limited): HTTP request failed: https://api.groq.com/openai/v1/chat/completions: HTTP status 429: retryable status 429; response={\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kxfxy383e72t9rgc2e5r3bja` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 6843, Requested 1764. Please try again in 4.5525s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing\",\"type\":\"tokens\",\"code\":\"rate_limit_exceeded\"}}",
       "attempts": [
         {
           "task": "relevance_compact_review",
           "provider": "gemini",
           "model": "",
-          "at": "2026-12-05T00:08:13+00:00",
+          "at": "2026-12-05T04:40:38+00:00",
           "status": "skipped",
           "failure_category": "authentication_failed",
           "error": "authentication_failed"
@@ -81,30 +81,30 @@
           "task": "relevance_compact_review",
           "provider": "bigmodel",
           "model": "glm-5.3-flash",
-          "at": "2026-12-05T00:08:13+00:00",
-          "status": "skipped",
-          "failure_category": "model_cooldown",
-          "error": "model is temporarily cooling down"
+          "retry_index": 0,
+          "at": "2026-12-05T04:40:38+00:00",
+          "system_chars": 2207,
+          "prompt_chars": 3685,
+          "status": "failed",
+          "failure_category": "rate_limited",
+          "error_type": "RuntimeError",
+          "error": "HTTP request failed: https://open.bigmodel.cn/api/paas/v4/chat/completions: HTTP status 429: retryable status 429; response={\"error\":{\"code\":\"1113\",\"message\":\"Insufficient balance or no resource package. Please recharge.\"}}",
+          "elapsed_ms": 708
         },
         {
           "task": "relevance_compact_review",
           "provider": "siliconflow",
-          "model": "Qwen/Qwen3-8B",
-          "retry_index": 0,
-          "at": "2026-12-05T00:08:13+00:00",
-          "system_chars": 2207,
-          "prompt_chars": 36422,
-          "status": "failed",
-          "failure_category": "timeout",
-          "error_type": "RuntimeError",
-          "error": "HTTP request failed: https://api.siliconflow.cn/v1/chat/completions: HTTPSConnectionPool(host='api.siliconflow.cn', port=443): Read timed out. (read timeout=90)",
-          "elapsed_ms": 90050
+          "model": "",
+          "at": "2026-12-05T04:40:39+00:00",
+          "status": "skipped",
+          "failure_category": "cooldown",
+          "error": "timeout"
         },
         {
           "task": "relevance_compact_review",
           "provider": "mistral",
           "model": "",
-          "at": "2026-12-05T00:09:43+00:00",
+          "at": "2026-12-05T04:40:39+00:00",
           "status": "skipped",
           "failure_category": "quota_exhausted",
           "error": "quota_exhausted"
@@ -113,7 +113,7 @@
           "task": "relevance_compact_review",
           "provider": "deepseek",
           "model": "",
-          "at": "2026-12-05T00:09:43+00:00",
+          "at": "2026-12-05T04:40:39+00:00",
           "status": "skipped",
           "failure_category": "quota_exhausted",
           "error": "quota_exhausted"
@@ -122,265 +122,107 @@
           "task": "relevance_compact_review",
           "provider": "openrouter",
           "model": "openrouter/free",
-          "retry_index": 0,
-          "at": "2026-12-05T00:09:43+00:00",
-          "system_chars": 2207,
-          "prompt_chars": 36422,
-          "status": "failed",
-          "failure_category": "empty_response",
-          "error_type": "LLMError",
-          "error": "openrouter returned empty content: {'id': 'gen-1796429383-gOSnorsW5l7zsAAXOPOU', 'object': 'chat.completion', 'created': 1796429383, 'model': 'recursive/flint-v1.1:free', 'provider': 'Recursive', 'system_fingerprint': None, 'service_tier': None, 'choices': [{'index': 0, 'logprobs': None, 'finish_reason': 'length', 'native_finish_reason': 'length', 'message': {'role': 'assistant', 'content': None, 'refusal': None, 'reasoning': 'Let me analyze each record carefully according to the rules.\\n\\nTarget profile: Human papillomaviruses, HPV types and explicitly HPV-associated disease. Target entities include HPV16, HPV18, HPV31, etc., high-risk HPV, oncogenic HPV, HPV-associated cervical cancer, etc. Related entities: bovine papillomavirus, canine papillomavirus, equine papillomavirus, papillomavirus-like particle without human context. Hard excluded: none.\\n\\nRecords:\\n\\nr176: query HPV 16. Evi",
-          "elapsed_ms": 40483
+          "at": "2026-12-05T04:40:39+00:00",
+          "status": "skipped",
+          "failure_category": "model_cooldown",
+          "error": "model is temporarily cooling down"
         },
         {
           "task": "relevance_compact_review",
           "provider": "groq",
           "model": "openai/gpt-oss-120b",
           "retry_index": 0,
-          "at": "2026-12-05T00:10:24+00:00",
+          "at": "2026-12-05T04:40:39+00:00",
           "system_chars": 2207,
-          "prompt_chars": 36422,
-          "status": "failed",
-          "failure_category": "quota_exhausted",
-          "error_type": "RuntimeError",
-          "error": "HTTP request failed: https://api.groq.com/openai/v1/chat/completions: HTTP status 413: 413 Client Error: Payload Too Large for url: https://api.groq.com/openai/v1/chat/completions; response={\"error\":{\"message\":\"Request too large for model `openai/gpt-oss-120b` in organization `org_01kxfxy383e72t9rgc2e5r3bja` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Requested 9126, please reduce your message size and try again. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing\",\"type\":\"tokens\",\"code\":\"rate_limit_exceeded\"}}",
-          "elapsed_ms": 84
-        }
-      ],
-      "context": {
-        "kind": "paper",
-        "record_ids": [
-          "r176",
-          "r177",
-          "r178",
-          "r179",
-          "r180",
-          "r181",
-          "r182",
-          "r183",
-          "r184",
-          "r185",
-          "r186",
-          "r187",
-          "r188",
-          "r189",
-          "r190",
-          "r191",
-          "r192",
-          "r193",
-          "r194",
-          "r195",
-          "r197",
-          "r198",
-          "r199",
-          "r200",
-          "r201",
-          "r202",
-          "r203",
-          "r204",
-          "r205",
-          "r206",
-          "r207",
-          "r208",
-          "r209",
-          "r210",
-          "r211",
-          "r213",
-          "r214"
-        ]
-      }
-    },
-    {
-      "task": "relevance_compact_review",
-      "at": "2026-12-05T00:10:30+00:00",
-      "failure_category": "rate_limited",
-      "error": "All configured LLM attempts failed (rate_limited): quota_exhausted",
-      "attempts": [
-        {
-          "task": "relevance_compact_review",
-          "provider": "gemini",
-          "model": "",
-          "at": "2026-12-05T00:10:24+00:00",
-          "status": "skipped",
-          "failure_category": "authentication_failed",
-          "error": "authentication_failed"
-        },
-        {
-          "task": "relevance_compact_review",
-          "provider": "bigmodel",
-          "model": "glm-5.3-flash",
-          "retry_index": 0,
-          "at": "2026-12-05T00:10:24+00:00",
-          "system_chars": 2207,
-          "prompt_chars": 21758,
+          "prompt_chars": 3685,
           "status": "failed",
           "failure_category": "rate_limited",
           "error_type": "RuntimeError",
-          "error": "HTTP request failed: https://open.bigmodel.cn/api/paas/v4/chat/completions: HTTP status 429: retryable status 429; response={\"error\":{\"code\":\"1113\",\"message\":\"Insufficient balance or no resource package. Please recharge.\"}}",
-          "elapsed_ms": 1002
-        },
-        {
-          "task": "relevance_compact_review",
-          "provider": "siliconflow",
-          "model": "",
-          "at": "2026-12-05T00:10:25+00:00",
-          "status": "skipped",
-          "failure_category": "cooldown",
-          "error": "timeout"
-        },
-        {
-          "task": "relevance_compact_review",
-          "provider": "mistral",
-          "model": "",
-          "at": "2026-12-05T00:10:25+00:00",
-          "status": "skipped",
-          "failure_category": "quota_exhausted",
-          "error": "quota_exhausted"
-        },
-        {
-          "task": "relevance_compact_review",
-          "provider": "deepseek",
-          "model": "",
-          "at": "2026-12-05T00:10:25+00:00",
-          "status": "skipped",
-          "failure_category": "quota_exhausted",
-          "error": "quota_exhausted"
-        },
-        {
-          "task": "relevance_compact_review",
-          "provider": "openrouter",
-          "model": "openrouter/free",
-          "retry_index": 0,
-          "at": "2026-12-05T00:10:25+00:00",
-          "system_chars": 2207,
-          "prompt_chars": 21758,
-          "status": "failed",
-          "failure_category": "empty_response",
-          "error_type": "LLMError",
-          "error": "openrouter returned empty content: {'id': 'gen-1796429425-61D0l6qB1A9hlfTsax5T', 'object': 'chat.completion', 'created': 1796429425, 'model': 'liquid/lfm-3-1.7b:free', 'provider': 'Liquid', 'system_fingerprint': None, 'service_tier': None, 'choices': [{'index': 0, 'logprobs': None, 'finish_reason': 'length', 'native_finish_reason': 'length', 'message': {'role': 'assistant', 'content': None, 'refusal': None, 'reasoning': 'We need to parse the task. We are a biomedical relevance adjudicator for one explicitly defined pathogen profile. The input is a JSON-like structure with fields: \"task\", \"kind\": \"paper\", \"scope\" (lots of details), \"records\" list, etc., and \"out\" which contains an array \"d\" with record id and decision code.\\n\\nBut we must produce output as compact JSON only using exactly requested record IDs and decision schema. The user gave a huge block of data; we need to decide the de",
-          "elapsed_ms": 5391
-        },
-        {
-          "task": "relevance_compact_review",
-          "provider": "groq",
-          "model": "",
-          "at": "2026-12-05T00:10:30+00:00",
-          "status": "skipped",
-          "failure_category": "quota_exhausted",
-          "error": "quota_exhausted"
+          "error": "HTTP request failed: https://api.groq.com/openai/v1/chat/completions: HTTP status 429: retryable status 429; response={\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kxfxy383e72t9rgc2e5r3bja` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 6843, Requested 1764. Please try again in 4.5525s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing\",\"type\":\"tokens\",\"code\":\"rate_limit_exceeded\"}}",
+          "elapsed_ms": 44
         }
       ],
       "context": {
         "kind": "paper",
         "record_ids": [
-          "r176",
-          "r177",
-          "r178",
-          "r179",
-          "r180",
-          "r181",
-          "r182",
-          "r183",
-          "r184",
-          "r185",
-          "r186",
-          "r187",
-          "r188",
-          "r189",
-          "r190",
-          "r191",
-          "r192",
-          "r193"
+          "r5"
         ]
       }
     },
     {
-      "task": "relevance_compact_review",
-      "at": "2026-12-05T00:10:40+00:00",
-      "failure_category": "empty_response",
-      "error": "All configured LLM attempts failed (empty_response): quota_exhausted",
+      "task": "relevance_escalated_review",
+      "at": "2026-12-05T04:40:39+00:00",
+      "failure_category": "model_cooldown",
+      "error": "All configured LLM attempts failed (model_cooldown): model is temporarily cooling down",
       "attempts": [
         {
-          "task": "relevance_compact_review",
+          "task": "relevance_escalated_review",
           "provider": "gemini",
           "model": "",
-          "at": "2026-12-05T00:10:30+00:00",
+          "at": "2026-12-05T04:40:39+00:00",
           "status": "skipped",
           "failure_category": "authentication_failed",
           "error": "authentication_failed"
         },
         {
-          "task": "relevance_compact_review",
+          "task": "relevance_escalated_review",
           "provider": "bigmodel",
           "model": "glm-5.3-flash",
-          "at": "2026-12-05T00:10:30+00:00",
+          "at": "2026-12-05T04:40:39+00:00",
           "status": "skipped",
           "failure_category": "model_cooldown",
           "error": "model is temporarily cooling down"
         },
         {
-          "task": "relevance_compact_review",
+          "task": "relevance_escalated_review",
           "provider": "siliconflow",
           "model": "",
-          "at": "2026-12-05T00:10:30+00:00",
+          "at": "2026-12-05T04:40:39+00:00",
           "status": "skipped",
           "failure_category": "cooldown",
           "error": "timeout"
         },
         {
-          "task": "relevance_compact_review",
+          "task": "relevance_escalated_review",
           "provider": "mistral",
           "model": "",
-          "at": "2026-12-05T00:10:30+00:00",
+          "at": "2026-12-05T04:40:39+00:00",
           "status": "skipped",
           "failure_category": "quota_exhausted",
           "error": "quota_exhausted"
         },
         {
-          "task": "relevance_compact_review",
+          "task": "relevance_escalated_review",
           "provider": "deepseek",
           "model": "",
-          "at": "2026-12-05T00:10:30+00:00",
+          "at": "2026-12-05T04:40:39+00:00",
           "status": "skipped",
           "failure_category": "quota_exhausted",
           "error": "quota_exhausted"
         },
         {
-          "task": "relevance_compact_review",
+          "task": "relevance_escalated_review",
           "provider": "openrouter",
           "model": "openrouter/free",
-          "retry_index": 0,
-          "at": "2026-12-05T00:10:30+00:00",
-          "system_chars": 2207,
-          "prompt_chars": 12532,
-          "status": "failed",
-          "failure_category": "empty_response",
-          "error_type": "LLMError",
-          "error": "openrouter returned empty content: {'id': 'gen-1796429430-XxA2gkm4gNy52pD3FKj6', 'object': 'chat.completion', 'created': 1796429430, 'model': 'baidu/ernie-5.5-flash-preview:free', 'provider': 'Baidu', 'system_fingerprint': None, 'service_tier': None, 'choices': [{'index': 0, 'logprobs': None, 'finish_reason': 'length', 'native_finish_reason': 'length', 'message': {'role': 'assistant', 'content': None, 'refusal': None, 'reasoning': 'We need answer only JSON object with decisions for records r176-r184. Need analyze according to instructions. Need produce compact JSON.\\n\\nWe have profile: human papillomavirus. Targets and allowed types. Related animal etc supplementary. Need decide A/C/S/B/N/U per record.\\n\\nNeed use evidence sentences only. Do not infer missing facts.\\n\\nLet\\'s parse each record.\\n\\nr176 title: Maximizing study success framework clinical trial performance. Query HPV 16 but",
-          "elapsed_ms": 9545
+          "at": "2026-12-05T04:40:39+00:00",
+          "status": "skipped",
+          "failure_category": "model_cooldown",
+          "error": "model is temporarily cooling down"
         },
         {
-          "task": "relevance_compact_review",
+          "task": "relevance_escalated_review",
           "provider": "groq",
-          "model": "",
-          "at": "2026-12-05T00:10:40+00:00",
+          "model": "openai/gpt-oss-120b",
+          "at": "2026-12-05T04:40:39+00:00",
           "status": "skipped",
-          "failure_category": "quota_exhausted",
-          "error": "quota_exhausted"
+          "failure_category": "model_cooldown",
+          "error": "model is temporarily cooling down"
         }
       ],
       "context": {
         "kind": "paper",
         "record_ids": [
-          "r176",
-          "r177",
-          "r178",
-          "r179",
-          "r180",
-          "r181",
-          "r182",
-          "r183",
-          "r184"
+          "r0"
         ]
       }
     }
@@ -517,7 +359,7 @@
       "status": "discovered",
       "endpoint": "https://openrouter.ai/api/v1/models",
       "discovery_enabled": true,
-      "discovered_count": 15,
+      "discovered_count": 16,
       "discovered_models": [
         "openrouter/free",
         "liquid/lfm-3-1.7b:free",
@@ -532,6 +374,7 @@
         "~recursive/flint-latest:free",
         "baidu/ernie-5.5-flash-preview:free",
         "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+        "stealth/tinsel-alpha",
         "google/lyria-3-clip-preview",
         "google/lyria-3-pro-preview"
       ],
@@ -555,6 +398,7 @@
         "~recursive/flint-latest:free",
         "baidu/ernie-5.5-flash-preview:free",
         "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+        "stealth/tinsel-alpha",
         "google/lyria-3-clip-preview",
         "google/lyria-3-pro-preview"
       ],
@@ -567,12 +411,11 @@
       "status": "discovered",
       "endpoint": "https://api.groq.com/openai/v1/models",
       "discovery_enabled": true,
-      "discovered_count": 6,
+      "discovered_count": 5,
       "discovered_models": [
         "openai/gpt-oss-20b",
         "openai/gpt-oss-120b",
         "qwen/qwen3.8-27b",
-        "allam-2-7b",
         "canopylabs/orpheus-arabic-saudi",
         "canopylabs/orpheus-v1-english"
       ],
@@ -594,7 +437,6 @@
         "openai/gpt-oss-120b",
         "openai/gpt-oss-20b",
         "qwen/qwen3.8-27b",
-        "allam-2-7b",
         "canopylabs/orpheus-arabic-saudi",
         "canopylabs/orpheus-v1-english",
         "qwen/qwen3.6-27b",
@@ -613,37 +455,37 @@
       "provider": "gemini",
       "status": "authentication_failed",
       "disabled_reason": "authentication_failed",
-      "requests": 4,
+      "requests": 8,
       "successes": 0,
-      "failures": 4,
+      "failures": 8,
       "prompt_tokens": 0,
       "completion_tokens": 0,
       "total_tokens": 0,
       "models": {
         "gemini-3.5-flash-lite": {
-          "requests": 1,
-          "failures": 1,
+          "requests": 2,
+          "failures": 2,
           "last_failure_category": "authentication_failed",
           "status": "authentication_failed",
           "cooldown_remaining_seconds": 0
         },
         "gemini-3.1-flash-lite": {
-          "requests": 1,
-          "failures": 1,
+          "requests": 2,
+          "failures": 2,
           "last_failure_category": "authentication_failed",
           "status": "authentication_failed",
           "cooldown_remaining_seconds": 0
         },
         "gemini-2.5-flash-lite": {
-          "requests": 1,
-          "failures": 1,
+          "requests": 2,
+          "failures": 2,
           "last_failure_category": "authentication_failed",
           "status": "authentication_failed",
           "cooldown_remaining_seconds": 0
         },
         "gemini-3.5-flash": {
-          "requests": 1,
-          "failures": 1,
+          "requests": 2,
+          "failures": 2,
           "last_failure_category": "authentication_failed",
           "status": "authentication_failed",
           "cooldown_remaining_seconds": 0
@@ -653,7 +495,7 @@
         "status": "not_supported"
       },
       "last_failure_category": "authentication_failed",
-      "last_failure_at": 1796428669.9188802,
+      "last_failure_at": 1796445232.602385,
       "cooldown_remaining_seconds": 0
     },
     "groq": {
@@ -661,22 +503,29 @@
       "provider": "groq",
       "status": "quota_exhausted",
       "disabled_reason": "quota_exhausted",
-      "requests": 2,
-      "successes": 1,
-      "failures": 1,
-      "prompt_tokens": 119,
-      "completion_tokens": 78,
-      "total_tokens": 197,
+      "requests": 18,
+      "successes": 4,
+      "failures": 14,
+      "prompt_tokens": 10087,
+      "completion_tokens": 2405,
+      "total_tokens": 12492,
       "models": {
         "openai/gpt-oss-120b": {
           "status": "quota_exhausted",
-          "requests": 2,
-          "successes": 1,
-          "prompt_tokens": 119,
-          "completion_tokens": 78,
-          "total_tokens": 197,
-          "failures": 1,
+          "requests": 12,
+          "successes": 4,
+          "prompt_tokens": 10087,
+          "completion_tokens": 2405,
+          "total_tokens": 12492,
+          "failures": 8,
           "last_failure_category": "quota_exhausted",
+          "cooldown_remaining_seconds": 0
+        },
+        "openai/gpt-oss-20b": {
+          "requests": 6,
+          "failures": 6,
+          "last_failure_category": "quota_exhausted",
+          "status": "quota_exhausted",
           "cooldown_remaining_seconds": 0
         }
       },
@@ -684,7 +533,7 @@
         "status": "not_supported"
       },
       "last_failure_category": "quota_exhausted",
-      "last_failure_at": 1796429424.4368722,
+      "last_failure_at": 1796449133.3164594,
       "cooldown_remaining_seconds": 0
     },
     "openrouter": {
@@ -692,30 +541,30 @@
       "provider": "openrouter",
       "status": "healthy",
       "disabled_reason": "",
-      "requests": 31,
+      "requests": 86,
       "successes": 2,
-      "failures": 29,
+      "failures": 84,
       "prompt_tokens": 2228,
       "completion_tokens": 835,
       "total_tokens": 3063,
       "models": {
         "openrouter/free": {
-          "status": "failed",
-          "requests": 21,
+          "status": "cooldown",
+          "requests": 54,
           "successes": 2,
           "prompt_tokens": 2228,
           "completion_tokens": 835,
           "total_tokens": 3063,
-          "failures": 19,
-          "last_failure_category": "validation_failed",
-          "cooldown_remaining_seconds": 0
+          "failures": 52,
+          "last_failure_category": "rate_limited",
+          "cooldown_remaining_seconds": 25.9
         },
         "liquid/lfm-3-1.7b:free": {
-          "requests": 10,
-          "failures": 10,
-          "last_failure_category": "empty_response",
-          "status": "failed",
-          "cooldown_remaining_seconds": 0
+          "requests": 32,
+          "failures": 32,
+          "last_failure_category": "rate_limited",
+          "status": "cooldown",
+          "cooldown_remaining_seconds": 25.9
         }
       },
       "account": {
@@ -727,8 +576,8 @@
         "usage_weekly": 0,
         "usage_monthly": 0
       },
-      "last_failure_category": "empty_response",
-      "last_failure_at": 1796435869.9590807,
+      "last_failure_category": "rate_limited",
+      "last_failure_at": 1796450949.0403297,
       "cooldown_remaining_seconds": 0
     },
     "mistral": {
@@ -736,23 +585,23 @@
       "provider": "mistral",
       "status": "quota_exhausted",
       "disabled_reason": "quota_exhausted",
-      "requests": 2,
+      "requests": 4,
       "successes": 0,
-      "failures": 2,
+      "failures": 4,
       "prompt_tokens": 0,
       "completion_tokens": 0,
       "total_tokens": 0,
       "models": {
         "mistral-small-latest": {
-          "requests": 1,
-          "failures": 1,
+          "requests": 2,
+          "failures": 2,
           "last_failure_category": "quota_exhausted",
           "status": "quota_exhausted",
           "cooldown_remaining_seconds": 0
         },
         "mistral-small-2603": {
-          "requests": 1,
-          "failures": 1,
+          "requests": 2,
+          "failures": 2,
           "last_failure_category": "quota_exhausted",
           "status": "quota_exhausted",
           "cooldown_remaining_seconds": 0
@@ -762,7 +611,7 @@
         "status": "not_supported"
       },
       "last_failure_category": "quota_exhausted",
-      "last_failure_at": 1796428673.9022832,
+      "last_failure_at": 1796445238.4719284,
       "cooldown_remaining_seconds": 0
     },
     "siliconflow": {
@@ -770,32 +619,32 @@
       "provider": "siliconflow",
       "status": "healthy",
       "disabled_reason": "",
-      "requests": 213,
-      "successes": 185,
-      "failures": 28,
-      "prompt_tokens": 474901,
-      "completion_tokens": 94247,
-      "total_tokens": 569148,
+      "requests": 607,
+      "successes": 518,
+      "failures": 89,
+      "prompt_tokens": 1227824,
+      "completion_tokens": 249478,
+      "total_tokens": 1477302,
       "models": {
         "Qwen/Qwen3-8B": {
-          "status": "healthy",
-          "requests": 197,
-          "successes": 180,
-          "prompt_tokens": 456401,
-          "completion_tokens": 91190,
-          "total_tokens": 547591,
-          "failures": 17,
+          "status": "failed",
+          "requests": 554,
+          "successes": 499,
+          "prompt_tokens": 1162487,
+          "completion_tokens": 238172,
+          "total_tokens": 1400659,
+          "failures": 55,
           "last_failure_category": "validation_failed",
           "cooldown_remaining_seconds": 0
         },
         "LoRA/Qwen/Qwen2.5-7B-Instruct": {
           "status": "failed",
-          "requests": 16,
-          "successes": 5,
-          "prompt_tokens": 18500,
-          "completion_tokens": 3057,
-          "total_tokens": 21557,
-          "failures": 11,
+          "requests": 53,
+          "successes": 19,
+          "prompt_tokens": 65337,
+          "completion_tokens": 11306,
+          "total_tokens": 76643,
+          "failures": 34,
           "last_failure_category": "validation_failed",
           "cooldown_remaining_seconds": 0
         }
@@ -805,8 +654,8 @@
         "failure_category": "network_error",
         "error": "HTTP request failed: https://api.siliconflow.cn/v1/user/info: HTTP status 410: 410 Client Error: Gone for url: https://api.siliconflow.cn/v1/user/info; response={\"code\":20092,\"message\":\"This endpoint is deprecated and is no longer available.\",\"data\":null}"
       },
-      "last_failure_category": "",
-      "last_failure_at": 1796435831.4930103,
+      "last_failure_category": "validation_failed",
+      "last_failure_at": 1796450948.826693,
       "cooldown_remaining_seconds": 0
     },
     "bigmodel": {
@@ -814,33 +663,33 @@
       "provider": "bigmodel",
       "status": "healthy",
       "disabled_reason": "",
-      "requests": 147,
+      "requests": 445,
       "successes": 0,
-      "failures": 147,
+      "failures": 445,
       "prompt_tokens": 0,
       "completion_tokens": 0,
       "total_tokens": 0,
       "models": {
         "glm-5.3-flash": {
-          "requests": 79,
-          "failures": 79,
+          "requests": 235,
+          "failures": 235,
           "last_failure_category": "rate_limited",
           "status": "cooldown",
-          "cooldown_remaining_seconds": 39.1
+          "cooldown_remaining_seconds": 0
         },
         "glm-5.3-flashx": {
-          "requests": 68,
-          "failures": 68,
+          "requests": 210,
+          "failures": 210,
           "last_failure_category": "rate_limited",
           "status": "cooldown",
-          "cooldown_remaining_seconds": 39.6
+          "cooldown_remaining_seconds": 0
         }
       },
       "account": {
         "status": "not_supported"
       },
       "last_failure_category": "rate_limited",
-      "last_failure_at": 1796435934.2683754,
+      "last_failure_at": 1796450828.5261605,
       "cooldown_remaining_seconds": 0
     },
     "deepseek": {
@@ -848,23 +697,23 @@
       "provider": "deepseek",
       "status": "quota_exhausted",
       "disabled_reason": "quota_exhausted",
-      "requests": 2,
+      "requests": 4,
       "successes": 0,
-      "failures": 2,
+      "failures": 4,
       "prompt_tokens": 0,
       "completion_tokens": 0,
       "total_tokens": 0,
       "models": {
         "deepseek-flash": {
-          "requests": 1,
-          "failures": 1,
+          "requests": 2,
+          "failures": 2,
           "last_failure_category": "quota_exhausted",
           "status": "quota_exhausted",
           "cooldown_remaining_seconds": 0
         },
         "deepseek-v4-pro": {
-          "requests": 1,
-          "failures": 1,
+          "requests": 2,
+          "failures": 2,
           "last_failure_category": "quota_exhausted",
           "status": "quota_exhausted",
           "cooldown_remaining_seconds": 0
@@ -887,7 +736,7 @@
         ]
       },
       "last_failure_category": "quota_exhausted",
-      "last_failure_at": 1796428681.8685591,
+      "last_failure_at": 1796445242.5940585,
       "cooldown_remaining_seconds": 0
     }
   }
