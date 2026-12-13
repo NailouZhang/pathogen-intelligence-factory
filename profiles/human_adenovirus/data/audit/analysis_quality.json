@@ -2,75 +2,106 @@
   "candidate_pool": {
     "policy_version": "v17.2-normalization-field-repair-quality-1",
     "scope": "processed_candidate_pool",
-    "severity": "normal",
+    "severity": "critical",
     "warning_ratio": 0.2,
     "critical_ratio": 0.5,
-    "message_zh": "本期七/五要素分析未触发全局降级告警。",
-    "message_en": "No global structured-analysis degradation warning was triggered.",
+    "message_zh": "本期分析质量严重降级：1/11 条（9.1%）使用低置信规则兜底。主要原因：请求触发限流。七/五要素仅可作为来源文本的辅助摘录，不应视为完整的模型精读。",
+    "message_en": "Analysis quality is critically degraded: 1/11 items (9.1%) used low-confidence deterministic extraction. Main causes: requests were rate limited.",
     "papers": {
-      "total_items": 16,
-      "analyzable": 16,
-      "passed": 16,
+      "total_items": 9,
+      "analyzable": 9,
+      "passed": 9,
       "fallback": 0,
       "fallback_ratio": 0.0,
       "statuses": {
-        "passed": 16
+        "passed": 9
       }
     },
     "news": {
-      "total_items": 1,
-      "analyzable": 1,
+      "total_items": 2,
+      "analyzable": 2,
       "passed": 1,
-      "fallback": 0,
-      "fallback_ratio": 0.0,
+      "fallback": 1,
+      "fallback_ratio": 0.5,
       "statuses": {
+        "fallback_source_extract": 1,
         "passed": 1
       }
     },
     "combined": {
-      "total_items": 17,
-      "analyzable": 17,
-      "passed": 17,
-      "fallback": 0,
-      "fallback_ratio": 0.0,
+      "total_items": 11,
+      "analyzable": 11,
+      "passed": 10,
+      "fallback": 1,
+      "fallback_ratio": 0.0909,
       "statuses": {
-        "passed": 17
+        "fallback_source_extract": 1,
+        "passed": 10
       }
     },
-    "top_failure_categories": [],
+    "top_failure_categories": [
+      {
+        "category": "rate_limited",
+        "count": 1,
+        "label_zh": "请求触发限流",
+        "label_en": "requests were rate limited"
+      }
+    ],
     "provider_attempts": {
-      "bigmodel:failed": 25,
-      "bigmodel:skipped": 9,
-      "gemini:skipped": 17,
-      "siliconflow:failed": 2,
-      "siliconflow:success": 17
+      "bigmodel:failed": 14,
+      "bigmodel:skipped": 8,
+      "deepseek:skipped": 1,
+      "gemini:skipped": 11,
+      "groq:skipped": 1,
+      "mistral:skipped": 1,
+      "openrouter:failed": 2,
+      "siliconflow:failed": 3,
+      "siliconflow:success": 10
     },
     "model_attempts": {
-      "bigmodel/glm-5.3-flash:failed": 12,
-      "bigmodel/glm-5.3-flash:skipped": 5,
-      "bigmodel/glm-5.3-flashx:failed": 13,
+      "bigmodel/glm-5.3-flash:failed": 7,
+      "bigmodel/glm-5.3-flash:skipped": 4,
+      "bigmodel/glm-5.3-flashx:failed": 7,
       "bigmodel/glm-5.3-flashx:skipped": 4,
-      "gemini/not_selected:skipped": 17,
-      "siliconflow/LoRA/Qwen/Qwen2.5-7B-Instruct:success": 2,
+      "deepseek/not_selected:skipped": 1,
+      "gemini/not_selected:skipped": 11,
+      "groq/not_selected:skipped": 1,
+      "mistral/not_selected:skipped": 1,
+      "openrouter/liquid/lfm-3-1.7b:free:failed": 1,
+      "openrouter/openrouter/free:failed": 1,
+      "siliconflow/LoRA/Qwen/Qwen2.5-7B-Instruct:failed": 1,
+      "siliconflow/LoRA/Qwen/Qwen2.5-7B-Instruct:success": 1,
       "siliconflow/Qwen/Qwen3-8B:failed": 2,
-      "siliconflow/Qwen/Qwen3-8B:success": 15
+      "siliconflow/Qwen/Qwen3-8B:success": 9
     },
     "attempt_failure_categories": {
-      "rate_limited": 25,
-      "validation_failed": 2
+      "empty_response": 1,
+      "rate_limited": 14,
+      "timeout": 1,
+      "validation_failed": 3
     },
     "validation_issue_categories": {
-      "evidence_ids_missing": 8,
-      "invalid_confidence": 1
+      "cross_field_duplicate": 2,
+      "evidence_ids_missing": 1
     },
-    "normalization_repairs": {
-      "evidence_ids_container_rebuilt": 1
+    "normalization_repairs": {},
+    "field_repair_statuses": {
+      "disabled_or_not_validation_failure": 1
     },
-    "field_repair_statuses": {},
-    "field_repair_records": [],
+    "field_repair_records": [
+      {
+        "type": "news",
+        "id": "news-fd1d0338e1a3d832",
+        "title": "【前沿&进展】J. Virol.丨北京化工大学童贻刚/徐杉团队揭示雷替曲塞通过干扰宿主叶酸代谢诱导细胞周期停滞并抑制人腺病毒复制",
+        "status": "disabled_or_not_validation_failure",
+        "rounds": [],
+        "initial_candidate": {},
+        "final_validation": {}
+      }
+    ],
     "preflight": {
       "schema_version": 7,
-      "generated_at": "2026-12-05T23:43:42+00:00",
+      "generated_at": "2026-12-13T02:39:57+00:00",
       "status": "ready",
       "analysis_provider_configured": [
         "gemini",
@@ -83,6 +114,7 @@
       ],
       "analysis_provider_passed": [
         "groq",
+        "openrouter",
         "siliconflow"
       ],
       "live_probe_performed": true,
@@ -175,9 +207,9 @@
             "ignored_retired_models": [],
             "gemini_lite_preferred": true,
             "failure_category": "authentication_failed",
-            "error": "HTTP request failed: https://generativelanguage.googleapis.com/v1beta/models: HTTP status 401: 401 Client Error: Unauthorized for url: https://generativelanguage.googleapis.com/v1beta/models?pageSize=1000; response={ \"error\": { \"code\": 401, \"message\": \"API key not valid. Please pass a valid API key.\", \"status\": \"UNAUTHENTICATED\", \"details\": [ { \"@type\": \"type.googleapis.com/google.rpc.ErrorInfo\", \"reason\": \"ACCESS_TOKEN_TYPE_UNSUPPORTED\", \"metadata\": { \"service\": \"generativelanguage.googleapis.com\", \"method\": \"google.ai.generativelanguage.v1beta.ModelService.ListModels\" } } ] } }"
+            "error": "HTTP request failed: https://generativelanguage.googleapis.com/v1beta/models: HTTP status 401: 401 Client Error: Unauthorized for url: https://generativelanguage.googleapis.com/v1beta/models?pageSize=1000; response={ \"error\": { \"code\": 401, \"message\": \"API key not valid. Please pass a valid API key.\", \"status\": \"UNAUTHENTICATED\", \"details\": [ { \"@type\": \"type.googleapis.com/google.rpc.ErrorInfo\", \"reason\": \"ACCESS_TOKEN_TYPE_UNSUPPORTED\", \"metadata\": { \"method\": \"google.ai.generativelanguage.v1beta.ModelService.ListModels\", \"service\": \"generativelanguage.googleapis.com\" } } ] } }"
           },
-          "error": "HTTP request failed: https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash:generateContent: HTTP status 401: 401 Client Error: Unauthorized for url: https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash:generateContent; response={ \"error\": { \"code\": 401, \"message\": \"API key not valid. Please pass a valid API key.\", \"status\": \"UNAUTHENTICATED\", \"details\": [ { \"@type\": \"type.googleapis.com/google.rpc.ErrorInfo\", \"reason\": \"ACCESS_TOKEN_TYPE_UNSUPPORTED\", \"metadata\": { \"method\": \"google.ai.generativelanguage.v1beta.GenerativeService.GenerateContent\", \"service\": \"generativelanguage.googleapis.com\" } } ] } }",
+          "error": "HTTP request failed: https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash:generateContent: HTTP status 401: 401 Client Error: Unauthorized for url: https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash:generateContent; response={ \"error\": { \"code\": 401, \"message\": \"API key not valid. Please pass a valid API key.\", \"status\": \"UNAUTHENTICATED\", \"details\": [ { \"@type\": \"type.googleapis.com/google.rpc.ErrorInfo\", \"reason\": \"ACCESS_TOKEN_TYPE_UNSUPPORTED\", \"metadata\": { \"service\": \"generativelanguage.googleapis.com\", \"method\": \"google.ai.generativelanguage.v1beta.GenerativeService.GenerateContent\" } } ] } }",
           "action_hint": "Regenerate the provider key and replace GitHub Secret GEMINI_API_KEY.",
           "account": {
             "status": "not_supported"
@@ -188,56 +220,56 @@
               "provider": "gemini",
               "model": "gemini-3.5-flash-lite",
               "retry_index": 0,
-              "at": "2026-12-05T23:43:25+00:00",
+              "at": "2026-12-13T02:39:46+00:00",
               "system_chars": 39,
               "prompt_chars": 31,
               "status": "failed",
               "failure_category": "authentication_failed",
               "error_type": "RuntimeError",
               "error": "HTTP request failed: https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent: HTTP status 401: 401 Client Error: Unauthorized for url: https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent; response={ \"error\": { \"code\": 401, \"message\": \"API key not valid. Please pass a valid API key.\", \"status\": \"UNAUTHENTICATED\", \"details\": [ { \"@type\": \"type.googleapis.com/google.rpc.ErrorInfo\", \"reason\": \"ACCESS_TOKEN_TYPE_UNSUPPORTED\", \"metadata\": { \"method\": \"google.ai.generativelanguage.v1beta.GenerativeService.GenerateContent\", \"service\": \"generativelanguage.googleapis.com\" } } ] } }",
-              "elapsed_ms": 22
+              "elapsed_ms": 64
             },
             {
               "task": "credential_preflight",
               "provider": "gemini",
               "model": "gemini-3.1-flash-lite",
               "retry_index": 0,
-              "at": "2026-12-05T23:43:25+00:00",
+              "at": "2026-12-13T02:39:47+00:00",
               "system_chars": 39,
               "prompt_chars": 31,
               "status": "failed",
               "failure_category": "authentication_failed",
               "error_type": "RuntimeError",
               "error": "HTTP request failed: https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:generateContent: HTTP status 401: 401 Client Error: Unauthorized for url: https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:generateContent; response={ \"error\": { \"code\": 401, \"message\": \"API key not valid. Please pass a valid API key.\", \"status\": \"UNAUTHENTICATED\", \"details\": [ { \"@type\": \"type.googleapis.com/google.rpc.ErrorInfo\", \"reason\": \"ACCESS_TOKEN_TYPE_UNSUPPORTED\", \"metadata\": { \"service\": \"generativelanguage.googleapis.com\", \"method\": \"google.ai.generativelanguage.v1beta.GenerativeService.GenerateContent\" } } ] } }",
-              "elapsed_ms": 55
+              "elapsed_ms": 60
             },
             {
               "task": "credential_preflight",
               "provider": "gemini",
               "model": "gemini-2.5-flash-lite",
               "retry_index": 0,
-              "at": "2026-12-05T23:43:25+00:00",
+              "at": "2026-12-13T02:39:47+00:00",
               "system_chars": 39,
               "prompt_chars": 31,
               "status": "failed",
               "failure_category": "authentication_failed",
               "error_type": "RuntimeError",
-              "error": "HTTP request failed: https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-lite:generateContent: HTTP status 401: 401 Client Error: Unauthorized for url: https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-lite:generateContent; response={ \"error\": { \"code\": 401, \"message\": \"API key not valid. Please pass a valid API key.\", \"status\": \"UNAUTHENTICATED\", \"details\": [ { \"@type\": \"type.googleapis.com/google.rpc.ErrorInfo\", \"reason\": \"ACCESS_TOKEN_TYPE_UNSUPPORTED\", \"metadata\": { \"method\": \"google.ai.generativelanguage.v1beta.GenerativeService.GenerateContent\", \"service\": \"generativelanguage.googleapis.com\" } } ] } }",
-              "elapsed_ms": 24
+              "error": "HTTP request failed: https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-lite:generateContent: HTTP status 401: 401 Client Error: Unauthorized for url: https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-lite:generateContent; response={ \"error\": { \"code\": 401, \"message\": \"API key not valid. Please pass a valid API key.\", \"status\": \"UNAUTHENTICATED\", \"details\": [ { \"@type\": \"type.googleapis.com/google.rpc.ErrorInfo\", \"reason\": \"ACCESS_TOKEN_TYPE_UNSUPPORTED\", \"metadata\": { \"service\": \"generativelanguage.googleapis.com\", \"method\": \"google.ai.generativelanguage.v1beta.GenerativeService.GenerateContent\" } } ] } }",
+              "elapsed_ms": 58
             },
             {
               "task": "credential_preflight",
               "provider": "gemini",
               "model": "gemini-3.5-flash",
               "retry_index": 0,
-              "at": "2026-12-05T23:43:25+00:00",
+              "at": "2026-12-13T02:39:47+00:00",
               "system_chars": 39,
               "prompt_chars": 31,
               "status": "failed",
               "failure_category": "authentication_failed",
               "error_type": "RuntimeError",
-              "error": "HTTP request failed: https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash:generateContent: HTTP status 401: 401 Client Error: Unauthorized for url: https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash:generateContent; response={ \"error\": { \"code\": 401, \"message\": \"API key not valid. Please pass a valid API key.\", \"status\": \"UNAUTHENTICATED\", \"details\": [ { \"@type\": \"type.googleapis.com/google.rpc.ErrorInfo\", \"reason\": \"ACCESS_TOKEN_TYPE_UNSUPPORTED\", \"metadata\": { \"method\": \"google.ai.generativelanguage.v1beta.GenerativeService.GenerateContent\", \"service\": \"generativelanguage.googleapis.com\" } } ] } }",
-              "elapsed_ms": 22
+              "error": "HTTP request failed: https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash:generateContent: HTTP status 401: 401 Client Error: Unauthorized for url: https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash:generateContent; response={ \"error\": { \"code\": 401, \"message\": \"API key not valid. Please pass a valid API key.\", \"status\": \"UNAUTHENTICATED\", \"details\": [ { \"@type\": \"type.googleapis.com/google.rpc.ErrorInfo\", \"reason\": \"ACCESS_TOKEN_TYPE_UNSUPPORTED\", \"metadata\": { \"service\": \"generativelanguage.googleapis.com\", \"method\": \"google.ai.generativelanguage.v1beta.GenerativeService.GenerateContent\" } } ] } }",
+              "elapsed_ms": 56
             }
           ]
         },
@@ -308,12 +340,12 @@
               "provider": "groq",
               "model": "openai/gpt-oss-120b",
               "retry_index": 0,
-              "at": "2026-12-05T23:43:25+00:00",
+              "at": "2026-12-13T02:39:47+00:00",
               "system_chars": 39,
               "prompt_chars": 31,
               "status": "success",
               "response_model": "openai/gpt-oss-120b",
-              "elapsed_ms": 334,
+              "elapsed_ms": 476,
               "parser_audit": {
                 "policy_version": "v17.2-flexible-json-parser-1",
                 "method": "direct_json",
@@ -324,32 +356,38 @@
               "normalization_audit": {},
               "usage": {
                 "prompt_tokens": 119,
-                "completion_tokens": 69,
-                "total_tokens": 188
+                "completion_tokens": 78,
+                "total_tokens": 197
               }
             }
           ]
         },
         {
           "provider": "openrouter",
-          "status": "failed",
-          "failure_category": "rate_limited",
-          "model": "liquid/lfm-3-1.7b:free",
+          "status": "passed",
+          "model": "nvidia/nemotron-3.5-super-vl:free",
+          "account": {
+            "status": "ok",
+            "is_free_tier": true,
+            "limit": null,
+            "limit_remaining": null,
+            "usage_daily": 0,
+            "usage_weekly": 0,
+            "usage_monthly": 0
+          },
           "model_candidates": [
             "openrouter/free",
             "liquid/lfm-3-1.7b:free",
             "google/gemma-4-26b-a4b-it:free",
             "google/gemma-4-31b-it:free",
+            "meta/muse-ember-1.1:free",
             "nvidia/nemotron-3-ultra-550b-a55b:free",
             "nvidia/nemotron-3.5-lightning:free",
             "nvidia/nemotron-3.5-super-vl:free",
-            "particle-ai/particle-1:free",
             "recursive/flint-v1.1:free",
             "scaledown/toolcall:free",
             "~recursive/flint-latest:free",
-            "baidu/ernie-5.5-flash-preview:free",
             "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
-            "stealth/tinsel-alpha",
             "google/lyria-3-clip-preview",
             "google/lyria-3-pro-preview"
           ],
@@ -357,22 +395,20 @@
             "status": "discovered",
             "endpoint": "https://openrouter.ai/api/v1/models",
             "discovery_enabled": true,
-            "discovered_count": 16,
+            "discovered_count": 14,
             "discovered_models": [
               "openrouter/free",
               "liquid/lfm-3-1.7b:free",
               "google/gemma-4-26b-a4b-it:free",
               "google/gemma-4-31b-it:free",
+              "meta/muse-ember-1.1:free",
               "nvidia/nemotron-3-ultra-550b-a55b:free",
               "nvidia/nemotron-3.5-lightning:free",
               "nvidia/nemotron-3.5-super-vl:free",
-              "particle-ai/particle-1:free",
               "recursive/flint-v1.1:free",
               "scaledown/toolcall:free",
               "~recursive/flint-latest:free",
-              "baidu/ernie-5.5-flash-preview:free",
               "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
-              "stealth/tinsel-alpha",
               "google/lyria-3-clip-preview",
               "google/lyria-3-pro-preview"
             ],
@@ -387,16 +423,14 @@
               "liquid/lfm-3-1.7b:free",
               "google/gemma-4-26b-a4b-it:free",
               "google/gemma-4-31b-it:free",
+              "meta/muse-ember-1.1:free",
               "nvidia/nemotron-3-ultra-550b-a55b:free",
               "nvidia/nemotron-3.5-lightning:free",
               "nvidia/nemotron-3.5-super-vl:free",
-              "particle-ai/particle-1:free",
               "recursive/flint-v1.1:free",
               "scaledown/toolcall:free",
               "~recursive/flint-latest:free",
-              "baidu/ernie-5.5-flash-preview:free",
               "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
-              "stealth/tinsel-alpha",
               "google/lyria-3-clip-preview",
               "google/lyria-3-pro-preview"
             ],
@@ -405,45 +439,31 @@
             "failure_category": "",
             "error": ""
           },
-          "error": "HTTP request failed: https://openrouter.ai/api/v1/chat/completions: HTTP status 429: retryable status 429; response={\"error\":{\"message\":\"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit\",\"code\":429,\"metadata\":{\"headers\":{\"X-RateLimit-Limit\":\"50\",\"X-RateLimit-Remaining\":\"0\",\"X-RateLimit-Reset\":\"1796515200000\"},\"limit_source\":\"openrouter_free_tier_daily\",\"remedy_hint\":\"Wait for the daily reset (see X-RateLimit-Reset), or purchase credits to raise your free-model daily limit.\",\"provider_name\":null}},\"user_id\":\"user_3GgPxajrxzb1MsLDHFSy4PWbpec\"}",
-          "action_hint": "Provider is in temporary cooldown; honor Retry-After or let the router use another provider.",
-          "account": {
-            "status": "ok",
-            "is_free_tier": true,
-            "limit": null,
-            "limit_remaining": null,
-            "usage_daily": 0,
-            "usage_weekly": 0,
-            "usage_monthly": 0
-          },
           "attempts": [
             {
               "task": "credential_preflight",
               "provider": "openrouter",
               "model": "openrouter/free",
               "retry_index": 0,
-              "at": "2026-12-05T23:43:26+00:00",
+              "at": "2026-12-13T02:39:48+00:00",
               "system_chars": 39,
               "prompt_chars": 31,
-              "status": "failed",
-              "failure_category": "rate_limited",
-              "error_type": "RuntimeError",
-              "error": "HTTP request failed: https://openrouter.ai/api/v1/chat/completions: HTTP status 429: retryable status 429; response={\"error\":{\"message\":\"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit\",\"code\":429,\"metadata\":{\"headers\":{\"X-RateLimit-Limit\":\"50\",\"X-RateLimit-Remaining\":\"0\",\"X-RateLimit-Reset\":\"1796515200000\"},\"limit_source\":\"openrouter_free_tier_daily\",\"remedy_hint\":\"Wait for the daily reset (see X-RateLimit-Reset), or purchase credits to raise your free-model daily limit.\",\"provider_name\":null,\"previous_errors\":[{\"code\":429,\"message\":\"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credit",
-              "elapsed_ms": 79
-            },
-            {
-              "task": "credential_preflight",
-              "provider": "openrouter",
-              "model": "liquid/lfm-3-1.7b:free",
-              "retry_index": 0,
-              "at": "2026-12-05T23:43:27+00:00",
-              "system_chars": 39,
-              "prompt_chars": 31,
-              "status": "failed",
-              "failure_category": "rate_limited",
-              "error_type": "RuntimeError",
-              "error": "HTTP request failed: https://openrouter.ai/api/v1/chat/completions: HTTP status 429: retryable status 429; response={\"error\":{\"message\":\"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit\",\"code\":429,\"metadata\":{\"headers\":{\"X-RateLimit-Limit\":\"50\",\"X-RateLimit-Remaining\":\"0\",\"X-RateLimit-Reset\":\"1796515200000\"},\"limit_source\":\"openrouter_free_tier_daily\",\"remedy_hint\":\"Wait for the daily reset (see X-RateLimit-Reset), or purchase credits to raise your free-model daily limit.\",\"provider_name\":null}},\"user_id\":\"user_3GgPxajrxzb1MsLDHFSy4PWbpec\"}",
-              "elapsed_ms": 33
+              "status": "success",
+              "response_model": "nvidia/nemotron-3.5-super-vl:free",
+              "elapsed_ms": 635,
+              "parser_audit": {
+                "policy_version": "v17.2-flexible-json-parser-1",
+                "method": "direct_json",
+                "response_chars": 16,
+                "repaired": false,
+                "truncated_signal": false
+              },
+              "normalization_audit": {},
+              "usage": {
+                "prompt_tokens": 33,
+                "completion_tokens": 31,
+                "total_tokens": 64
+              }
             }
           ]
         },
@@ -560,28 +580,28 @@
               "provider": "mistral",
               "model": "mistral-small-latest",
               "retry_index": 0,
-              "at": "2026-12-05T23:43:29+00:00",
+              "at": "2026-12-13T02:39:49+00:00",
               "system_chars": 39,
               "prompt_chars": 31,
               "status": "failed",
               "failure_category": "quota_exhausted",
               "error_type": "RuntimeError",
               "error": "HTTP request failed: https://api.mistral.ai/v1/chat/completions: HTTP status 402: 402 Client Error: Payment Required for url: https://api.mistral.ai/v1/chat/completions; response={\"object\":\"error\",\"message\":\"You need a subscription to access this API.\",\"type\":\"billing_no_api_budget_configured\",\"param\":null,\"code\":\"2314\",\"raw_status_code\":402}",
-              "elapsed_ms": 5500
+              "elapsed_ms": 438
             },
             {
               "task": "credential_preflight",
               "provider": "mistral",
               "model": "mistral-small-2603",
               "retry_index": 0,
-              "at": "2026-12-05T23:43:34+00:00",
+              "at": "2026-12-13T02:39:49+00:00",
               "system_chars": 39,
               "prompt_chars": 31,
               "status": "failed",
               "failure_category": "quota_exhausted",
               "error_type": "RuntimeError",
               "error": "HTTP request failed: https://api.mistral.ai/v1/chat/completions: HTTP status 402: 402 Client Error: Payment Required for url: https://api.mistral.ai/v1/chat/completions; response={\"object\":\"error\",\"message\":\"You need a subscription to access this API.\",\"type\":\"billing_no_api_budget_configured\",\"param\":null,\"code\":\"2314\",\"raw_status_code\":402}",
-              "elapsed_ms": 181
+              "elapsed_ms": 163
             }
           ]
         },
@@ -630,7 +650,7 @@
             "status": "discovered",
             "endpoint": "https://api.siliconflow.cn/v1/models",
             "discovery_enabled": true,
-            "discovered_count": 57,
+            "discovered_count": 56,
             "discovered_models": [
               "Qwen/Qwen3-8B",
               "LoRA/Qwen/Qwen2.5-7B-Instruct",
@@ -712,12 +732,12 @@
               "provider": "siliconflow",
               "model": "Qwen/Qwen3-8B",
               "retry_index": 0,
-              "at": "2026-12-05T23:43:38+00:00",
+              "at": "2026-12-13T02:39:52+00:00",
               "system_chars": 39,
               "prompt_chars": 31,
               "status": "success",
               "response_model": "Qwen/Qwen3-8B",
-              "elapsed_ms": 845,
+              "elapsed_ms": 839,
               "parser_audit": {
                 "policy_version": "v17.2-flexible-json-parser-1",
                 "method": "direct_json",
@@ -813,28 +833,28 @@
               "provider": "bigmodel",
               "model": "glm-5.3-flash",
               "retry_index": 0,
-              "at": "2026-12-05T23:43:39+00:00",
+              "at": "2026-12-13T02:39:54+00:00",
               "system_chars": 39,
               "prompt_chars": 31,
               "status": "failed",
               "failure_category": "rate_limited",
               "error_type": "RuntimeError",
               "error": "HTTP request failed: https://open.bigmodel.cn/api/paas/v4/chat/completions: HTTP status 429: retryable status 429; response={\"error\":{\"code\":\"1113\",\"message\":\"Insufficient balance or no resource package. Please recharge.\"}}",
-              "elapsed_ms": 638
+              "elapsed_ms": 902
             },
             {
               "task": "credential_preflight",
               "provider": "bigmodel",
               "model": "glm-5.3-flashx",
               "retry_index": 0,
-              "at": "2026-12-05T23:43:40+00:00",
+              "at": "2026-12-13T02:39:55+00:00",
               "system_chars": 39,
               "prompt_chars": 31,
               "status": "failed",
               "failure_category": "rate_limited",
               "error_type": "RuntimeError",
               "error": "HTTP request failed: https://open.bigmodel.cn/api/paas/v4/chat/completions: HTTP status 429: retryable status 429; response={\"error\":{\"code\":\"1113\",\"message\":\"Insufficient balance or no resource package. Please recharge.\"}}",
-              "elapsed_ms": 501
+              "elapsed_ms": 571
             }
           ]
         },
@@ -873,7 +893,7 @@
             "failure_category": "",
             "error": ""
           },
-          "error": "HTTP request failed: https://api.deepseek.com/chat/completions: HTTP status 402: 402 Client Error: Payment Required for url: https://api.deepseek.com/chat/completions; response={\"error\":{\"message\":\"Insufficient Balance (request_id: 6f10c5d1-5819-4a08-8761-04c6a122ef1c)\",\"type\":\"insufficient_balance_error\",\"param\":null,\"code\":\"insufficient_balance_error\"}}",
+          "error": "HTTP request failed: https://api.deepseek.com/chat/completions: HTTP status 402: 402 Client Error: Payment Required for url: https://api.deepseek.com/chat/completions; response={\"error\":{\"message\":\"Insufficient Balance (request_id: 0ba5c850-eb72-4967-b48a-f057363aa541)\",\"type\":\"insufficient_balance_error\",\"param\":null,\"code\":\"insufficient_balance_error\"}}",
           "action_hint": "Project/account quota is exhausted; wait for reset or use another configured provider.",
           "account": {
             "status": "ok",
@@ -897,28 +917,28 @@
               "provider": "deepseek",
               "model": "deepseek-flash",
               "retry_index": 0,
-              "at": "2026-12-05T23:43:41+00:00",
+              "at": "2026-12-13T02:39:56+00:00",
               "system_chars": 39,
               "prompt_chars": 31,
               "status": "failed",
               "failure_category": "quota_exhausted",
               "error_type": "RuntimeError",
-              "error": "HTTP request failed: https://api.deepseek.com/chat/completions: HTTP status 402: 402 Client Error: Payment Required for url: https://api.deepseek.com/chat/completions; response={\"error\":{\"message\":\"Insufficient Balance (request_id: c25f5ae4-920d-4fef-b91b-b0801b7f9baa)\",\"type\":\"insufficient_balance_error\",\"param\":null,\"code\":\"insufficient_balance_error\"}}",
-              "elapsed_ms": 607
+              "error": "HTTP request failed: https://api.deepseek.com/chat/completions: HTTP status 402: 402 Client Error: Payment Required for url: https://api.deepseek.com/chat/completions; response={\"error\":{\"message\":\"Insufficient Balance (request_id: 3f07775e-d5dd-42ec-90c4-cdc96850f31d)\",\"type\":\"insufficient_balance_error\",\"param\":null,\"code\":\"insufficient_balance_error\"}}",
+              "elapsed_ms": 630
             },
             {
               "task": "credential_preflight",
               "provider": "deepseek",
               "model": "deepseek-v4-pro",
               "retry_index": 0,
-              "at": "2026-12-05T23:43:42+00:00",
+              "at": "2026-12-13T02:39:57+00:00",
               "system_chars": 39,
               "prompt_chars": 31,
               "status": "failed",
               "failure_category": "quota_exhausted",
               "error_type": "RuntimeError",
-              "error": "HTTP request failed: https://api.deepseek.com/chat/completions: HTTP status 402: 402 Client Error: Payment Required for url: https://api.deepseek.com/chat/completions; response={\"error\":{\"message\":\"Insufficient Balance (request_id: 6f10c5d1-5819-4a08-8761-04c6a122ef1c)\",\"type\":\"insufficient_balance_error\",\"param\":null,\"code\":\"insufficient_balance_error\"}}",
-              "elapsed_ms": 595
+              "error": "HTTP request failed: https://api.deepseek.com/chat/completions: HTTP status 402: 402 Client Error: Payment Required for url: https://api.deepseek.com/chat/completions; response={\"error\":{\"message\":\"Insufficient Balance (request_id: 0ba5c850-eb72-4967-b48a-f057363aa541)\",\"type\":\"insufficient_balance_error\",\"param\":null,\"code\":\"insufficient_balance_error\"}}",
+              "elapsed_ms": 608
             }
           ]
         }
@@ -1024,80 +1044,379 @@
         }
       ]
     },
-    "fallback_records": []
+    "fallback_records": [
+      {
+        "type": "news",
+        "id": "news-fd1d0338e1a3d832",
+        "title": "【前沿&进展】J. Virol.丨北京化工大学童贻刚/徐杉团队揭示雷替曲塞通过干扰宿主叶酸代谢诱导细胞周期停滞并抑制人腺病毒复制",
+        "failure_category": "rate_limited",
+        "fallback_policy": "cue_and_position_rescue",
+        "error": "All configured LLM attempts failed (rate_limited): quota_exhausted",
+        "attempts": [
+          {
+            "task": "news_analysis",
+            "provider": "gemini",
+            "model": "",
+            "at": "2026-12-13T03:40:20+00:00",
+            "status": "skipped",
+            "failure_category": "authentication_failed",
+            "error": "authentication_failed"
+          },
+          {
+            "task": "news_analysis",
+            "provider": "bigmodel",
+            "model": "glm-5.3-flash",
+            "retry_index": 0,
+            "at": "2026-12-13T03:40:20+00:00",
+            "system_chars": 5175,
+            "prompt_chars": 9205,
+            "status": "failed",
+            "failure_category": "rate_limited",
+            "error_type": "RuntimeError",
+            "error": "HTTP request failed: https://open.bigmodel.cn/api/paas/v4/chat/completions: HTTP status 429: retryable status 429; response={\"error\":{\"code\":\"1113\",\"message\":\"Insufficient balance or no resource package. Please recharge.\"}}",
+            "elapsed_ms": 670
+          },
+          {
+            "task": "news_analysis",
+            "provider": "bigmodel",
+            "model": "glm-5.3-flashx",
+            "retry_index": 0,
+            "at": "2026-12-13T03:40:21+00:00",
+            "system_chars": 5175,
+            "prompt_chars": 9205,
+            "status": "failed",
+            "failure_category": "rate_limited",
+            "error_type": "RuntimeError",
+            "error": "HTTP request failed: https://open.bigmodel.cn/api/paas/v4/chat/completions: HTTP status 429: retryable status 429; response={\"error\":{\"code\":\"1113\",\"message\":\"Insufficient balance or no resource package. Please recharge.\"}}",
+            "elapsed_ms": 588
+          },
+          {
+            "task": "news_analysis",
+            "provider": "siliconflow",
+            "model": "Qwen/Qwen3-8B",
+            "retry_index": 0,
+            "at": "2026-12-13T03:40:22+00:00",
+            "system_chars": 5175,
+            "prompt_chars": 9205,
+            "status": "failed",
+            "failure_category": "validation_failed",
+            "error_type": "LLMError",
+            "error": "validation_failed: {\"policy_version\": \"v17.2-detailed-structured-validation-1\", \"issues\": [{\"category\": \"cross_field_duplicate\", \"scope\": \"analysis\", \"detail\": \"time and event are substantially duplicated\"}], \"warnings\": [], \"issue_counts\": {\"cross_field_duplicate\": 1}}",
+            "elapsed_ms": 79602,
+            "validation": {
+              "policy_version": "v17.2-detailed-structured-validation-1",
+              "issues": [
+                {
+                  "category": "cross_field_duplicate",
+                  "scope": "analysis",
+                  "detail": "time and event are substantially duplicated"
+                }
+              ],
+              "warnings": [],
+              "issue_counts": {
+                "cross_field_duplicate": 1
+              }
+            },
+            "parser_audit": {
+              "policy_version": "v17.2-flexible-json-parser-1",
+              "method": "direct_json",
+              "response_chars": 1810,
+              "repaired": false,
+              "truncated_signal": false
+            },
+            "normalization_audit": {
+              "policy_version": "v17.2-prevalidation-normalization-1",
+              "repairs": [],
+              "warnings": [],
+              "postprocess": {
+                "removed_duplicate_sentences": 0,
+                "repaired_incomplete_fields": [
+                  "time",
+                  "location_and_population",
+                  "event",
+                  "scale_impact_and_risk",
+                  "response_status_and_uncertainty"
+                ],
+                "evidence_replacements": [
+                  "time"
+                ],
+                "policy": "v10-exclusive-rhetorical-fields-1"
+              },
+              "language_contract": {
+                "policy_version": "v17.1-source-language-safe-english-1",
+                "source_language": "zh",
+                "verified_english": false,
+                "replacements": [
+                  {
+                    "field": "time",
+                    "detected_language": "zh"
+                  },
+                  {
+                    "field": "location_and_population",
+                    "detected_language": "zh"
+                  },
+                  {
+                    "field": "event",
+                    "detected_language": "zh"
+                  },
+                  {
+                    "field": "scale_impact_and_risk",
+                    "detected_language": "zh"
+                  },
+                  {
+                    "field": "response_status_and_uncertainty",
+                    "detected_language": "zh"
+                  }
+                ],
+                "original_evidence_preserved": true
+              },
+              "repair_count": 0
+            }
+          },
+          {
+            "task": "news_analysis",
+            "provider": "siliconflow",
+            "model": "LoRA/Qwen/Qwen2.5-7B-Instruct",
+            "retry_index": 0,
+            "at": "2026-12-13T03:41:41+00:00",
+            "system_chars": 5175,
+            "prompt_chars": 9205,
+            "status": "failed",
+            "failure_category": "validation_failed",
+            "error_type": "LLMError",
+            "error": "validation_failed: {\"policy_version\": \"v17.2-detailed-structured-validation-1\", \"issues\": [{\"category\": \"cross_field_duplicate\", \"scope\": \"analysis\", \"detail\": \"time and event are substantially duplicated\"}], \"warnings\": [], \"issue_counts\": {\"cross_field_duplicate\": 1}}",
+            "elapsed_ms": 11623,
+            "validation": {
+              "policy_version": "v17.2-detailed-structured-validation-1",
+              "issues": [
+                {
+                  "category": "cross_field_duplicate",
+                  "scope": "analysis",
+                  "detail": "time and event are substantially duplicated"
+                }
+              ],
+              "warnings": [],
+              "issue_counts": {
+                "cross_field_duplicate": 1
+              }
+            },
+            "parser_audit": {
+              "policy_version": "v17.2-flexible-json-parser-1",
+              "method": "direct_json",
+              "response_chars": 1182,
+              "repaired": false,
+              "truncated_signal": false
+            },
+            "normalization_audit": {
+              "policy_version": "v17.2-prevalidation-normalization-1",
+              "repairs": [],
+              "warnings": [],
+              "postprocess": {
+                "removed_duplicate_sentences": 0,
+                "repaired_incomplete_fields": [
+                  "time",
+                  "location_and_population",
+                  "event"
+                ],
+                "evidence_replacements": [
+                  "time",
+                  "location_and_population"
+                ],
+                "policy": "v10-exclusive-rhetorical-fields-1"
+              },
+              "language_contract": {
+                "policy_version": "v17.1-source-language-safe-english-1",
+                "source_language": "zh",
+                "verified_english": false,
+                "replacements": [
+                  {
+                    "field": "time",
+                    "detected_language": "zh"
+                  },
+                  {
+                    "field": "location_and_population",
+                    "detected_language": "zh"
+                  },
+                  {
+                    "field": "event",
+                    "detected_language": "zh"
+                  },
+                  {
+                    "field": "scale_impact_and_risk",
+                    "detected_language": "zh"
+                  },
+                  {
+                    "field": "response_status_and_uncertainty",
+                    "detected_language": "zh"
+                  }
+                ],
+                "original_evidence_preserved": true
+              },
+              "repair_count": 0
+            }
+          },
+          {
+            "task": "news_analysis",
+            "provider": "mistral",
+            "model": "",
+            "at": "2026-12-13T03:41:53+00:00",
+            "status": "skipped",
+            "failure_category": "quota_exhausted",
+            "error": "quota_exhausted"
+          },
+          {
+            "task": "news_analysis",
+            "provider": "deepseek",
+            "model": "",
+            "at": "2026-12-13T03:41:53+00:00",
+            "status": "skipped",
+            "failure_category": "quota_exhausted",
+            "error": "quota_exhausted"
+          },
+          {
+            "task": "news_analysis",
+            "provider": "openrouter",
+            "model": "openrouter/free",
+            "retry_index": 0,
+            "at": "2026-12-13T03:41:53+00:00",
+            "system_chars": 5175,
+            "prompt_chars": 9205,
+            "status": "failed",
+            "failure_category": "timeout",
+            "error_type": "RuntimeError",
+            "error": "HTTP request failed: https://openrouter.ai/api/v1/chat/completions: HTTPSConnectionPool(host='openrouter.ai', port=443): Read timed out. (read timeout=90)",
+            "elapsed_ms": 90017
+          },
+          {
+            "task": "news_analysis",
+            "provider": "openrouter",
+            "model": "liquid/lfm-3-1.7b:free",
+            "retry_index": 0,
+            "at": "2026-12-13T03:43:23+00:00",
+            "system_chars": 5175,
+            "prompt_chars": 9205,
+            "status": "failed",
+            "failure_category": "empty_response",
+            "error_type": "LLMError",
+            "error": "openrouter returned empty content: {'id': 'gen-1797133403-HBketqfycQ1k1TUMGbpl', 'object': 'chat.completion', 'created': 1797133403, 'model': 'liquid/lfm-3-1.7b:free', 'provider': 'Liquid', 'system_fingerprint': None, 'service_tier': None, 'choices': [{'index': 0, 'logprobs': None, 'finish_reason': 'length', 'native_finish_reason': 'length', 'message': {'role': 'assistant', 'content': None, 'refusal': None, 'reasoning': 'We need to parse the user\\'s JSON input. It contains a \"topic_contract\" and an \"evidence\" list with many IDs (N1 to N14, etc.). We must produce exactly one JSON object with keys: analysis {time, location_and_population, event, scale_impact_and_risk, response_status_and_uncertainty}, brief_en, evidence_ids {time: [...], location_and_population: [...], event: [...], scale_impact_and_risk: [...], response_status_and_uncertainty: [...]}, source_assessment, confidence.\\n\\nWe ",
+            "elapsed_ms": 5185
+          },
+          {
+            "task": "news_analysis",
+            "provider": "groq",
+            "model": "",
+            "at": "2026-12-13T03:43:28+00:00",
+            "status": "skipped",
+            "failure_category": "quota_exhausted",
+            "error": "quota_exhausted"
+          }
+        ]
+      }
+    ]
   },
   "displayed_primary_and_news": {
     "policy_version": "v17.2-normalization-field-repair-quality-1",
     "scope": "displayed_primary_and_news",
-    "severity": "normal",
+    "severity": "critical",
     "warning_ratio": 0.2,
     "critical_ratio": 0.5,
-    "message_zh": "本期七/五要素分析未触发全局降级告警。",
-    "message_en": "No global structured-analysis degradation warning was triggered.",
+    "message_zh": "本期分析质量严重降级：1/11 条（9.1%）使用低置信规则兜底。主要原因：请求触发限流。七/五要素仅可作为来源文本的辅助摘录，不应视为完整的模型精读。",
+    "message_en": "Analysis quality is critically degraded: 1/11 items (9.1%) used low-confidence deterministic extraction. Main causes: requests were rate limited.",
     "papers": {
-      "total_items": 16,
-      "analyzable": 16,
-      "passed": 16,
+      "total_items": 9,
+      "analyzable": 9,
+      "passed": 9,
       "fallback": 0,
       "fallback_ratio": 0.0,
       "statuses": {
-        "passed": 16
+        "passed": 9
       }
     },
     "news": {
-      "total_items": 1,
-      "analyzable": 1,
+      "total_items": 2,
+      "analyzable": 2,
       "passed": 1,
-      "fallback": 0,
-      "fallback_ratio": 0.0,
+      "fallback": 1,
+      "fallback_ratio": 0.5,
       "statuses": {
+        "fallback_source_extract": 1,
         "passed": 1
       }
     },
     "combined": {
-      "total_items": 17,
-      "analyzable": 17,
-      "passed": 17,
-      "fallback": 0,
-      "fallback_ratio": 0.0,
+      "total_items": 11,
+      "analyzable": 11,
+      "passed": 10,
+      "fallback": 1,
+      "fallback_ratio": 0.0909,
       "statuses": {
-        "passed": 17
+        "fallback_source_extract": 1,
+        "passed": 10
       }
     },
-    "top_failure_categories": [],
+    "top_failure_categories": [
+      {
+        "category": "rate_limited",
+        "count": 1,
+        "label_zh": "请求触发限流",
+        "label_en": "requests were rate limited"
+      }
+    ],
     "provider_attempts": {
-      "bigmodel:failed": 25,
-      "bigmodel:skipped": 9,
-      "gemini:skipped": 17,
-      "siliconflow:failed": 2,
-      "siliconflow:success": 17
+      "bigmodel:failed": 14,
+      "bigmodel:skipped": 8,
+      "deepseek:skipped": 1,
+      "gemini:skipped": 11,
+      "groq:skipped": 1,
+      "mistral:skipped": 1,
+      "openrouter:failed": 2,
+      "siliconflow:failed": 3,
+      "siliconflow:success": 10
     },
     "model_attempts": {
-      "bigmodel/glm-5.3-flash:failed": 12,
-      "bigmodel/glm-5.3-flash:skipped": 5,
-      "bigmodel/glm-5.3-flashx:failed": 13,
+      "bigmodel/glm-5.3-flash:failed": 7,
+      "bigmodel/glm-5.3-flash:skipped": 4,
+      "bigmodel/glm-5.3-flashx:failed": 7,
       "bigmodel/glm-5.3-flashx:skipped": 4,
-      "gemini/not_selected:skipped": 17,
-      "siliconflow/LoRA/Qwen/Qwen2.5-7B-Instruct:success": 2,
+      "deepseek/not_selected:skipped": 1,
+      "gemini/not_selected:skipped": 11,
+      "groq/not_selected:skipped": 1,
+      "mistral/not_selected:skipped": 1,
+      "openrouter/liquid/lfm-3-1.7b:free:failed": 1,
+      "openrouter/openrouter/free:failed": 1,
+      "siliconflow/LoRA/Qwen/Qwen2.5-7B-Instruct:failed": 1,
+      "siliconflow/LoRA/Qwen/Qwen2.5-7B-Instruct:success": 1,
       "siliconflow/Qwen/Qwen3-8B:failed": 2,
-      "siliconflow/Qwen/Qwen3-8B:success": 15
+      "siliconflow/Qwen/Qwen3-8B:success": 9
     },
     "attempt_failure_categories": {
-      "rate_limited": 25,
-      "validation_failed": 2
+      "empty_response": 1,
+      "rate_limited": 14,
+      "timeout": 1,
+      "validation_failed": 3
     },
     "validation_issue_categories": {
-      "evidence_ids_missing": 8,
-      "invalid_confidence": 1
+      "cross_field_duplicate": 2,
+      "evidence_ids_missing": 1
     },
-    "normalization_repairs": {
-      "evidence_ids_container_rebuilt": 1
+    "normalization_repairs": {},
+    "field_repair_statuses": {
+      "disabled_or_not_validation_failure": 1
     },
-    "field_repair_statuses": {},
-    "field_repair_records": [],
+    "field_repair_records": [
+      {
+        "type": "news",
+        "id": "news-fd1d0338e1a3d832",
+        "title": "【前沿&进展】J. Virol.丨北京化工大学童贻刚/徐杉团队揭示雷替曲塞通过干扰宿主叶酸代谢诱导细胞周期停滞并抑制人腺病毒复制",
+        "status": "disabled_or_not_validation_failure",
+        "rounds": [],
+        "initial_candidate": {},
+        "final_validation": {}
+      }
+    ],
     "preflight": {
       "schema_version": 7,
-      "generated_at": "2026-12-05T23:43:42+00:00",
+      "generated_at": "2026-12-13T02:39:57+00:00",
       "status": "ready",
       "analysis_provider_configured": [
         "gemini",
@@ -1110,6 +1429,7 @@
       ],
       "analysis_provider_passed": [
         "groq",
+        "openrouter",
         "siliconflow"
       ],
       "live_probe_performed": true,
@@ -1202,9 +1522,9 @@
             "ignored_retired_models": [],
             "gemini_lite_preferred": true,
             "failure_category": "authentication_failed",
-            "error": "HTTP request failed: https://generativelanguage.googleapis.com/v1beta/models: HTTP status 401: 401 Client Error: Unauthorized for url: https://generativelanguage.googleapis.com/v1beta/models?pageSize=1000; response={ \"error\": { \"code\": 401, \"message\": \"API key not valid. Please pass a valid API key.\", \"status\": \"UNAUTHENTICATED\", \"details\": [ { \"@type\": \"type.googleapis.com/google.rpc.ErrorInfo\", \"reason\": \"ACCESS_TOKEN_TYPE_UNSUPPORTED\", \"metadata\": { \"service\": \"generativelanguage.googleapis.com\", \"method\": \"google.ai.generativelanguage.v1beta.ModelService.ListModels\" } } ] } }"
+            "error": "HTTP request failed: https://generativelanguage.googleapis.com/v1beta/models: HTTP status 401: 401 Client Error: Unauthorized for url: https://generativelanguage.googleapis.com/v1beta/models?pageSize=1000; response={ \"error\": { \"code\": 401, \"message\": \"API key not valid. Please pass a valid API key.\", \"status\": \"UNAUTHENTICATED\", \"details\": [ { \"@type\": \"type.googleapis.com/google.rpc.ErrorInfo\", \"reason\": \"ACCESS_TOKEN_TYPE_UNSUPPORTED\", \"metadata\": { \"method\": \"google.ai.generativelanguage.v1beta.ModelService.ListModels\", \"service\": \"generativelanguage.googleapis.com\" } } ] } }"
           },
-          "error": "HTTP request failed: https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash:generateContent: HTTP status 401: 401 Client Error: Unauthorized for url: https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash:generateContent; response={ \"error\": { \"code\": 401, \"message\": \"API key not valid. Please pass a valid API key.\", \"status\": \"UNAUTHENTICATED\", \"details\": [ { \"@type\": \"type.googleapis.com/google.rpc.ErrorInfo\", \"reason\": \"ACCESS_TOKEN_TYPE_UNSUPPORTED\", \"metadata\": { \"method\": \"google.ai.generativelanguage.v1beta.GenerativeService.GenerateContent\", \"service\": \"generativelanguage.googleapis.com\" } } ] } }",
+          "error": "HTTP request failed: https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash:generateContent: HTTP status 401: 401 Client Error: Unauthorized for url: https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash:generateContent; response={ \"error\": { \"code\": 401, \"message\": \"API key not valid. Please pass a valid API key.\", \"status\": \"UNAUTHENTICATED\", \"details\": [ { \"@type\": \"type.googleapis.com/google.rpc.ErrorInfo\", \"reason\": \"ACCESS_TOKEN_TYPE_UNSUPPORTED\", \"metadata\": { \"service\": \"generativelanguage.googleapis.com\", \"method\": \"google.ai.generativelanguage.v1beta.GenerativeService.GenerateContent\" } } ] } }",
           "action_hint": "Regenerate the provider key and replace GitHub Secret GEMINI_API_KEY.",
           "account": {
             "status": "not_supported"
@@ -1215,56 +1535,56 @@
               "provider": "gemini",
               "model": "gemini-3.5-flash-lite",
               "retry_index": 0,
-              "at": "2026-12-05T23:43:25+00:00",
+              "at": "2026-12-13T02:39:46+00:00",
               "system_chars": 39,
               "prompt_chars": 31,
               "status": "failed",
               "failure_category": "authentication_failed",
               "error_type": "RuntimeError",
               "error": "HTTP request failed: https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent: HTTP status 401: 401 Client Error: Unauthorized for url: https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent; response={ \"error\": { \"code\": 401, \"message\": \"API key not valid. Please pass a valid API key.\", \"status\": \"UNAUTHENTICATED\", \"details\": [ { \"@type\": \"type.googleapis.com/google.rpc.ErrorInfo\", \"reason\": \"ACCESS_TOKEN_TYPE_UNSUPPORTED\", \"metadata\": { \"method\": \"google.ai.generativelanguage.v1beta.GenerativeService.GenerateContent\", \"service\": \"generativelanguage.googleapis.com\" } } ] } }",
-              "elapsed_ms": 22
+              "elapsed_ms": 64
             },
             {
               "task": "credential_preflight",
               "provider": "gemini",
               "model": "gemini-3.1-flash-lite",
               "retry_index": 0,
-              "at": "2026-12-05T23:43:25+00:00",
+              "at": "2026-12-13T02:39:47+00:00",
               "system_chars": 39,
               "prompt_chars": 31,
               "status": "failed",
               "failure_category": "authentication_failed",
               "error_type": "RuntimeError",
               "error": "HTTP request failed: https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:generateContent: HTTP status 401: 401 Client Error: Unauthorized for url: https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:generateContent; response={ \"error\": { \"code\": 401, \"message\": \"API key not valid. Please pass a valid API key.\", \"status\": \"UNAUTHENTICATED\", \"details\": [ { \"@type\": \"type.googleapis.com/google.rpc.ErrorInfo\", \"reason\": \"ACCESS_TOKEN_TYPE_UNSUPPORTED\", \"metadata\": { \"service\": \"generativelanguage.googleapis.com\", \"method\": \"google.ai.generativelanguage.v1beta.GenerativeService.GenerateContent\" } } ] } }",
-              "elapsed_ms": 55
+              "elapsed_ms": 60
             },
             {
               "task": "credential_preflight",
               "provider": "gemini",
               "model": "gemini-2.5-flash-lite",
               "retry_index": 0,
-              "at": "2026-12-05T23:43:25+00:00",
+              "at": "2026-12-13T02:39:47+00:00",
               "system_chars": 39,
               "prompt_chars": 31,
               "status": "failed",
               "failure_category": "authentication_failed",
               "error_type": "RuntimeError",
-              "error": "HTTP request failed: https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-lite:generateContent: HTTP status 401: 401 Client Error: Unauthorized for url: https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-lite:generateContent; response={ \"error\": { \"code\": 401, \"message\": \"API key not valid. Please pass a valid API key.\", \"status\": \"UNAUTHENTICATED\", \"details\": [ { \"@type\": \"type.googleapis.com/google.rpc.ErrorInfo\", \"reason\": \"ACCESS_TOKEN_TYPE_UNSUPPORTED\", \"metadata\": { \"method\": \"google.ai.generativelanguage.v1beta.GenerativeService.GenerateContent\", \"service\": \"generativelanguage.googleapis.com\" } } ] } }",
-              "elapsed_ms": 24
+              "error": "HTTP request failed: https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-lite:generateContent: HTTP status 401: 401 Client Error: Unauthorized for url: https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-lite:generateContent; response={ \"error\": { \"code\": 401, \"message\": \"API key not valid. Please pass a valid API key.\", \"status\": \"UNAUTHENTICATED\", \"details\": [ { \"@type\": \"type.googleapis.com/google.rpc.ErrorInfo\", \"reason\": \"ACCESS_TOKEN_TYPE_UNSUPPORTED\", \"metadata\": { \"service\": \"generativelanguage.googleapis.com\", \"method\": \"google.ai.generativelanguage.v1beta.GenerativeService.GenerateContent\" } } ] } }",
+              "elapsed_ms": 58
             },
             {
               "task": "credential_preflight",
               "provider": "gemini",
               "model": "gemini-3.5-flash",
               "retry_index": 0,
-              "at": "2026-12-05T23:43:25+00:00",
+              "at": "2026-12-13T02:39:47+00:00",
               "system_chars": 39,
               "prompt_chars": 31,
               "status": "failed",
               "failure_category": "authentication_failed",
               "error_type": "RuntimeError",
-              "error": "HTTP request failed: https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash:generateContent: HTTP status 401: 401 Client Error: Unauthorized for url: https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash:generateContent; response={ \"error\": { \"code\": 401, \"message\": \"API key not valid. Please pass a valid API key.\", \"status\": \"UNAUTHENTICATED\", \"details\": [ { \"@type\": \"type.googleapis.com/google.rpc.ErrorInfo\", \"reason\": \"ACCESS_TOKEN_TYPE_UNSUPPORTED\", \"metadata\": { \"method\": \"google.ai.generativelanguage.v1beta.GenerativeService.GenerateContent\", \"service\": \"generativelanguage.googleapis.com\" } } ] } }",
-              "elapsed_ms": 22
+              "error": "HTTP request failed: https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash:generateContent: HTTP status 401: 401 Client Error: Unauthorized for url: https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash:generateContent; response={ \"error\": { \"code\": 401, \"message\": \"API key not valid. Please pass a valid API key.\", \"status\": \"UNAUTHENTICATED\", \"details\": [ { \"@type\": \"type.googleapis.com/google.rpc.ErrorInfo\", \"reason\": \"ACCESS_TOKEN_TYPE_UNSUPPORTED\", \"metadata\": { \"service\": \"generativelanguage.googleapis.com\", \"method\": \"google.ai.generativelanguage.v1beta.GenerativeService.GenerateContent\" } } ] } }",
+              "elapsed_ms": 56
             }
           ]
         },
@@ -1335,12 +1655,12 @@
               "provider": "groq",
               "model": "openai/gpt-oss-120b",
               "retry_index": 0,
-              "at": "2026-12-05T23:43:25+00:00",
+              "at": "2026-12-13T02:39:47+00:00",
               "system_chars": 39,
               "prompt_chars": 31,
               "status": "success",
               "response_model": "openai/gpt-oss-120b",
-              "elapsed_ms": 334,
+              "elapsed_ms": 476,
               "parser_audit": {
                 "policy_version": "v17.2-flexible-json-parser-1",
                 "method": "direct_json",
@@ -1351,32 +1671,38 @@
               "normalization_audit": {},
               "usage": {
                 "prompt_tokens": 119,
-                "completion_tokens": 69,
-                "total_tokens": 188
+                "completion_tokens": 78,
+                "total_tokens": 197
               }
             }
           ]
         },
         {
           "provider": "openrouter",
-          "status": "failed",
-          "failure_category": "rate_limited",
-          "model": "liquid/lfm-3-1.7b:free",
+          "status": "passed",
+          "model": "nvidia/nemotron-3.5-super-vl:free",
+          "account": {
+            "status": "ok",
+            "is_free_tier": true,
+            "limit": null,
+            "limit_remaining": null,
+            "usage_daily": 0,
+            "usage_weekly": 0,
+            "usage_monthly": 0
+          },
           "model_candidates": [
             "openrouter/free",
             "liquid/lfm-3-1.7b:free",
             "google/gemma-4-26b-a4b-it:free",
             "google/gemma-4-31b-it:free",
+            "meta/muse-ember-1.1:free",
             "nvidia/nemotron-3-ultra-550b-a55b:free",
             "nvidia/nemotron-3.5-lightning:free",
             "nvidia/nemotron-3.5-super-vl:free",
-            "particle-ai/particle-1:free",
             "recursive/flint-v1.1:free",
             "scaledown/toolcall:free",
             "~recursive/flint-latest:free",
-            "baidu/ernie-5.5-flash-preview:free",
             "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
-            "stealth/tinsel-alpha",
             "google/lyria-3-clip-preview",
             "google/lyria-3-pro-preview"
           ],
@@ -1384,22 +1710,20 @@
             "status": "discovered",
             "endpoint": "https://openrouter.ai/api/v1/models",
             "discovery_enabled": true,
-            "discovered_count": 16,
+            "discovered_count": 14,
             "discovered_models": [
               "openrouter/free",
               "liquid/lfm-3-1.7b:free",
               "google/gemma-4-26b-a4b-it:free",
               "google/gemma-4-31b-it:free",
+              "meta/muse-ember-1.1:free",
               "nvidia/nemotron-3-ultra-550b-a55b:free",
               "nvidia/nemotron-3.5-lightning:free",
               "nvidia/nemotron-3.5-super-vl:free",
-              "particle-ai/particle-1:free",
               "recursive/flint-v1.1:free",
               "scaledown/toolcall:free",
               "~recursive/flint-latest:free",
-              "baidu/ernie-5.5-flash-preview:free",
               "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
-              "stealth/tinsel-alpha",
               "google/lyria-3-clip-preview",
               "google/lyria-3-pro-preview"
             ],
@@ -1414,16 +1738,14 @@
               "liquid/lfm-3-1.7b:free",
               "google/gemma-4-26b-a4b-it:free",
               "google/gemma-4-31b-it:free",
+              "meta/muse-ember-1.1:free",
               "nvidia/nemotron-3-ultra-550b-a55b:free",
               "nvidia/nemotron-3.5-lightning:free",
               "nvidia/nemotron-3.5-super-vl:free",
-              "particle-ai/particle-1:free",
               "recursive/flint-v1.1:free",
               "scaledown/toolcall:free",
               "~recursive/flint-latest:free",
-              "baidu/ernie-5.5-flash-preview:free",
               "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
-              "stealth/tinsel-alpha",
               "google/lyria-3-clip-preview",
               "google/lyria-3-pro-preview"
             ],
@@ -1432,45 +1754,31 @@
             "failure_category": "",
             "error": ""
           },
-          "error": "HTTP request failed: https://openrouter.ai/api/v1/chat/completions: HTTP status 429: retryable status 429; response={\"error\":{\"message\":\"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit\",\"code\":429,\"metadata\":{\"headers\":{\"X-RateLimit-Limit\":\"50\",\"X-RateLimit-Remaining\":\"0\",\"X-RateLimit-Reset\":\"1796515200000\"},\"limit_source\":\"openrouter_free_tier_daily\",\"remedy_hint\":\"Wait for the daily reset (see X-RateLimit-Reset), or purchase credits to raise your free-model daily limit.\",\"provider_name\":null}},\"user_id\":\"user_3GgPxajrxzb1MsLDHFSy4PWbpec\"}",
-          "action_hint": "Provider is in temporary cooldown; honor Retry-After or let the router use another provider.",
-          "account": {
-            "status": "ok",
-            "is_free_tier": true,
-            "limit": null,
-            "limit_remaining": null,
-            "usage_daily": 0,
-            "usage_weekly": 0,
-            "usage_monthly": 0
-          },
           "attempts": [
             {
               "task": "credential_preflight",
               "provider": "openrouter",
               "model": "openrouter/free",
               "retry_index": 0,
-              "at": "2026-12-05T23:43:26+00:00",
+              "at": "2026-12-13T02:39:48+00:00",
               "system_chars": 39,
               "prompt_chars": 31,
-              "status": "failed",
-              "failure_category": "rate_limited",
-              "error_type": "RuntimeError",
-              "error": "HTTP request failed: https://openrouter.ai/api/v1/chat/completions: HTTP status 429: retryable status 429; response={\"error\":{\"message\":\"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit\",\"code\":429,\"metadata\":{\"headers\":{\"X-RateLimit-Limit\":\"50\",\"X-RateLimit-Remaining\":\"0\",\"X-RateLimit-Reset\":\"1796515200000\"},\"limit_source\":\"openrouter_free_tier_daily\",\"remedy_hint\":\"Wait for the daily reset (see X-RateLimit-Reset), or purchase credits to raise your free-model daily limit.\",\"provider_name\":null,\"previous_errors\":[{\"code\":429,\"message\":\"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credit",
-              "elapsed_ms": 79
-            },
-            {
-              "task": "credential_preflight",
-              "provider": "openrouter",
-              "model": "liquid/lfm-3-1.7b:free",
-              "retry_index": 0,
-              "at": "2026-12-05T23:43:27+00:00",
-              "system_chars": 39,
-              "prompt_chars": 31,
-              "status": "failed",
-              "failure_category": "rate_limited",
-              "error_type": "RuntimeError",
-              "error": "HTTP request failed: https://openrouter.ai/api/v1/chat/completions: HTTP status 429: retryable status 429; response={\"error\":{\"message\":\"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit\",\"code\":429,\"metadata\":{\"headers\":{\"X-RateLimit-Limit\":\"50\",\"X-RateLimit-Remaining\":\"0\",\"X-RateLimit-Reset\":\"1796515200000\"},\"limit_source\":\"openrouter_free_tier_daily\",\"remedy_hint\":\"Wait for the daily reset (see X-RateLimit-Reset), or purchase credits to raise your free-model daily limit.\",\"provider_name\":null}},\"user_id\":\"user_3GgPxajrxzb1MsLDHFSy4PWbpec\"}",
-              "elapsed_ms": 33
+              "status": "success",
+              "response_model": "nvidia/nemotron-3.5-super-vl:free",
+              "elapsed_ms": 635,
+              "parser_audit": {
+                "policy_version": "v17.2-flexible-json-parser-1",
+                "method": "direct_json",
+                "response_chars": 16,
+                "repaired": false,
+                "truncated_signal": false
+              },
+              "normalization_audit": {},
+              "usage": {
+                "prompt_tokens": 33,
+                "completion_tokens": 31,
+                "total_tokens": 64
+              }
             }
           ]
         },
@@ -1587,28 +1895,28 @@
               "provider": "mistral",
               "model": "mistral-small-latest",
               "retry_index": 0,
-              "at": "2026-12-05T23:43:29+00:00",
+              "at": "2026-12-13T02:39:49+00:00",
               "system_chars": 39,
               "prompt_chars": 31,
               "status": "failed",
               "failure_category": "quota_exhausted",
               "error_type": "RuntimeError",
               "error": "HTTP request failed: https://api.mistral.ai/v1/chat/completions: HTTP status 402: 402 Client Error: Payment Required for url: https://api.mistral.ai/v1/chat/completions; response={\"object\":\"error\",\"message\":\"You need a subscription to access this API.\",\"type\":\"billing_no_api_budget_configured\",\"param\":null,\"code\":\"2314\",\"raw_status_code\":402}",
-              "elapsed_ms": 5500
+              "elapsed_ms": 438
             },
             {
               "task": "credential_preflight",
               "provider": "mistral",
               "model": "mistral-small-2603",
               "retry_index": 0,
-              "at": "2026-12-05T23:43:34+00:00",
+              "at": "2026-12-13T02:39:49+00:00",
               "system_chars": 39,
               "prompt_chars": 31,
               "status": "failed",
               "failure_category": "quota_exhausted",
               "error_type": "RuntimeError",
               "error": "HTTP request failed: https://api.mistral.ai/v1/chat/completions: HTTP status 402: 402 Client Error: Payment Required for url: https://api.mistral.ai/v1/chat/completions; response={\"object\":\"error\",\"message\":\"You need a subscription to access this API.\",\"type\":\"billing_no_api_budget_configured\",\"param\":null,\"code\":\"2314\",\"raw_status_code\":402}",
-              "elapsed_ms": 181
+              "elapsed_ms": 163
             }
           ]
         },
@@ -1657,7 +1965,7 @@
             "status": "discovered",
             "endpoint": "https://api.siliconflow.cn/v1/models",
             "discovery_enabled": true,
-            "discovered_count": 57,
+            "discovered_count": 56,
             "discovered_models": [
               "Qwen/Qwen3-8B",
               "LoRA/Qwen/Qwen2.5-7B-Instruct",
@@ -1739,12 +2047,12 @@
               "provider": "siliconflow",
               "model": "Qwen/Qwen3-8B",
               "retry_index": 0,
-              "at": "2026-12-05T23:43:38+00:00",
+              "at": "2026-12-13T02:39:52+00:00",
               "system_chars": 39,
               "prompt_chars": 31,
               "status": "success",
               "response_model": "Qwen/Qwen3-8B",
-              "elapsed_ms": 845,
+              "elapsed_ms": 839,
               "parser_audit": {
                 "policy_version": "v17.2-flexible-json-parser-1",
                 "method": "direct_json",
@@ -1840,28 +2148,28 @@
               "provider": "bigmodel",
               "model": "glm-5.3-flash",
               "retry_index": 0,
-              "at": "2026-12-05T23:43:39+00:00",
+              "at": "2026-12-13T02:39:54+00:00",
               "system_chars": 39,
               "prompt_chars": 31,
               "status": "failed",
               "failure_category": "rate_limited",
               "error_type": "RuntimeError",
               "error": "HTTP request failed: https://open.bigmodel.cn/api/paas/v4/chat/completions: HTTP status 429: retryable status 429; response={\"error\":{\"code\":\"1113\",\"message\":\"Insufficient balance or no resource package. Please recharge.\"}}",
-              "elapsed_ms": 638
+              "elapsed_ms": 902
             },
             {
               "task": "credential_preflight",
               "provider": "bigmodel",
               "model": "glm-5.3-flashx",
               "retry_index": 0,
-              "at": "2026-12-05T23:43:40+00:00",
+              "at": "2026-12-13T02:39:55+00:00",
               "system_chars": 39,
               "prompt_chars": 31,
               "status": "failed",
               "failure_category": "rate_limited",
               "error_type": "RuntimeError",
               "error": "HTTP request failed: https://open.bigmodel.cn/api/paas/v4/chat/completions: HTTP status 429: retryable status 429; response={\"error\":{\"code\":\"1113\",\"message\":\"Insufficient balance or no resource package. Please recharge.\"}}",
-              "elapsed_ms": 501
+              "elapsed_ms": 571
             }
           ]
         },
@@ -1900,7 +2208,7 @@
             "failure_category": "",
             "error": ""
           },
-          "error": "HTTP request failed: https://api.deepseek.com/chat/completions: HTTP status 402: 402 Client Error: Payment Required for url: https://api.deepseek.com/chat/completions; response={\"error\":{\"message\":\"Insufficient Balance (request_id: 6f10c5d1-5819-4a08-8761-04c6a122ef1c)\",\"type\":\"insufficient_balance_error\",\"param\":null,\"code\":\"insufficient_balance_error\"}}",
+          "error": "HTTP request failed: https://api.deepseek.com/chat/completions: HTTP status 402: 402 Client Error: Payment Required for url: https://api.deepseek.com/chat/completions; response={\"error\":{\"message\":\"Insufficient Balance (request_id: 0ba5c850-eb72-4967-b48a-f057363aa541)\",\"type\":\"insufficient_balance_error\",\"param\":null,\"code\":\"insufficient_balance_error\"}}",
           "action_hint": "Project/account quota is exhausted; wait for reset or use another configured provider.",
           "account": {
             "status": "ok",
@@ -1924,28 +2232,28 @@
               "provider": "deepseek",
               "model": "deepseek-flash",
               "retry_index": 0,
-              "at": "2026-12-05T23:43:41+00:00",
+              "at": "2026-12-13T02:39:56+00:00",
               "system_chars": 39,
               "prompt_chars": 31,
               "status": "failed",
               "failure_category": "quota_exhausted",
               "error_type": "RuntimeError",
-              "error": "HTTP request failed: https://api.deepseek.com/chat/completions: HTTP status 402: 402 Client Error: Payment Required for url: https://api.deepseek.com/chat/completions; response={\"error\":{\"message\":\"Insufficient Balance (request_id: c25f5ae4-920d-4fef-b91b-b0801b7f9baa)\",\"type\":\"insufficient_balance_error\",\"param\":null,\"code\":\"insufficient_balance_error\"}}",
-              "elapsed_ms": 607
+              "error": "HTTP request failed: https://api.deepseek.com/chat/completions: HTTP status 402: 402 Client Error: Payment Required for url: https://api.deepseek.com/chat/completions; response={\"error\":{\"message\":\"Insufficient Balance (request_id: 3f07775e-d5dd-42ec-90c4-cdc96850f31d)\",\"type\":\"insufficient_balance_error\",\"param\":null,\"code\":\"insufficient_balance_error\"}}",
+              "elapsed_ms": 630
             },
             {
               "task": "credential_preflight",
               "provider": "deepseek",
               "model": "deepseek-v4-pro",
               "retry_index": 0,
-              "at": "2026-12-05T23:43:42+00:00",
+              "at": "2026-12-13T02:39:57+00:00",
               "system_chars": 39,
               "prompt_chars": 31,
               "status": "failed",
               "failure_category": "quota_exhausted",
               "error_type": "RuntimeError",
-              "error": "HTTP request failed: https://api.deepseek.com/chat/completions: HTTP status 402: 402 Client Error: Payment Required for url: https://api.deepseek.com/chat/completions; response={\"error\":{\"message\":\"Insufficient Balance (request_id: 6f10c5d1-5819-4a08-8761-04c6a122ef1c)\",\"type\":\"insufficient_balance_error\",\"param\":null,\"code\":\"insufficient_balance_error\"}}",
-              "elapsed_ms": 595
+              "error": "HTTP request failed: https://api.deepseek.com/chat/completions: HTTP status 402: 402 Client Error: Payment Required for url: https://api.deepseek.com/chat/completions; response={\"error\":{\"message\":\"Insufficient Balance (request_id: 0ba5c850-eb72-4967-b48a-f057363aa541)\",\"type\":\"insufficient_balance_error\",\"param\":null,\"code\":\"insufficient_balance_error\"}}",
+              "elapsed_ms": 608
             }
           ]
         }
@@ -2051,80 +2359,379 @@
         }
       ]
     },
-    "fallback_records": []
+    "fallback_records": [
+      {
+        "type": "news",
+        "id": "news-fd1d0338e1a3d832",
+        "title": "【前沿&进展】J. Virol.丨北京化工大学童贻刚/徐杉团队揭示雷替曲塞通过干扰宿主叶酸代谢诱导细胞周期停滞并抑制人腺病毒复制",
+        "failure_category": "rate_limited",
+        "fallback_policy": "cue_and_position_rescue",
+        "error": "All configured LLM attempts failed (rate_limited): quota_exhausted",
+        "attempts": [
+          {
+            "task": "news_analysis",
+            "provider": "gemini",
+            "model": "",
+            "at": "2026-12-13T03:40:20+00:00",
+            "status": "skipped",
+            "failure_category": "authentication_failed",
+            "error": "authentication_failed"
+          },
+          {
+            "task": "news_analysis",
+            "provider": "bigmodel",
+            "model": "glm-5.3-flash",
+            "retry_index": 0,
+            "at": "2026-12-13T03:40:20+00:00",
+            "system_chars": 5175,
+            "prompt_chars": 9205,
+            "status": "failed",
+            "failure_category": "rate_limited",
+            "error_type": "RuntimeError",
+            "error": "HTTP request failed: https://open.bigmodel.cn/api/paas/v4/chat/completions: HTTP status 429: retryable status 429; response={\"error\":{\"code\":\"1113\",\"message\":\"Insufficient balance or no resource package. Please recharge.\"}}",
+            "elapsed_ms": 670
+          },
+          {
+            "task": "news_analysis",
+            "provider": "bigmodel",
+            "model": "glm-5.3-flashx",
+            "retry_index": 0,
+            "at": "2026-12-13T03:40:21+00:00",
+            "system_chars": 5175,
+            "prompt_chars": 9205,
+            "status": "failed",
+            "failure_category": "rate_limited",
+            "error_type": "RuntimeError",
+            "error": "HTTP request failed: https://open.bigmodel.cn/api/paas/v4/chat/completions: HTTP status 429: retryable status 429; response={\"error\":{\"code\":\"1113\",\"message\":\"Insufficient balance or no resource package. Please recharge.\"}}",
+            "elapsed_ms": 588
+          },
+          {
+            "task": "news_analysis",
+            "provider": "siliconflow",
+            "model": "Qwen/Qwen3-8B",
+            "retry_index": 0,
+            "at": "2026-12-13T03:40:22+00:00",
+            "system_chars": 5175,
+            "prompt_chars": 9205,
+            "status": "failed",
+            "failure_category": "validation_failed",
+            "error_type": "LLMError",
+            "error": "validation_failed: {\"policy_version\": \"v17.2-detailed-structured-validation-1\", \"issues\": [{\"category\": \"cross_field_duplicate\", \"scope\": \"analysis\", \"detail\": \"time and event are substantially duplicated\"}], \"warnings\": [], \"issue_counts\": {\"cross_field_duplicate\": 1}}",
+            "elapsed_ms": 79602,
+            "validation": {
+              "policy_version": "v17.2-detailed-structured-validation-1",
+              "issues": [
+                {
+                  "category": "cross_field_duplicate",
+                  "scope": "analysis",
+                  "detail": "time and event are substantially duplicated"
+                }
+              ],
+              "warnings": [],
+              "issue_counts": {
+                "cross_field_duplicate": 1
+              }
+            },
+            "parser_audit": {
+              "policy_version": "v17.2-flexible-json-parser-1",
+              "method": "direct_json",
+              "response_chars": 1810,
+              "repaired": false,
+              "truncated_signal": false
+            },
+            "normalization_audit": {
+              "policy_version": "v17.2-prevalidation-normalization-1",
+              "repairs": [],
+              "warnings": [],
+              "postprocess": {
+                "removed_duplicate_sentences": 0,
+                "repaired_incomplete_fields": [
+                  "time",
+                  "location_and_population",
+                  "event",
+                  "scale_impact_and_risk",
+                  "response_status_and_uncertainty"
+                ],
+                "evidence_replacements": [
+                  "time"
+                ],
+                "policy": "v10-exclusive-rhetorical-fields-1"
+              },
+              "language_contract": {
+                "policy_version": "v17.1-source-language-safe-english-1",
+                "source_language": "zh",
+                "verified_english": false,
+                "replacements": [
+                  {
+                    "field": "time",
+                    "detected_language": "zh"
+                  },
+                  {
+                    "field": "location_and_population",
+                    "detected_language": "zh"
+                  },
+                  {
+                    "field": "event",
+                    "detected_language": "zh"
+                  },
+                  {
+                    "field": "scale_impact_and_risk",
+                    "detected_language": "zh"
+                  },
+                  {
+                    "field": "response_status_and_uncertainty",
+                    "detected_language": "zh"
+                  }
+                ],
+                "original_evidence_preserved": true
+              },
+              "repair_count": 0
+            }
+          },
+          {
+            "task": "news_analysis",
+            "provider": "siliconflow",
+            "model": "LoRA/Qwen/Qwen2.5-7B-Instruct",
+            "retry_index": 0,
+            "at": "2026-12-13T03:41:41+00:00",
+            "system_chars": 5175,
+            "prompt_chars": 9205,
+            "status": "failed",
+            "failure_category": "validation_failed",
+            "error_type": "LLMError",
+            "error": "validation_failed: {\"policy_version\": \"v17.2-detailed-structured-validation-1\", \"issues\": [{\"category\": \"cross_field_duplicate\", \"scope\": \"analysis\", \"detail\": \"time and event are substantially duplicated\"}], \"warnings\": [], \"issue_counts\": {\"cross_field_duplicate\": 1}}",
+            "elapsed_ms": 11623,
+            "validation": {
+              "policy_version": "v17.2-detailed-structured-validation-1",
+              "issues": [
+                {
+                  "category": "cross_field_duplicate",
+                  "scope": "analysis",
+                  "detail": "time and event are substantially duplicated"
+                }
+              ],
+              "warnings": [],
+              "issue_counts": {
+                "cross_field_duplicate": 1
+              }
+            },
+            "parser_audit": {
+              "policy_version": "v17.2-flexible-json-parser-1",
+              "method": "direct_json",
+              "response_chars": 1182,
+              "repaired": false,
+              "truncated_signal": false
+            },
+            "normalization_audit": {
+              "policy_version": "v17.2-prevalidation-normalization-1",
+              "repairs": [],
+              "warnings": [],
+              "postprocess": {
+                "removed_duplicate_sentences": 0,
+                "repaired_incomplete_fields": [
+                  "time",
+                  "location_and_population",
+                  "event"
+                ],
+                "evidence_replacements": [
+                  "time",
+                  "location_and_population"
+                ],
+                "policy": "v10-exclusive-rhetorical-fields-1"
+              },
+              "language_contract": {
+                "policy_version": "v17.1-source-language-safe-english-1",
+                "source_language": "zh",
+                "verified_english": false,
+                "replacements": [
+                  {
+                    "field": "time",
+                    "detected_language": "zh"
+                  },
+                  {
+                    "field": "location_and_population",
+                    "detected_language": "zh"
+                  },
+                  {
+                    "field": "event",
+                    "detected_language": "zh"
+                  },
+                  {
+                    "field": "scale_impact_and_risk",
+                    "detected_language": "zh"
+                  },
+                  {
+                    "field": "response_status_and_uncertainty",
+                    "detected_language": "zh"
+                  }
+                ],
+                "original_evidence_preserved": true
+              },
+              "repair_count": 0
+            }
+          },
+          {
+            "task": "news_analysis",
+            "provider": "mistral",
+            "model": "",
+            "at": "2026-12-13T03:41:53+00:00",
+            "status": "skipped",
+            "failure_category": "quota_exhausted",
+            "error": "quota_exhausted"
+          },
+          {
+            "task": "news_analysis",
+            "provider": "deepseek",
+            "model": "",
+            "at": "2026-12-13T03:41:53+00:00",
+            "status": "skipped",
+            "failure_category": "quota_exhausted",
+            "error": "quota_exhausted"
+          },
+          {
+            "task": "news_analysis",
+            "provider": "openrouter",
+            "model": "openrouter/free",
+            "retry_index": 0,
+            "at": "2026-12-13T03:41:53+00:00",
+            "system_chars": 5175,
+            "prompt_chars": 9205,
+            "status": "failed",
+            "failure_category": "timeout",
+            "error_type": "RuntimeError",
+            "error": "HTTP request failed: https://openrouter.ai/api/v1/chat/completions: HTTPSConnectionPool(host='openrouter.ai', port=443): Read timed out. (read timeout=90)",
+            "elapsed_ms": 90017
+          },
+          {
+            "task": "news_analysis",
+            "provider": "openrouter",
+            "model": "liquid/lfm-3-1.7b:free",
+            "retry_index": 0,
+            "at": "2026-12-13T03:43:23+00:00",
+            "system_chars": 5175,
+            "prompt_chars": 9205,
+            "status": "failed",
+            "failure_category": "empty_response",
+            "error_type": "LLMError",
+            "error": "openrouter returned empty content: {'id': 'gen-1797133403-HBketqfycQ1k1TUMGbpl', 'object': 'chat.completion', 'created': 1797133403, 'model': 'liquid/lfm-3-1.7b:free', 'provider': 'Liquid', 'system_fingerprint': None, 'service_tier': None, 'choices': [{'index': 0, 'logprobs': None, 'finish_reason': 'length', 'native_finish_reason': 'length', 'message': {'role': 'assistant', 'content': None, 'refusal': None, 'reasoning': 'We need to parse the user\\'s JSON input. It contains a \"topic_contract\" and an \"evidence\" list with many IDs (N1 to N14, etc.). We must produce exactly one JSON object with keys: analysis {time, location_and_population, event, scale_impact_and_risk, response_status_and_uncertainty}, brief_en, evidence_ids {time: [...], location_and_population: [...], event: [...], scale_impact_and_risk: [...], response_status_and_uncertainty: [...]}, source_assessment, confidence.\\n\\nWe ",
+            "elapsed_ms": 5185
+          },
+          {
+            "task": "news_analysis",
+            "provider": "groq",
+            "model": "",
+            "at": "2026-12-13T03:43:28+00:00",
+            "status": "skipped",
+            "failure_category": "quota_exhausted",
+            "error": "quota_exhausted"
+          }
+        ]
+      }
+    ]
   },
   "run": {
     "policy_version": "v17.2-normalization-field-repair-quality-1",
     "scope": "processed_candidate_pool",
-    "severity": "normal",
+    "severity": "critical",
     "warning_ratio": 0.2,
     "critical_ratio": 0.5,
-    "message_zh": "本期七/五要素分析未触发全局降级告警。",
-    "message_en": "No global structured-analysis degradation warning was triggered.",
+    "message_zh": "本期分析质量严重降级：1/11 条（9.1%）使用低置信规则兜底。主要原因：请求触发限流。七/五要素仅可作为来源文本的辅助摘录，不应视为完整的模型精读。",
+    "message_en": "Analysis quality is critically degraded: 1/11 items (9.1%) used low-confidence deterministic extraction. Main causes: requests were rate limited.",
     "papers": {
-      "total_items": 16,
-      "analyzable": 16,
-      "passed": 16,
+      "total_items": 9,
+      "analyzable": 9,
+      "passed": 9,
       "fallback": 0,
       "fallback_ratio": 0.0,
       "statuses": {
-        "passed": 16
+        "passed": 9
       }
     },
     "news": {
-      "total_items": 1,
-      "analyzable": 1,
+      "total_items": 2,
+      "analyzable": 2,
       "passed": 1,
-      "fallback": 0,
-      "fallback_ratio": 0.0,
+      "fallback": 1,
+      "fallback_ratio": 0.5,
       "statuses": {
+        "fallback_source_extract": 1,
         "passed": 1
       }
     },
     "combined": {
-      "total_items": 17,
-      "analyzable": 17,
-      "passed": 17,
-      "fallback": 0,
-      "fallback_ratio": 0.0,
+      "total_items": 11,
+      "analyzable": 11,
+      "passed": 10,
+      "fallback": 1,
+      "fallback_ratio": 0.0909,
       "statuses": {
-        "passed": 17
+        "fallback_source_extract": 1,
+        "passed": 10
       }
     },
-    "top_failure_categories": [],
+    "top_failure_categories": [
+      {
+        "category": "rate_limited",
+        "count": 1,
+        "label_zh": "请求触发限流",
+        "label_en": "requests were rate limited"
+      }
+    ],
     "provider_attempts": {
-      "bigmodel:failed": 25,
-      "bigmodel:skipped": 9,
-      "gemini:skipped": 17,
-      "siliconflow:failed": 2,
-      "siliconflow:success": 17
+      "bigmodel:failed": 14,
+      "bigmodel:skipped": 8,
+      "deepseek:skipped": 1,
+      "gemini:skipped": 11,
+      "groq:skipped": 1,
+      "mistral:skipped": 1,
+      "openrouter:failed": 2,
+      "siliconflow:failed": 3,
+      "siliconflow:success": 10
     },
     "model_attempts": {
-      "bigmodel/glm-5.3-flash:failed": 12,
-      "bigmodel/glm-5.3-flash:skipped": 5,
-      "bigmodel/glm-5.3-flashx:failed": 13,
+      "bigmodel/glm-5.3-flash:failed": 7,
+      "bigmodel/glm-5.3-flash:skipped": 4,
+      "bigmodel/glm-5.3-flashx:failed": 7,
       "bigmodel/glm-5.3-flashx:skipped": 4,
-      "gemini/not_selected:skipped": 17,
-      "siliconflow/LoRA/Qwen/Qwen2.5-7B-Instruct:success": 2,
+      "deepseek/not_selected:skipped": 1,
+      "gemini/not_selected:skipped": 11,
+      "groq/not_selected:skipped": 1,
+      "mistral/not_selected:skipped": 1,
+      "openrouter/liquid/lfm-3-1.7b:free:failed": 1,
+      "openrouter/openrouter/free:failed": 1,
+      "siliconflow/LoRA/Qwen/Qwen2.5-7B-Instruct:failed": 1,
+      "siliconflow/LoRA/Qwen/Qwen2.5-7B-Instruct:success": 1,
       "siliconflow/Qwen/Qwen3-8B:failed": 2,
-      "siliconflow/Qwen/Qwen3-8B:success": 15
+      "siliconflow/Qwen/Qwen3-8B:success": 9
     },
     "attempt_failure_categories": {
-      "rate_limited": 25,
-      "validation_failed": 2
+      "empty_response": 1,
+      "rate_limited": 14,
+      "timeout": 1,
+      "validation_failed": 3
     },
     "validation_issue_categories": {
-      "evidence_ids_missing": 8,
-      "invalid_confidence": 1
+      "cross_field_duplicate": 2,
+      "evidence_ids_missing": 1
     },
-    "normalization_repairs": {
-      "evidence_ids_container_rebuilt": 1
+    "normalization_repairs": {},
+    "field_repair_statuses": {
+      "disabled_or_not_validation_failure": 1
     },
-    "field_repair_statuses": {},
-    "field_repair_records": [],
+    "field_repair_records": [
+      {
+        "type": "news",
+        "id": "news-fd1d0338e1a3d832",
+        "title": "【前沿&进展】J. Virol.丨北京化工大学童贻刚/徐杉团队揭示雷替曲塞通过干扰宿主叶酸代谢诱导细胞周期停滞并抑制人腺病毒复制",
+        "status": "disabled_or_not_validation_failure",
+        "rounds": [],
+        "initial_candidate": {},
+        "final_validation": {}
+      }
+    ],
     "preflight": {
       "schema_version": 7,
-      "generated_at": "2026-12-05T23:43:42+00:00",
+      "generated_at": "2026-12-13T02:39:57+00:00",
       "status": "ready",
       "analysis_provider_configured": [
         "gemini",
@@ -2137,6 +2744,7 @@
       ],
       "analysis_provider_passed": [
         "groq",
+        "openrouter",
         "siliconflow"
       ],
       "live_probe_performed": true,
@@ -2229,9 +2837,9 @@
             "ignored_retired_models": [],
             "gemini_lite_preferred": true,
             "failure_category": "authentication_failed",
-            "error": "HTTP request failed: https://generativelanguage.googleapis.com/v1beta/models: HTTP status 401: 401 Client Error: Unauthorized for url: https://generativelanguage.googleapis.com/v1beta/models?pageSize=1000; response={ \"error\": { \"code\": 401, \"message\": \"API key not valid. Please pass a valid API key.\", \"status\": \"UNAUTHENTICATED\", \"details\": [ { \"@type\": \"type.googleapis.com/google.rpc.ErrorInfo\", \"reason\": \"ACCESS_TOKEN_TYPE_UNSUPPORTED\", \"metadata\": { \"service\": \"generativelanguage.googleapis.com\", \"method\": \"google.ai.generativelanguage.v1beta.ModelService.ListModels\" } } ] } }"
+            "error": "HTTP request failed: https://generativelanguage.googleapis.com/v1beta/models: HTTP status 401: 401 Client Error: Unauthorized for url: https://generativelanguage.googleapis.com/v1beta/models?pageSize=1000; response={ \"error\": { \"code\": 401, \"message\": \"API key not valid. Please pass a valid API key.\", \"status\": \"UNAUTHENTICATED\", \"details\": [ { \"@type\": \"type.googleapis.com/google.rpc.ErrorInfo\", \"reason\": \"ACCESS_TOKEN_TYPE_UNSUPPORTED\", \"metadata\": { \"method\": \"google.ai.generativelanguage.v1beta.ModelService.ListModels\", \"service\": \"generativelanguage.googleapis.com\" } } ] } }"
           },
-          "error": "HTTP request failed: https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash:generateContent: HTTP status 401: 401 Client Error: Unauthorized for url: https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash:generateContent; response={ \"error\": { \"code\": 401, \"message\": \"API key not valid. Please pass a valid API key.\", \"status\": \"UNAUTHENTICATED\", \"details\": [ { \"@type\": \"type.googleapis.com/google.rpc.ErrorInfo\", \"reason\": \"ACCESS_TOKEN_TYPE_UNSUPPORTED\", \"metadata\": { \"method\": \"google.ai.generativelanguage.v1beta.GenerativeService.GenerateContent\", \"service\": \"generativelanguage.googleapis.com\" } } ] } }",
+          "error": "HTTP request failed: https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash:generateContent: HTTP status 401: 401 Client Error: Unauthorized for url: https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash:generateContent; response={ \"error\": { \"code\": 401, \"message\": \"API key not valid. Please pass a valid API key.\", \"status\": \"UNAUTHENTICATED\", \"details\": [ { \"@type\": \"type.googleapis.com/google.rpc.ErrorInfo\", \"reason\": \"ACCESS_TOKEN_TYPE_UNSUPPORTED\", \"metadata\": { \"service\": \"generativelanguage.googleapis.com\", \"method\": \"google.ai.generativelanguage.v1beta.GenerativeService.GenerateContent\" } } ] } }",
           "action_hint": "Regenerate the provider key and replace GitHub Secret GEMINI_API_KEY.",
           "account": {
             "status": "not_supported"
@@ -2242,56 +2850,56 @@
               "provider": "gemini",
               "model": "gemini-3.5-flash-lite",
               "retry_index": 0,
-              "at": "2026-12-05T23:43:25+00:00",
+              "at": "2026-12-13T02:39:46+00:00",
               "system_chars": 39,
               "prompt_chars": 31,
               "status": "failed",
               "failure_category": "authentication_failed",
               "error_type": "RuntimeError",
               "error": "HTTP request failed: https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent: HTTP status 401: 401 Client Error: Unauthorized for url: https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent; response={ \"error\": { \"code\": 401, \"message\": \"API key not valid. Please pass a valid API key.\", \"status\": \"UNAUTHENTICATED\", \"details\": [ { \"@type\": \"type.googleapis.com/google.rpc.ErrorInfo\", \"reason\": \"ACCESS_TOKEN_TYPE_UNSUPPORTED\", \"metadata\": { \"method\": \"google.ai.generativelanguage.v1beta.GenerativeService.GenerateContent\", \"service\": \"generativelanguage.googleapis.com\" } } ] } }",
-              "elapsed_ms": 22
+              "elapsed_ms": 64
             },
             {
               "task": "credential_preflight",
               "provider": "gemini",
               "model": "gemini-3.1-flash-lite",
               "retry_index": 0,
-              "at": "2026-12-05T23:43:25+00:00",
+              "at": "2026-12-13T02:39:47+00:00",
               "system_chars": 39,
               "prompt_chars": 31,
               "status": "failed",
               "failure_category": "authentication_failed",
               "error_type": "RuntimeError",
               "error": "HTTP request failed: https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:generateContent: HTTP status 401: 401 Client Error: Unauthorized for url: https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:generateContent; response={ \"error\": { \"code\": 401, \"message\": \"API key not valid. Please pass a valid API key.\", \"status\": \"UNAUTHENTICATED\", \"details\": [ { \"@type\": \"type.googleapis.com/google.rpc.ErrorInfo\", \"reason\": \"ACCESS_TOKEN_TYPE_UNSUPPORTED\", \"metadata\": { \"service\": \"generativelanguage.googleapis.com\", \"method\": \"google.ai.generativelanguage.v1beta.GenerativeService.GenerateContent\" } } ] } }",
-              "elapsed_ms": 55
+              "elapsed_ms": 60
             },
             {
               "task": "credential_preflight",
               "provider": "gemini",
               "model": "gemini-2.5-flash-lite",
               "retry_index": 0,
-              "at": "2026-12-05T23:43:25+00:00",
+              "at": "2026-12-13T02:39:47+00:00",
               "system_chars": 39,
               "prompt_chars": 31,
               "status": "failed",
               "failure_category": "authentication_failed",
               "error_type": "RuntimeError",
-              "error": "HTTP request failed: https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-lite:generateContent: HTTP status 401: 401 Client Error: Unauthorized for url: https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-lite:generateContent; response={ \"error\": { \"code\": 401, \"message\": \"API key not valid. Please pass a valid API key.\", \"status\": \"UNAUTHENTICATED\", \"details\": [ { \"@type\": \"type.googleapis.com/google.rpc.ErrorInfo\", \"reason\": \"ACCESS_TOKEN_TYPE_UNSUPPORTED\", \"metadata\": { \"method\": \"google.ai.generativelanguage.v1beta.GenerativeService.GenerateContent\", \"service\": \"generativelanguage.googleapis.com\" } } ] } }",
-              "elapsed_ms": 24
+              "error": "HTTP request failed: https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-lite:generateContent: HTTP status 401: 401 Client Error: Unauthorized for url: https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-lite:generateContent; response={ \"error\": { \"code\": 401, \"message\": \"API key not valid. Please pass a valid API key.\", \"status\": \"UNAUTHENTICATED\", \"details\": [ { \"@type\": \"type.googleapis.com/google.rpc.ErrorInfo\", \"reason\": \"ACCESS_TOKEN_TYPE_UNSUPPORTED\", \"metadata\": { \"service\": \"generativelanguage.googleapis.com\", \"method\": \"google.ai.generativelanguage.v1beta.GenerativeService.GenerateContent\" } } ] } }",
+              "elapsed_ms": 58
             },
             {
               "task": "credential_preflight",
               "provider": "gemini",
               "model": "gemini-3.5-flash",
               "retry_index": 0,
-              "at": "2026-12-05T23:43:25+00:00",
+              "at": "2026-12-13T02:39:47+00:00",
               "system_chars": 39,
               "prompt_chars": 31,
               "status": "failed",
               "failure_category": "authentication_failed",
               "error_type": "RuntimeError",
-              "error": "HTTP request failed: https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash:generateContent: HTTP status 401: 401 Client Error: Unauthorized for url: https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash:generateContent; response={ \"error\": { \"code\": 401, \"message\": \"API key not valid. Please pass a valid API key.\", \"status\": \"UNAUTHENTICATED\", \"details\": [ { \"@type\": \"type.googleapis.com/google.rpc.ErrorInfo\", \"reason\": \"ACCESS_TOKEN_TYPE_UNSUPPORTED\", \"metadata\": { \"method\": \"google.ai.generativelanguage.v1beta.GenerativeService.GenerateContent\", \"service\": \"generativelanguage.googleapis.com\" } } ] } }",
-              "elapsed_ms": 22
+              "error": "HTTP request failed: https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash:generateContent: HTTP status 401: 401 Client Error: Unauthorized for url: https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash:generateContent; response={ \"error\": { \"code\": 401, \"message\": \"API key not valid. Please pass a valid API key.\", \"status\": \"UNAUTHENTICATED\", \"details\": [ { \"@type\": \"type.googleapis.com/google.rpc.ErrorInfo\", \"reason\": \"ACCESS_TOKEN_TYPE_UNSUPPORTED\", \"metadata\": { \"service\": \"generativelanguage.googleapis.com\", \"method\": \"google.ai.generativelanguage.v1beta.GenerativeService.GenerateContent\" } } ] } }",
+              "elapsed_ms": 56
             }
           ]
         },
@@ -2362,12 +2970,12 @@
               "provider": "groq",
               "model": "openai/gpt-oss-120b",
               "retry_index": 0,
-              "at": "2026-12-05T23:43:25+00:00",
+              "at": "2026-12-13T02:39:47+00:00",
               "system_chars": 39,
               "prompt_chars": 31,
               "status": "success",
               "response_model": "openai/gpt-oss-120b",
-              "elapsed_ms": 334,
+              "elapsed_ms": 476,
               "parser_audit": {
                 "policy_version": "v17.2-flexible-json-parser-1",
                 "method": "direct_json",
@@ -2378,32 +2986,38 @@
               "normalization_audit": {},
               "usage": {
                 "prompt_tokens": 119,
-                "completion_tokens": 69,
-                "total_tokens": 188
+                "completion_tokens": 78,
+                "total_tokens": 197
               }
             }
           ]
         },
         {
           "provider": "openrouter",
-          "status": "failed",
-          "failure_category": "rate_limited",
-          "model": "liquid/lfm-3-1.7b:free",
+          "status": "passed",
+          "model": "nvidia/nemotron-3.5-super-vl:free",
+          "account": {
+            "status": "ok",
+            "is_free_tier": true,
+            "limit": null,
+            "limit_remaining": null,
+            "usage_daily": 0,
+            "usage_weekly": 0,
+            "usage_monthly": 0
+          },
           "model_candidates": [
             "openrouter/free",
             "liquid/lfm-3-1.7b:free",
             "google/gemma-4-26b-a4b-it:free",
             "google/gemma-4-31b-it:free",
+            "meta/muse-ember-1.1:free",
             "nvidia/nemotron-3-ultra-550b-a55b:free",
             "nvidia/nemotron-3.5-lightning:free",
             "nvidia/nemotron-3.5-super-vl:free",
-            "particle-ai/particle-1:free",
             "recursive/flint-v1.1:free",
             "scaledown/toolcall:free",
             "~recursive/flint-latest:free",
-            "baidu/ernie-5.5-flash-preview:free",
             "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
-            "stealth/tinsel-alpha",
             "google/lyria-3-clip-preview",
             "google/lyria-3-pro-preview"
           ],
@@ -2411,22 +3025,20 @@
             "status": "discovered",
             "endpoint": "https://openrouter.ai/api/v1/models",
             "discovery_enabled": true,
-            "discovered_count": 16,
+            "discovered_count": 14,
             "discovered_models": [
               "openrouter/free",
               "liquid/lfm-3-1.7b:free",
               "google/gemma-4-26b-a4b-it:free",
               "google/gemma-4-31b-it:free",
+              "meta/muse-ember-1.1:free",
               "nvidia/nemotron-3-ultra-550b-a55b:free",
               "nvidia/nemotron-3.5-lightning:free",
               "nvidia/nemotron-3.5-super-vl:free",
-              "particle-ai/particle-1:free",
               "recursive/flint-v1.1:free",
               "scaledown/toolcall:free",
               "~recursive/flint-latest:free",
-              "baidu/ernie-5.5-flash-preview:free",
               "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
-              "stealth/tinsel-alpha",
               "google/lyria-3-clip-preview",
               "google/lyria-3-pro-preview"
             ],
@@ -2441,16 +3053,14 @@
               "liquid/lfm-3-1.7b:free",
               "google/gemma-4-26b-a4b-it:free",
               "google/gemma-4-31b-it:free",
+              "meta/muse-ember-1.1:free",
               "nvidia/nemotron-3-ultra-550b-a55b:free",
               "nvidia/nemotron-3.5-lightning:free",
               "nvidia/nemotron-3.5-super-vl:free",
-              "particle-ai/particle-1:free",
               "recursive/flint-v1.1:free",
               "scaledown/toolcall:free",
               "~recursive/flint-latest:free",
-              "baidu/ernie-5.5-flash-preview:free",
               "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
-              "stealth/tinsel-alpha",
               "google/lyria-3-clip-preview",
               "google/lyria-3-pro-preview"
             ],
@@ -2459,45 +3069,31 @@
             "failure_category": "",
             "error": ""
           },
-          "error": "HTTP request failed: https://openrouter.ai/api/v1/chat/completions: HTTP status 429: retryable status 429; response={\"error\":{\"message\":\"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit\",\"code\":429,\"metadata\":{\"headers\":{\"X-RateLimit-Limit\":\"50\",\"X-RateLimit-Remaining\":\"0\",\"X-RateLimit-Reset\":\"1796515200000\"},\"limit_source\":\"openrouter_free_tier_daily\",\"remedy_hint\":\"Wait for the daily reset (see X-RateLimit-Reset), or purchase credits to raise your free-model daily limit.\",\"provider_name\":null}},\"user_id\":\"user_3GgPxajrxzb1MsLDHFSy4PWbpec\"}",
-          "action_hint": "Provider is in temporary cooldown; honor Retry-After or let the router use another provider.",
-          "account": {
-            "status": "ok",
-            "is_free_tier": true,
-            "limit": null,
-            "limit_remaining": null,
-            "usage_daily": 0,
-            "usage_weekly": 0,
-            "usage_monthly": 0
-          },
           "attempts": [
             {
               "task": "credential_preflight",
               "provider": "openrouter",
               "model": "openrouter/free",
               "retry_index": 0,
-              "at": "2026-12-05T23:43:26+00:00",
+              "at": "2026-12-13T02:39:48+00:00",
               "system_chars": 39,
               "prompt_chars": 31,
-              "status": "failed",
-              "failure_category": "rate_limited",
-              "error_type": "RuntimeError",
-              "error": "HTTP request failed: https://openrouter.ai/api/v1/chat/completions: HTTP status 429: retryable status 429; response={\"error\":{\"message\":\"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit\",\"code\":429,\"metadata\":{\"headers\":{\"X-RateLimit-Limit\":\"50\",\"X-RateLimit-Remaining\":\"0\",\"X-RateLimit-Reset\":\"1796515200000\"},\"limit_source\":\"openrouter_free_tier_daily\",\"remedy_hint\":\"Wait for the daily reset (see X-RateLimit-Reset), or purchase credits to raise your free-model daily limit.\",\"provider_name\":null,\"previous_errors\":[{\"code\":429,\"message\":\"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credit",
-              "elapsed_ms": 79
-            },
-            {
-              "task": "credential_preflight",
-              "provider": "openrouter",
-              "model": "liquid/lfm-3-1.7b:free",
-              "retry_index": 0,
-              "at": "2026-12-05T23:43:27+00:00",
-              "system_chars": 39,
-              "prompt_chars": 31,
-              "status": "failed",
-              "failure_category": "rate_limited",
-              "error_type": "RuntimeError",
-              "error": "HTTP request failed: https://openrouter.ai/api/v1/chat/completions: HTTP status 429: retryable status 429; response={\"error\":{\"message\":\"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit\",\"code\":429,\"metadata\":{\"headers\":{\"X-RateLimit-Limit\":\"50\",\"X-RateLimit-Remaining\":\"0\",\"X-RateLimit-Reset\":\"1796515200000\"},\"limit_source\":\"openrouter_free_tier_daily\",\"remedy_hint\":\"Wait for the daily reset (see X-RateLimit-Reset), or purchase credits to raise your free-model daily limit.\",\"provider_name\":null}},\"user_id\":\"user_3GgPxajrxzb1MsLDHFSy4PWbpec\"}",
-              "elapsed_ms": 33
+              "status": "success",
+              "response_model": "nvidia/nemotron-3.5-super-vl:free",
+              "elapsed_ms": 635,
+              "parser_audit": {
+                "policy_version": "v17.2-flexible-json-parser-1",
+                "method": "direct_json",
+                "response_chars": 16,
+                "repaired": false,
+                "truncated_signal": false
+              },
+              "normalization_audit": {},
+              "usage": {
+                "prompt_tokens": 33,
+                "completion_tokens": 31,
+                "total_tokens": 64
+              }
             }
           ]
         },
@@ -2614,28 +3210,28 @@
               "provider": "mistral",
               "model": "mistral-small-latest",
               "retry_index": 0,
-              "at": "2026-12-05T23:43:29+00:00",
+              "at": "2026-12-13T02:39:49+00:00",
               "system_chars": 39,
               "prompt_chars": 31,
               "status": "failed",
               "failure_category": "quota_exhausted",
               "error_type": "RuntimeError",
               "error": "HTTP request failed: https://api.mistral.ai/v1/chat/completions: HTTP status 402: 402 Client Error: Payment Required for url: https://api.mistral.ai/v1/chat/completions; response={\"object\":\"error\",\"message\":\"You need a subscription to access this API.\",\"type\":\"billing_no_api_budget_configured\",\"param\":null,\"code\":\"2314\",\"raw_status_code\":402}",
-              "elapsed_ms": 5500
+              "elapsed_ms": 438
             },
             {
               "task": "credential_preflight",
               "provider": "mistral",
               "model": "mistral-small-2603",
               "retry_index": 0,
-              "at": "2026-12-05T23:43:34+00:00",
+              "at": "2026-12-13T02:39:49+00:00",
               "system_chars": 39,
               "prompt_chars": 31,
               "status": "failed",
               "failure_category": "quota_exhausted",
               "error_type": "RuntimeError",
               "error": "HTTP request failed: https://api.mistral.ai/v1/chat/completions: HTTP status 402: 402 Client Error: Payment Required for url: https://api.mistral.ai/v1/chat/completions; response={\"object\":\"error\",\"message\":\"You need a subscription to access this API.\",\"type\":\"billing_no_api_budget_configured\",\"param\":null,\"code\":\"2314\",\"raw_status_code\":402}",
-              "elapsed_ms": 181
+              "elapsed_ms": 163
             }
           ]
         },
@@ -2684,7 +3280,7 @@
             "status": "discovered",
             "endpoint": "https://api.siliconflow.cn/v1/models",
             "discovery_enabled": true,
-            "discovered_count": 57,
+            "discovered_count": 56,
             "discovered_models": [
               "Qwen/Qwen3-8B",
               "LoRA/Qwen/Qwen2.5-7B-Instruct",
@@ -2766,12 +3362,12 @@
               "provider": "siliconflow",
               "model": "Qwen/Qwen3-8B",
               "retry_index": 0,
-              "at": "2026-12-05T23:43:38+00:00",
+              "at": "2026-12-13T02:39:52+00:00",
               "system_chars": 39,
               "prompt_chars": 31,
               "status": "success",
               "response_model": "Qwen/Qwen3-8B",
-              "elapsed_ms": 845,
+              "elapsed_ms": 839,
               "parser_audit": {
                 "policy_version": "v17.2-flexible-json-parser-1",
                 "method": "direct_json",
@@ -2867,28 +3463,28 @@
               "provider": "bigmodel",
               "model": "glm-5.3-flash",
               "retry_index": 0,
-              "at": "2026-12-05T23:43:39+00:00",
+              "at": "2026-12-13T02:39:54+00:00",
               "system_chars": 39,
               "prompt_chars": 31,
               "status": "failed",
               "failure_category": "rate_limited",
               "error_type": "RuntimeError",
               "error": "HTTP request failed: https://open.bigmodel.cn/api/paas/v4/chat/completions: HTTP status 429: retryable status 429; response={\"error\":{\"code\":\"1113\",\"message\":\"Insufficient balance or no resource package. Please recharge.\"}}",
-              "elapsed_ms": 638
+              "elapsed_ms": 902
             },
             {
               "task": "credential_preflight",
               "provider": "bigmodel",
               "model": "glm-5.3-flashx",
               "retry_index": 0,
-              "at": "2026-12-05T23:43:40+00:00",
+              "at": "2026-12-13T02:39:55+00:00",
               "system_chars": 39,
               "prompt_chars": 31,
               "status": "failed",
               "failure_category": "rate_limited",
               "error_type": "RuntimeError",
               "error": "HTTP request failed: https://open.bigmodel.cn/api/paas/v4/chat/completions: HTTP status 429: retryable status 429; response={\"error\":{\"code\":\"1113\",\"message\":\"Insufficient balance or no resource package. Please recharge.\"}}",
-              "elapsed_ms": 501
+              "elapsed_ms": 571
             }
           ]
         },
@@ -2927,7 +3523,7 @@
             "failure_category": "",
             "error": ""
           },
-          "error": "HTTP request failed: https://api.deepseek.com/chat/completions: HTTP status 402: 402 Client Error: Payment Required for url: https://api.deepseek.com/chat/completions; response={\"error\":{\"message\":\"Insufficient Balance (request_id: 6f10c5d1-5819-4a08-8761-04c6a122ef1c)\",\"type\":\"insufficient_balance_error\",\"param\":null,\"code\":\"insufficient_balance_error\"}}",
+          "error": "HTTP request failed: https://api.deepseek.com/chat/completions: HTTP status 402: 402 Client Error: Payment Required for url: https://api.deepseek.com/chat/completions; response={\"error\":{\"message\":\"Insufficient Balance (request_id: 0ba5c850-eb72-4967-b48a-f057363aa541)\",\"type\":\"insufficient_balance_error\",\"param\":null,\"code\":\"insufficient_balance_error\"}}",
           "action_hint": "Project/account quota is exhausted; wait for reset or use another configured provider.",
           "account": {
             "status": "ok",
@@ -2951,28 +3547,28 @@
               "provider": "deepseek",
               "model": "deepseek-flash",
               "retry_index": 0,
-              "at": "2026-12-05T23:43:41+00:00",
+              "at": "2026-12-13T02:39:56+00:00",
               "system_chars": 39,
               "prompt_chars": 31,
               "status": "failed",
               "failure_category": "quota_exhausted",
               "error_type": "RuntimeError",
-              "error": "HTTP request failed: https://api.deepseek.com/chat/completions: HTTP status 402: 402 Client Error: Payment Required for url: https://api.deepseek.com/chat/completions; response={\"error\":{\"message\":\"Insufficient Balance (request_id: c25f5ae4-920d-4fef-b91b-b0801b7f9baa)\",\"type\":\"insufficient_balance_error\",\"param\":null,\"code\":\"insufficient_balance_error\"}}",
-              "elapsed_ms": 607
+              "error": "HTTP request failed: https://api.deepseek.com/chat/completions: HTTP status 402: 402 Client Error: Payment Required for url: https://api.deepseek.com/chat/completions; response={\"error\":{\"message\":\"Insufficient Balance (request_id: 3f07775e-d5dd-42ec-90c4-cdc96850f31d)\",\"type\":\"insufficient_balance_error\",\"param\":null,\"code\":\"insufficient_balance_error\"}}",
+              "elapsed_ms": 630
             },
             {
               "task": "credential_preflight",
               "provider": "deepseek",
               "model": "deepseek-v4-pro",
               "retry_index": 0,
-              "at": "2026-12-05T23:43:42+00:00",
+              "at": "2026-12-13T02:39:57+00:00",
               "system_chars": 39,
               "prompt_chars": 31,
               "status": "failed",
               "failure_category": "quota_exhausted",
               "error_type": "RuntimeError",
-              "error": "HTTP request failed: https://api.deepseek.com/chat/completions: HTTP status 402: 402 Client Error: Payment Required for url: https://api.deepseek.com/chat/completions; response={\"error\":{\"message\":\"Insufficient Balance (request_id: 6f10c5d1-5819-4a08-8761-04c6a122ef1c)\",\"type\":\"insufficient_balance_error\",\"param\":null,\"code\":\"insufficient_balance_error\"}}",
-              "elapsed_ms": 595
+              "error": "HTTP request failed: https://api.deepseek.com/chat/completions: HTTP status 402: 402 Client Error: Payment Required for url: https://api.deepseek.com/chat/completions; response={\"error\":{\"message\":\"Insufficient Balance (request_id: 0ba5c850-eb72-4967-b48a-f057363aa541)\",\"type\":\"insufficient_balance_error\",\"param\":null,\"code\":\"insufficient_balance_error\"}}",
+              "elapsed_ms": 608
             }
           ]
         }
@@ -3078,6 +3674,274 @@
         }
       ]
     },
-    "fallback_records": []
+    "fallback_records": [
+      {
+        "type": "news",
+        "id": "news-fd1d0338e1a3d832",
+        "title": "【前沿&进展】J. Virol.丨北京化工大学童贻刚/徐杉团队揭示雷替曲塞通过干扰宿主叶酸代谢诱导细胞周期停滞并抑制人腺病毒复制",
+        "failure_category": "rate_limited",
+        "fallback_policy": "cue_and_position_rescue",
+        "error": "All configured LLM attempts failed (rate_limited): quota_exhausted",
+        "attempts": [
+          {
+            "task": "news_analysis",
+            "provider": "gemini",
+            "model": "",
+            "at": "2026-12-13T03:40:20+00:00",
+            "status": "skipped",
+            "failure_category": "authentication_failed",
+            "error": "authentication_failed"
+          },
+          {
+            "task": "news_analysis",
+            "provider": "bigmodel",
+            "model": "glm-5.3-flash",
+            "retry_index": 0,
+            "at": "2026-12-13T03:40:20+00:00",
+            "system_chars": 5175,
+            "prompt_chars": 9205,
+            "status": "failed",
+            "failure_category": "rate_limited",
+            "error_type": "RuntimeError",
+            "error": "HTTP request failed: https://open.bigmodel.cn/api/paas/v4/chat/completions: HTTP status 429: retryable status 429; response={\"error\":{\"code\":\"1113\",\"message\":\"Insufficient balance or no resource package. Please recharge.\"}}",
+            "elapsed_ms": 670
+          },
+          {
+            "task": "news_analysis",
+            "provider": "bigmodel",
+            "model": "glm-5.3-flashx",
+            "retry_index": 0,
+            "at": "2026-12-13T03:40:21+00:00",
+            "system_chars": 5175,
+            "prompt_chars": 9205,
+            "status": "failed",
+            "failure_category": "rate_limited",
+            "error_type": "RuntimeError",
+            "error": "HTTP request failed: https://open.bigmodel.cn/api/paas/v4/chat/completions: HTTP status 429: retryable status 429; response={\"error\":{\"code\":\"1113\",\"message\":\"Insufficient balance or no resource package. Please recharge.\"}}",
+            "elapsed_ms": 588
+          },
+          {
+            "task": "news_analysis",
+            "provider": "siliconflow",
+            "model": "Qwen/Qwen3-8B",
+            "retry_index": 0,
+            "at": "2026-12-13T03:40:22+00:00",
+            "system_chars": 5175,
+            "prompt_chars": 9205,
+            "status": "failed",
+            "failure_category": "validation_failed",
+            "error_type": "LLMError",
+            "error": "validation_failed: {\"policy_version\": \"v17.2-detailed-structured-validation-1\", \"issues\": [{\"category\": \"cross_field_duplicate\", \"scope\": \"analysis\", \"detail\": \"time and event are substantially duplicated\"}], \"warnings\": [], \"issue_counts\": {\"cross_field_duplicate\": 1}}",
+            "elapsed_ms": 79602,
+            "validation": {
+              "policy_version": "v17.2-detailed-structured-validation-1",
+              "issues": [
+                {
+                  "category": "cross_field_duplicate",
+                  "scope": "analysis",
+                  "detail": "time and event are substantially duplicated"
+                }
+              ],
+              "warnings": [],
+              "issue_counts": {
+                "cross_field_duplicate": 1
+              }
+            },
+            "parser_audit": {
+              "policy_version": "v17.2-flexible-json-parser-1",
+              "method": "direct_json",
+              "response_chars": 1810,
+              "repaired": false,
+              "truncated_signal": false
+            },
+            "normalization_audit": {
+              "policy_version": "v17.2-prevalidation-normalization-1",
+              "repairs": [],
+              "warnings": [],
+              "postprocess": {
+                "removed_duplicate_sentences": 0,
+                "repaired_incomplete_fields": [
+                  "time",
+                  "location_and_population",
+                  "event",
+                  "scale_impact_and_risk",
+                  "response_status_and_uncertainty"
+                ],
+                "evidence_replacements": [
+                  "time"
+                ],
+                "policy": "v10-exclusive-rhetorical-fields-1"
+              },
+              "language_contract": {
+                "policy_version": "v17.1-source-language-safe-english-1",
+                "source_language": "zh",
+                "verified_english": false,
+                "replacements": [
+                  {
+                    "field": "time",
+                    "detected_language": "zh"
+                  },
+                  {
+                    "field": "location_and_population",
+                    "detected_language": "zh"
+                  },
+                  {
+                    "field": "event",
+                    "detected_language": "zh"
+                  },
+                  {
+                    "field": "scale_impact_and_risk",
+                    "detected_language": "zh"
+                  },
+                  {
+                    "field": "response_status_and_uncertainty",
+                    "detected_language": "zh"
+                  }
+                ],
+                "original_evidence_preserved": true
+              },
+              "repair_count": 0
+            }
+          },
+          {
+            "task": "news_analysis",
+            "provider": "siliconflow",
+            "model": "LoRA/Qwen/Qwen2.5-7B-Instruct",
+            "retry_index": 0,
+            "at": "2026-12-13T03:41:41+00:00",
+            "system_chars": 5175,
+            "prompt_chars": 9205,
+            "status": "failed",
+            "failure_category": "validation_failed",
+            "error_type": "LLMError",
+            "error": "validation_failed: {\"policy_version\": \"v17.2-detailed-structured-validation-1\", \"issues\": [{\"category\": \"cross_field_duplicate\", \"scope\": \"analysis\", \"detail\": \"time and event are substantially duplicated\"}], \"warnings\": [], \"issue_counts\": {\"cross_field_duplicate\": 1}}",
+            "elapsed_ms": 11623,
+            "validation": {
+              "policy_version": "v17.2-detailed-structured-validation-1",
+              "issues": [
+                {
+                  "category": "cross_field_duplicate",
+                  "scope": "analysis",
+                  "detail": "time and event are substantially duplicated"
+                }
+              ],
+              "warnings": [],
+              "issue_counts": {
+                "cross_field_duplicate": 1
+              }
+            },
+            "parser_audit": {
+              "policy_version": "v17.2-flexible-json-parser-1",
+              "method": "direct_json",
+              "response_chars": 1182,
+              "repaired": false,
+              "truncated_signal": false
+            },
+            "normalization_audit": {
+              "policy_version": "v17.2-prevalidation-normalization-1",
+              "repairs": [],
+              "warnings": [],
+              "postprocess": {
+                "removed_duplicate_sentences": 0,
+                "repaired_incomplete_fields": [
+                  "time",
+                  "location_and_population",
+                  "event"
+                ],
+                "evidence_replacements": [
+                  "time",
+                  "location_and_population"
+                ],
+                "policy": "v10-exclusive-rhetorical-fields-1"
+              },
+              "language_contract": {
+                "policy_version": "v17.1-source-language-safe-english-1",
+                "source_language": "zh",
+                "verified_english": false,
+                "replacements": [
+                  {
+                    "field": "time",
+                    "detected_language": "zh"
+                  },
+                  {
+                    "field": "location_and_population",
+                    "detected_language": "zh"
+                  },
+                  {
+                    "field": "event",
+                    "detected_language": "zh"
+                  },
+                  {
+                    "field": "scale_impact_and_risk",
+                    "detected_language": "zh"
+                  },
+                  {
+                    "field": "response_status_and_uncertainty",
+                    "detected_language": "zh"
+                  }
+                ],
+                "original_evidence_preserved": true
+              },
+              "repair_count": 0
+            }
+          },
+          {
+            "task": "news_analysis",
+            "provider": "mistral",
+            "model": "",
+            "at": "2026-12-13T03:41:53+00:00",
+            "status": "skipped",
+            "failure_category": "quota_exhausted",
+            "error": "quota_exhausted"
+          },
+          {
+            "task": "news_analysis",
+            "provider": "deepseek",
+            "model": "",
+            "at": "2026-12-13T03:41:53+00:00",
+            "status": "skipped",
+            "failure_category": "quota_exhausted",
+            "error": "quota_exhausted"
+          },
+          {
+            "task": "news_analysis",
+            "provider": "openrouter",
+            "model": "openrouter/free",
+            "retry_index": 0,
+            "at": "2026-12-13T03:41:53+00:00",
+            "system_chars": 5175,
+            "prompt_chars": 9205,
+            "status": "failed",
+            "failure_category": "timeout",
+            "error_type": "RuntimeError",
+            "error": "HTTP request failed: https://openrouter.ai/api/v1/chat/completions: HTTPSConnectionPool(host='openrouter.ai', port=443): Read timed out. (read timeout=90)",
+            "elapsed_ms": 90017
+          },
+          {
+            "task": "news_analysis",
+            "provider": "openrouter",
+            "model": "liquid/lfm-3-1.7b:free",
+            "retry_index": 0,
+            "at": "2026-12-13T03:43:23+00:00",
+            "system_chars": 5175,
+            "prompt_chars": 9205,
+            "status": "failed",
+            "failure_category": "empty_response",
+            "error_type": "LLMError",
+            "error": "openrouter returned empty content: {'id': 'gen-1797133403-HBketqfycQ1k1TUMGbpl', 'object': 'chat.completion', 'created': 1797133403, 'model': 'liquid/lfm-3-1.7b:free', 'provider': 'Liquid', 'system_fingerprint': None, 'service_tier': None, 'choices': [{'index': 0, 'logprobs': None, 'finish_reason': 'length', 'native_finish_reason': 'length', 'message': {'role': 'assistant', 'content': None, 'refusal': None, 'reasoning': 'We need to parse the user\\'s JSON input. It contains a \"topic_contract\" and an \"evidence\" list with many IDs (N1 to N14, etc.). We must produce exactly one JSON object with keys: analysis {time, location_and_population, event, scale_impact_and_risk, response_status_and_uncertainty}, brief_en, evidence_ids {time: [...], location_and_population: [...], event: [...], scale_impact_and_risk: [...], response_status_and_uncertainty: [...]}, source_assessment, confidence.\\n\\nWe ",
+            "elapsed_ms": 5185
+          },
+          {
+            "task": "news_analysis",
+            "provider": "groq",
+            "model": "",
+            "at": "2026-12-13T03:43:28+00:00",
+            "status": "skipped",
+            "failure_category": "quota_exhausted",
+            "error": "quota_exhausted"
+          }
+        ]
+      }
+    ]
   }
 }
