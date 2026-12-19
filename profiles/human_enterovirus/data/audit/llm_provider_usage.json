@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-13T07:40:22+00:00",
+  "generated_at": "2026-12-19T21:43:11+00:00",
   "shared_state_file": "/tmp/pif_data_repo/shared/state/provider_quota_daily.json",
   "provider_order": {
     "extract": [
@@ -61,7 +61,783 @@
       "groq"
     ]
   },
-  "task_failures": [],
+  "task_failures": [
+    {
+      "task": "relevance_compact_review",
+      "at": "2026-12-19T20:53:05+00:00",
+      "failure_category": "rate_limited",
+      "error": "All configured LLM attempts failed (rate_limited): HTTP request failed: https://api.groq.com/openai/v1/chat/completions: HTTP status 429: retryable status 429; response={\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kxfxy383e72t9rgc2e5r3bja` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 7360, Requested 7640. Please try again in 52.5s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing\",\"type\":\"tokens\",\"code\":\"rate_limit_exceeded\"}}",
+      "attempts": [
+        {
+          "task": "relevance_compact_review",
+          "provider": "gemini",
+          "model": "",
+          "at": "2026-12-19T20:51:13+00:00",
+          "status": "skipped",
+          "failure_category": "authentication_failed",
+          "error": "authentication_failed"
+        },
+        {
+          "task": "relevance_compact_review",
+          "provider": "bigmodel",
+          "model": "glm-5.3-flash",
+          "retry_index": 0,
+          "at": "2026-12-19T20:51:14+00:00",
+          "system_chars": 2207,
+          "prompt_chars": 20463,
+          "status": "failed",
+          "failure_category": "rate_limited",
+          "error_type": "RuntimeError",
+          "error": "HTTP request failed: https://open.bigmodel.cn/api/paas/v4/chat/completions: HTTP status 429: retryable status 429; response={\"error\":{\"code\":\"1113\",\"message\":\"Insufficient balance or no resource package. Please recharge.\"}}",
+          "elapsed_ms": 631
+        },
+        {
+          "task": "relevance_compact_review",
+          "provider": "siliconflow",
+          "model": "Qwen/Qwen3-8B",
+          "retry_index": 0,
+          "at": "2026-12-19T20:51:15+00:00",
+          "system_chars": 2207,
+          "prompt_chars": 20463,
+          "status": "failed",
+          "failure_category": "timeout",
+          "error_type": "RuntimeError",
+          "error": "HTTP request failed: https://api.siliconflow.cn/v1/chat/completions: HTTPSConnectionPool(host='api.siliconflow.cn', port=443): Read timed out. (read timeout=90)",
+          "elapsed_ms": 90006
+        },
+        {
+          "task": "relevance_compact_review",
+          "provider": "mistral",
+          "model": "",
+          "at": "2026-12-19T20:52:45+00:00",
+          "status": "skipped",
+          "failure_category": "quota_exhausted",
+          "error": "quota_exhausted"
+        },
+        {
+          "task": "relevance_compact_review",
+          "provider": "deepseek",
+          "model": "",
+          "at": "2026-12-19T20:52:45+00:00",
+          "status": "skipped",
+          "failure_category": "quota_exhausted",
+          "error": "quota_exhausted"
+        },
+        {
+          "task": "relevance_compact_review",
+          "provider": "openrouter",
+          "model": "openrouter/free",
+          "retry_index": 0,
+          "at": "2026-12-19T20:52:46+00:00",
+          "system_chars": 2207,
+          "prompt_chars": 20463,
+          "status": "failed",
+          "failure_category": "empty_response",
+          "error_type": "LLMError",
+          "error": "openrouter returned empty content: {'id': 'gen-1797713566-dDIB6wbex0rohe4KyHYG', 'object': 'chat.completion', 'created': 1797713566, 'model': 'nvidia/nemotron-3.5-lightning:free', 'provider': 'Nvidia', 'system_fingerprint': None, 'service_tier': None, 'choices': [{'index': 0, 'logprobs': None, 'finish_reason': 'length', 'native_finish_reason': 'length', 'message': {'role': 'assistant', 'content': None, 'refusal': None, 'reasoning': 'Here\\'s a thinking process:\\n\\n1. **Analyze User Input:**\\n - **Task:** Use compact Python-extracted evidence to assign decision codes (A, C, S, B, N, U) to records.\\n - **Kind:** news\\n - **Scope:** profile_id \"human_enterovirus\", topic [\"Human enteroviruses\", \"人肠道病毒\"], scope statement about non-polio human enteroviruses, especially EV-A71, EV-D68, CV-A6, CV-A16 and echoviruses.\\n - **Target entities:** list of human enterovirus related terms.\\n - **Disease ",
+          "elapsed_ms": 16770
+        },
+        {
+          "task": "relevance_compact_review",
+          "provider": "groq",
+          "model": "openai/gpt-oss-120b",
+          "retry_index": 0,
+          "at": "2026-12-19T20:53:02+00:00",
+          "system_chars": 2207,
+          "prompt_chars": 20463,
+          "status": "failed",
+          "failure_category": "rate_limited",
+          "error_type": "RuntimeError",
+          "error": "HTTP request failed: https://api.groq.com/openai/v1/chat/completions: HTTP status 429: retryable status 429; response={\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kxfxy383e72t9rgc2e5r3bja` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 7360, Requested 7640. Please try again in 52.5s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing\",\"type\":\"tokens\",\"code\":\"rate_limit_exceeded\"}}",
+          "elapsed_ms": 2824
+        }
+      ],
+      "context": {
+        "kind": "news",
+        "record_ids": [
+          "r0",
+          "r1",
+          "r2",
+          "r3",
+          "r4",
+          "r5",
+          "r6",
+          "r7",
+          "r8",
+          "r9",
+          "r10",
+          "r11",
+          "r12",
+          "r13",
+          "r14",
+          "r15",
+          "r16",
+          "r17",
+          "r18",
+          "r19",
+          "r20",
+          "r21",
+          "r22",
+          "r23",
+          "r24",
+          "r25",
+          "r26",
+          "r27",
+          "r28",
+          "r29",
+          "r30",
+          "r31",
+          "r32",
+          "r33",
+          "r34",
+          "r35",
+          "r36",
+          "r37",
+          "r38",
+          "r39",
+          "r40",
+          "r41",
+          "r42",
+          "r43",
+          "r44",
+          "r45",
+          "r46",
+          "r47",
+          "r48",
+          "r49",
+          "r50",
+          "r51",
+          "r52",
+          "r53",
+          "r54",
+          "r55",
+          "r56",
+          "r57",
+          "r58",
+          "r59",
+          "r61"
+        ]
+      }
+    },
+    {
+      "task": "relevance_compact_review",
+      "at": "2026-12-19T20:53:19+00:00",
+      "failure_category": "rate_limited",
+      "error": "All configured LLM attempts failed (rate_limited): model is temporarily cooling down",
+      "attempts": [
+        {
+          "task": "relevance_compact_review",
+          "provider": "gemini",
+          "model": "",
+          "at": "2026-12-19T20:53:05+00:00",
+          "status": "skipped",
+          "failure_category": "authentication_failed",
+          "error": "authentication_failed"
+        },
+        {
+          "task": "relevance_compact_review",
+          "provider": "bigmodel",
+          "model": "glm-5.3-flash",
+          "retry_index": 0,
+          "at": "2026-12-19T20:53:05+00:00",
+          "system_chars": 2207,
+          "prompt_chars": 12730,
+          "status": "failed",
+          "failure_category": "rate_limited",
+          "error_type": "RuntimeError",
+          "error": "HTTP request failed: https://open.bigmodel.cn/api/paas/v4/chat/completions: HTTP status 429: retryable status 429; response={\"error\":{\"code\":\"1113\",\"message\":\"Insufficient balance or no resource package. Please recharge.\"}}",
+          "elapsed_ms": 787
+        },
+        {
+          "task": "relevance_compact_review",
+          "provider": "siliconflow",
+          "model": "",
+          "at": "2026-12-19T20:53:06+00:00",
+          "status": "skipped",
+          "failure_category": "cooldown",
+          "error": "timeout"
+        },
+        {
+          "task": "relevance_compact_review",
+          "provider": "mistral",
+          "model": "",
+          "at": "2026-12-19T20:53:06+00:00",
+          "status": "skipped",
+          "failure_category": "quota_exhausted",
+          "error": "quota_exhausted"
+        },
+        {
+          "task": "relevance_compact_review",
+          "provider": "deepseek",
+          "model": "",
+          "at": "2026-12-19T20:53:06+00:00",
+          "status": "skipped",
+          "failure_category": "quota_exhausted",
+          "error": "quota_exhausted"
+        },
+        {
+          "task": "relevance_compact_review",
+          "provider": "openrouter",
+          "model": "openrouter/free",
+          "retry_index": 0,
+          "at": "2026-12-19T20:53:06+00:00",
+          "system_chars": 2207,
+          "prompt_chars": 12730,
+          "status": "failed",
+          "failure_category": "empty_response",
+          "error_type": "LLMError",
+          "error": "openrouter returned empty content: {'id': 'gen-1797713586-15eVLvkGahxks4vRAIQC', 'object': 'chat.completion', 'created': 1797713586, 'model': 'nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free', 'provider': 'Nvidia', 'system_fingerprint': None, 'service_tier': None, 'choices': [{'index': 0, 'logprobs': None, 'finish_reason': 'length', 'native_finish_reason': 'length', 'message': {'role': 'assistant', 'content': None, 'refusal': None, 'reasoning': 'We need to evaluate each record according to rules, produce decision codes A, C, S, B, N, U. Then output compact JSON with record IDs and decision schema. The output format: {\"d\":[{\"id\":\"record id\",\"c\":\"A|C|S|B|N|U\",\"p\":0,\"r\":\"short reason code\"}]}. Need to fill c with decision code, p=0 (maybe always 0?), r short reason code.\\n\\nWe must use only supplied evidence. Let\\'s parse each record.\\n\\nGoal: Determine if target virus (human enterovirus",
+          "elapsed_ms": 13198
+        },
+        {
+          "task": "relevance_compact_review",
+          "provider": "groq",
+          "model": "openai/gpt-oss-120b",
+          "at": "2026-12-19T20:53:19+00:00",
+          "status": "skipped",
+          "failure_category": "model_cooldown",
+          "error": "model is temporarily cooling down"
+        }
+      ],
+      "context": {
+        "kind": "news",
+        "record_ids": [
+          "r0",
+          "r1",
+          "r2",
+          "r3",
+          "r4",
+          "r5",
+          "r6",
+          "r7",
+          "r8",
+          "r9",
+          "r10",
+          "r11",
+          "r12",
+          "r13",
+          "r14",
+          "r15",
+          "r16",
+          "r17",
+          "r18",
+          "r19",
+          "r20",
+          "r21",
+          "r22",
+          "r23",
+          "r24",
+          "r25",
+          "r26",
+          "r27",
+          "r28",
+          "r29"
+        ]
+      }
+    },
+    {
+      "task": "relevance_compact_review",
+      "at": "2026-12-19T20:53:34+00:00",
+      "failure_category": "empty_response",
+      "error": "All configured LLM attempts failed (empty_response): model is temporarily cooling down",
+      "attempts": [
+        {
+          "task": "relevance_compact_review",
+          "provider": "gemini",
+          "model": "",
+          "at": "2026-12-19T20:53:19+00:00",
+          "status": "skipped",
+          "failure_category": "authentication_failed",
+          "error": "authentication_failed"
+        },
+        {
+          "task": "relevance_compact_review",
+          "provider": "bigmodel",
+          "model": "glm-5.3-flash",
+          "at": "2026-12-19T20:53:19+00:00",
+          "status": "skipped",
+          "failure_category": "model_cooldown",
+          "error": "model is temporarily cooling down"
+        },
+        {
+          "task": "relevance_compact_review",
+          "provider": "siliconflow",
+          "model": "",
+          "at": "2026-12-19T20:53:19+00:00",
+          "status": "skipped",
+          "failure_category": "cooldown",
+          "error": "timeout"
+        },
+        {
+          "task": "relevance_compact_review",
+          "provider": "mistral",
+          "model": "",
+          "at": "2026-12-19T20:53:19+00:00",
+          "status": "skipped",
+          "failure_category": "quota_exhausted",
+          "error": "quota_exhausted"
+        },
+        {
+          "task": "relevance_compact_review",
+          "provider": "deepseek",
+          "model": "",
+          "at": "2026-12-19T20:53:19+00:00",
+          "status": "skipped",
+          "failure_category": "quota_exhausted",
+          "error": "quota_exhausted"
+        },
+        {
+          "task": "relevance_compact_review",
+          "provider": "openrouter",
+          "model": "openrouter/free",
+          "retry_index": 0,
+          "at": "2026-12-19T20:53:19+00:00",
+          "system_chars": 2207,
+          "prompt_chars": 8230,
+          "status": "failed",
+          "failure_category": "empty_response",
+          "error_type": "LLMError",
+          "error": "openrouter returned empty content: {'id': 'gen-1797713599-9WbHf1lUy8sZrCoN7AE9', 'object': 'chat.completion', 'created': 1797713599, 'model': 'nvidia/nemotron-3.5-super-vl:free', 'provider': 'Nvidia', 'system_fingerprint': None, 'service_tier': None, 'choices': [{'index': 0, 'logprobs': None, 'finish_reason': 'length', 'native_finish_reason': 'length', 'message': {'role': 'assistant', 'content': None, 'refusal': None, 'reasoning': 'The user wants me to adjudicate biomedical relevance for records r0-r14 based on the human enterovirus profile.\\n\\nLet me analyze each record carefully.\\n\\nProfile: Human enteroviruses - non-polio human enteroviruses, especially EV-A71, EV-D68, CV-A6, CV-A16 and echoviruses.\\n\\nTarget entities include: human enterovirus, human enteroviruses, non-polio enterovirus, nonpolio enterovirus, EV-A71, enterovirus A71, EV-D68, enterovirus D68, coxsackievirus A6, CV-A6,",
+          "elapsed_ms": 15137
+        },
+        {
+          "task": "relevance_compact_review",
+          "provider": "groq",
+          "model": "openai/gpt-oss-120b",
+          "at": "2026-12-19T20:53:34+00:00",
+          "status": "skipped",
+          "failure_category": "model_cooldown",
+          "error": "model is temporarily cooling down"
+        }
+      ],
+      "context": {
+        "kind": "news",
+        "record_ids": [
+          "r0",
+          "r1",
+          "r2",
+          "r3",
+          "r4",
+          "r5",
+          "r6",
+          "r7",
+          "r8",
+          "r9",
+          "r10",
+          "r11",
+          "r12",
+          "r13",
+          "r14"
+        ]
+      }
+    },
+    {
+      "task": "relevance_compact_review",
+      "at": "2026-12-19T20:57:50+00:00",
+      "failure_category": "quota_exhausted",
+      "error": "All configured LLM attempts failed (quota_exhausted): HTTP request failed: https://api.groq.com/openai/v1/chat/completions: HTTP status 413: 413 Client Error: Payload Too Large for url: https://api.groq.com/openai/v1/chat/completions; response={\"error\":{\"message\":\"Request too large for model `openai/gpt-oss-120b` in organization `org_01kxfxy383e72t9rgc2e5r3bja` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Requested 10594, please reduce your message size and try again. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing\",\"type\":\"tokens\",\"code\":\"rate_limit_exceeded\"}}",
+      "attempts": [
+        {
+          "task": "relevance_compact_review",
+          "provider": "gemini",
+          "model": "",
+          "at": "2026-12-19T20:56:06+00:00",
+          "status": "skipped",
+          "failure_category": "authentication_failed",
+          "error": "authentication_failed"
+        },
+        {
+          "task": "relevance_compact_review",
+          "provider": "bigmodel",
+          "model": "glm-5.3-flash",
+          "at": "2026-12-19T20:56:06+00:00",
+          "status": "skipped",
+          "failure_category": "model_cooldown",
+          "error": "model is temporarily cooling down"
+        },
+        {
+          "task": "relevance_compact_review",
+          "provider": "siliconflow",
+          "model": "Qwen/Qwen3-8B",
+          "retry_index": 0,
+          "at": "2026-12-19T20:56:06+00:00",
+          "system_chars": 2207,
+          "prompt_chars": 40484,
+          "status": "failed",
+          "failure_category": "timeout",
+          "error_type": "RuntimeError",
+          "error": "HTTP request failed: https://api.siliconflow.cn/v1/chat/completions: HTTPSConnectionPool(host='api.siliconflow.cn', port=443): Read timed out. (read timeout=90)",
+          "elapsed_ms": 90021
+        },
+        {
+          "task": "relevance_compact_review",
+          "provider": "mistral",
+          "model": "",
+          "at": "2026-12-19T20:57:36+00:00",
+          "status": "skipped",
+          "failure_category": "quota_exhausted",
+          "error": "quota_exhausted"
+        },
+        {
+          "task": "relevance_compact_review",
+          "provider": "deepseek",
+          "model": "",
+          "at": "2026-12-19T20:57:36+00:00",
+          "status": "skipped",
+          "failure_category": "quota_exhausted",
+          "error": "quota_exhausted"
+        },
+        {
+          "task": "relevance_compact_review",
+          "provider": "openrouter",
+          "model": "openrouter/free",
+          "retry_index": 0,
+          "at": "2026-12-19T20:57:36+00:00",
+          "system_chars": 2207,
+          "prompt_chars": 40484,
+          "status": "failed",
+          "failure_category": "empty_response",
+          "error_type": "LLMError",
+          "error": "openrouter returned empty content: {'id': 'gen-1797713856-KJk6L3A0JpTV1cJZUxAF', 'object': 'chat.completion', 'created': 1797713856, 'model': 'nvidia/nemotron-3.5-lightning:free', 'provider': 'Nvidia', 'system_fingerprint': None, 'service_tier': None, 'choices': [{'index': 0, 'logprobs': None, 'finish_reason': 'length', 'native_finish_reason': 'length', 'message': {'role': 'assistant', 'content': None, 'refusal': None, 'reasoning': 'Here\\'s a thinking process:\\n\\n1. **Analyze User Input:**\\n - **Task:** Use compact Python-extracted evidence to assign decision codes (A, C, S, B, N, U) to records.\\n - **Kind:** paper\\n - **Scope:** Profile ID `human_enterovirus`, topic includes \"Human enteroviruses\" and \"人肠道病毒\", scope statement about non-polio human enteroviruses, especially EV-A71, EV-D68, CV-A6, CV-A16 and echoviruses.\\n - **Target entities:** List of specific enterovirus types, diseases",
+          "elapsed_ms": 13550
+        },
+        {
+          "task": "relevance_compact_review",
+          "provider": "groq",
+          "model": "openai/gpt-oss-120b",
+          "retry_index": 0,
+          "at": "2026-12-19T20:57:50+00:00",
+          "system_chars": 2207,
+          "prompt_chars": 40484,
+          "status": "failed",
+          "failure_category": "quota_exhausted",
+          "error_type": "RuntimeError",
+          "error": "HTTP request failed: https://api.groq.com/openai/v1/chat/completions: HTTP status 413: 413 Client Error: Payload Too Large for url: https://api.groq.com/openai/v1/chat/completions; response={\"error\":{\"message\":\"Request too large for model `openai/gpt-oss-120b` in organization `org_01kxfxy383e72t9rgc2e5r3bja` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Requested 10594, please reduce your message size and try again. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing\",\"type\":\"tokens\",\"code\":\"rate_limit_exceeded\"}}",
+          "elapsed_ms": 49
+        }
+      ],
+      "context": {
+        "kind": "paper",
+        "record_ids": [
+          "r0",
+          "r1",
+          "r2",
+          "r3",
+          "r4",
+          "r5",
+          "r6",
+          "r7",
+          "r9",
+          "r10",
+          "r11",
+          "r12",
+          "r13",
+          "r14",
+          "r15",
+          "r17",
+          "r18",
+          "r20",
+          "r21",
+          "r22",
+          "r23",
+          "r24",
+          "r25",
+          "r26",
+          "r27",
+          "r28",
+          "r30",
+          "r31",
+          "r32",
+          "r34",
+          "r35",
+          "r36",
+          "r37",
+          "r38",
+          "r39",
+          "r40"
+        ]
+      }
+    },
+    {
+      "task": "relevance_compact_review",
+      "at": "2026-12-19T20:58:02+00:00",
+      "failure_category": "rate_limited",
+      "error": "All configured LLM attempts failed (rate_limited): quota_exhausted",
+      "attempts": [
+        {
+          "task": "relevance_compact_review",
+          "provider": "gemini",
+          "model": "",
+          "at": "2026-12-19T20:57:50+00:00",
+          "status": "skipped",
+          "failure_category": "authentication_failed",
+          "error": "authentication_failed"
+        },
+        {
+          "task": "relevance_compact_review",
+          "provider": "bigmodel",
+          "model": "glm-5.3-flash",
+          "retry_index": 0,
+          "at": "2026-12-19T20:57:50+00:00",
+          "system_chars": 2207,
+          "prompt_chars": 22925,
+          "status": "failed",
+          "failure_category": "rate_limited",
+          "error_type": "RuntimeError",
+          "error": "HTTP request failed: https://open.bigmodel.cn/api/paas/v4/chat/completions: HTTP status 429: retryable status 429; response={\"error\":{\"code\":\"1113\",\"message\":\"Insufficient balance or no resource package. Please recharge.\"}}",
+          "elapsed_ms": 657
+        },
+        {
+          "task": "relevance_compact_review",
+          "provider": "siliconflow",
+          "model": "",
+          "at": "2026-12-19T20:57:50+00:00",
+          "status": "skipped",
+          "failure_category": "cooldown",
+          "error": "timeout"
+        },
+        {
+          "task": "relevance_compact_review",
+          "provider": "mistral",
+          "model": "",
+          "at": "2026-12-19T20:57:50+00:00",
+          "status": "skipped",
+          "failure_category": "quota_exhausted",
+          "error": "quota_exhausted"
+        },
+        {
+          "task": "relevance_compact_review",
+          "provider": "deepseek",
+          "model": "",
+          "at": "2026-12-19T20:57:50+00:00",
+          "status": "skipped",
+          "failure_category": "quota_exhausted",
+          "error": "quota_exhausted"
+        },
+        {
+          "task": "relevance_compact_review",
+          "provider": "openrouter",
+          "model": "openrouter/free",
+          "retry_index": 0,
+          "at": "2026-12-19T20:57:50+00:00",
+          "system_chars": 2207,
+          "prompt_chars": 22925,
+          "status": "failed",
+          "failure_category": "empty_response",
+          "error_type": "LLMError",
+          "error": "openrouter returned empty content: {'id': 'gen-1797713870-08UdOPjMhVZW8wBsbWeG', 'object': 'chat.completion', 'created': 1797713870, 'model': 'nvidia/nemotron-3.5-lightning:free', 'provider': 'Nvidia', 'system_fingerprint': None, 'service_tier': None, 'choices': [{'index': 0, 'logprobs': None, 'finish_reason': 'length', 'native_finish_reason': 'length', 'message': {'role': 'assistant', 'content': None, 'refusal': None, 'reasoning': 'Here\\'s a thinking process:\\n\\n1. **Analyze User Input:**\\n - **Task:** Use compact Python-extracted evidence to assign decision codes (A, C, S, B, N, U) to records.\\n - **Kind:** paper\\n - **Scope:** Profile ID \"human_enterovirus\", topic [\"Human enteroviruses\", \"人肠道病毒\"], scope statement about non-polio human enteroviruses, especially EV-A71, EV-D68, CV-A6, CV-A16 and echoviruses. Target entities, disease entities, include, allowed, related_entities, hard_exc",
+          "elapsed_ms": 11225
+        },
+        {
+          "task": "relevance_compact_review",
+          "provider": "groq",
+          "model": "",
+          "at": "2026-12-19T20:58:02+00:00",
+          "status": "skipped",
+          "failure_category": "quota_exhausted",
+          "error": "quota_exhausted"
+        }
+      ],
+      "context": {
+        "kind": "paper",
+        "record_ids": [
+          "r0",
+          "r1",
+          "r2",
+          "r3",
+          "r4",
+          "r5",
+          "r6",
+          "r7",
+          "r9",
+          "r10",
+          "r11",
+          "r12",
+          "r13",
+          "r14",
+          "r15",
+          "r17",
+          "r18",
+          "r20"
+        ]
+      }
+    },
+    {
+      "task": "relevance_compact_review",
+      "at": "2026-12-19T20:58:06+00:00",
+      "failure_category": "empty_response",
+      "error": "All configured LLM attempts failed (empty_response): quota_exhausted",
+      "attempts": [
+        {
+          "task": "relevance_compact_review",
+          "provider": "gemini",
+          "model": "",
+          "at": "2026-12-19T20:58:02+00:00",
+          "status": "skipped",
+          "failure_category": "authentication_failed",
+          "error": "authentication_failed"
+        },
+        {
+          "task": "relevance_compact_review",
+          "provider": "bigmodel",
+          "model": "glm-5.3-flash",
+          "at": "2026-12-19T20:58:02+00:00",
+          "status": "skipped",
+          "failure_category": "model_cooldown",
+          "error": "model is temporarily cooling down"
+        },
+        {
+          "task": "relevance_compact_review",
+          "provider": "siliconflow",
+          "model": "",
+          "at": "2026-12-19T20:58:02+00:00",
+          "status": "skipped",
+          "failure_category": "cooldown",
+          "error": "timeout"
+        },
+        {
+          "task": "relevance_compact_review",
+          "provider": "mistral",
+          "model": "",
+          "at": "2026-12-19T20:58:02+00:00",
+          "status": "skipped",
+          "failure_category": "quota_exhausted",
+          "error": "quota_exhausted"
+        },
+        {
+          "task": "relevance_compact_review",
+          "provider": "deepseek",
+          "model": "",
+          "at": "2026-12-19T20:58:02+00:00",
+          "status": "skipped",
+          "failure_category": "quota_exhausted",
+          "error": "quota_exhausted"
+        },
+        {
+          "task": "relevance_compact_review",
+          "provider": "openrouter",
+          "model": "openrouter/free",
+          "retry_index": 0,
+          "at": "2026-12-19T20:58:02+00:00",
+          "system_chars": 2207,
+          "prompt_chars": 13729,
+          "status": "failed",
+          "failure_category": "empty_response",
+          "error_type": "LLMError",
+          "error": "openrouter returned empty content: {'id': 'gen-1797713882-vXtH91ZpxwqoaMvG9yoY', 'object': 'chat.completion', 'created': 1797713882, 'model': 'liquid/lfm-3-1.7b:free', 'provider': 'Liquid', 'system_fingerprint': None, 'service_tier': None, 'choices': [{'index': 0, 'logprobs': None, 'finish_reason': 'length', 'native_finish_reason': 'length', 'message': {'role': 'assistant', 'content': None, 'refusal': None, 'reasoning': 'We need to parse the task. The user gave a \"compact Python-extracted evidence\" and a JSON-like structure with fields: kind, task, etc. We must produce output as compact JSON only using exactly requested record IDs and decision schema.\\n\\nWe need to understand what is being asked: There\\'s a \"topic contract\" (the big description). It defines decision codes A, B, C, S, N, U. We have records list of several records (r0 to r9). Need to assign each? Or maybe we need to decide",
+          "elapsed_ms": 4377
+        },
+        {
+          "task": "relevance_compact_review",
+          "provider": "groq",
+          "model": "",
+          "at": "2026-12-19T20:58:06+00:00",
+          "status": "skipped",
+          "failure_category": "quota_exhausted",
+          "error": "quota_exhausted"
+        }
+      ],
+      "context": {
+        "kind": "paper",
+        "record_ids": [
+          "r0",
+          "r1",
+          "r2",
+          "r3",
+          "r4",
+          "r5",
+          "r6",
+          "r7",
+          "r9"
+        ]
+      }
+    },
+    {
+      "task": "relevance_compact_review",
+      "at": "2026-12-19T20:59:02+00:00",
+      "failure_category": "empty_response",
+      "error": "All configured LLM attempts failed (empty_response): quota_exhausted",
+      "attempts": [
+        {
+          "task": "relevance_compact_review",
+          "provider": "gemini",
+          "model": "",
+          "at": "2026-12-19T20:58:06+00:00",
+          "status": "skipped",
+          "failure_category": "authentication_failed",
+          "error": "authentication_failed"
+        },
+        {
+          "task": "relevance_compact_review",
+          "provider": "bigmodel",
+          "model": "glm-5.3-flash",
+          "at": "2026-12-19T20:58:06+00:00",
+          "status": "skipped",
+          "failure_category": "model_cooldown",
+          "error": "model is temporarily cooling down"
+        },
+        {
+          "task": "relevance_compact_review",
+          "provider": "siliconflow",
+          "model": "",
+          "at": "2026-12-19T20:58:06+00:00",
+          "status": "skipped",
+          "failure_category": "cooldown",
+          "error": "timeout"
+        },
+        {
+          "task": "relevance_compact_review",
+          "provider": "mistral",
+          "model": "",
+          "at": "2026-12-19T20:58:06+00:00",
+          "status": "skipped",
+          "failure_category": "quota_exhausted",
+          "error": "quota_exhausted"
+        },
+        {
+          "task": "relevance_compact_review",
+          "provider": "deepseek",
+          "model": "",
+          "at": "2026-12-19T20:58:06+00:00",
+          "status": "skipped",
+          "failure_category": "quota_exhausted",
+          "error": "quota_exhausted"
+        },
+        {
+          "task": "relevance_compact_review",
+          "provider": "openrouter",
+          "model": "openrouter/free",
+          "retry_index": 0,
+          "at": "2026-12-19T20:58:06+00:00",
+          "system_chars": 2207,
+          "prompt_chars": 8272,
+          "status": "failed",
+          "failure_category": "empty_response",
+          "error_type": "LLMError",
+          "error": "openrouter returned empty content: {'id': 'gen-1797713886-qXIyMsaJHeQdDTBxKGb4', 'object': 'chat.completion', 'created': 1797713886, 'model': 'recursive/flint-v1.1:free', 'provider': 'Recursive', 'system_fingerprint': None, 'service_tier': None, 'choices': [{'index': 0, 'logprobs': None, 'finish_reason': 'length', 'native_finish_reason': 'length', 'message': {'role': 'assistant', 'content': None, 'refusal': None, 'reasoning': 'Let me analyze each record carefully.\\n\\nTarget profile: human enteroviruses, non-polio, especially EV-A71, EV-D68, CV-A6, CV-A16, echoviruses. Target entities include: human enterovirus(s), non-polio enterovirus, EV-A71, enterovirus A71, EV-D68, enterovirus D68, coxsackievirus A6, CV-A6, coxsackievirus A16, CV-A16, echovirus, coxsackievirus B, enterovirus infection, aseptic meningitis, enteroviral meningitis. Allowed: EV-A71, enterovirus A71, EV-D68, enterovirus D",
+          "elapsed_ms": 56518
+        },
+        {
+          "task": "relevance_compact_review",
+          "provider": "groq",
+          "model": "",
+          "at": "2026-12-19T20:59:02+00:00",
+          "status": "skipped",
+          "failure_category": "quota_exhausted",
+          "error": "quota_exhausted"
+        }
+      ],
+      "context": {
+        "kind": "paper",
+        "record_ids": [
+          "r0",
+          "r1",
+          "r2",
+          "r3"
+        ]
+      }
+    }
+  ],
   "model_discovery": {
     "bigmodel": {
       "status": "discovered",
@@ -194,20 +970,24 @@
       "status": "discovered",
       "endpoint": "https://openrouter.ai/api/v1/models",
       "discovery_enabled": true,
-      "discovered_count": 14,
+      "discovered_count": 18,
       "discovered_models": [
         "openrouter/free",
         "liquid/lfm-3-1.7b:free",
         "google/gemma-4-26b-a4b-it:free",
         "google/gemma-4-31b-it:free",
-        "meta/muse-ember-1.1:free",
+        "z-ai/glm-5.3:free",
+        "~z-ai/glm-latest:free",
         "nvidia/nemotron-3-ultra-550b-a55b:free",
         "nvidia/nemotron-3.5-lightning:free",
         "nvidia/nemotron-3.5-super-vl:free",
+        "prime-intellect/intellect-4:free",
         "recursive/flint-v1.1:free",
+        "scaledown/toolcall-fast:free",
         "scaledown/toolcall:free",
         "~recursive/flint-latest:free",
         "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+        "google/lyria-4",
         "google/lyria-3-clip-preview",
         "google/lyria-3-pro-preview"
       ],
@@ -222,14 +1002,18 @@
         "liquid/lfm-3-1.7b:free",
         "google/gemma-4-26b-a4b-it:free",
         "google/gemma-4-31b-it:free",
-        "meta/muse-ember-1.1:free",
+        "z-ai/glm-5.3:free",
+        "~z-ai/glm-latest:free",
         "nvidia/nemotron-3-ultra-550b-a55b:free",
         "nvidia/nemotron-3.5-lightning:free",
         "nvidia/nemotron-3.5-super-vl:free",
+        "prime-intellect/intellect-4:free",
         "recursive/flint-v1.1:free",
+        "scaledown/toolcall-fast:free",
         "scaledown/toolcall:free",
         "~recursive/flint-latest:free",
         "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+        "google/lyria-4",
         "google/lyria-3-clip-preview",
         "google/lyria-3-pro-preview"
       ],
@@ -288,37 +1072,37 @@
       "provider": "gemini",
       "status": "authentication_failed",
       "disabled_reason": "authentication_failed",
-      "requests": 8,
+      "requests": 4,
       "successes": 0,
-      "failures": 8,
+      "failures": 4,
       "prompt_tokens": 0,
       "completion_tokens": 0,
       "total_tokens": 0,
       "models": {
         "gemini-3.5-flash-lite": {
-          "requests": 2,
-          "failures": 2,
+          "requests": 1,
+          "failures": 1,
           "last_failure_category": "authentication_failed",
           "status": "authentication_failed",
           "cooldown_remaining_seconds": 0
         },
         "gemini-3.1-flash-lite": {
-          "requests": 2,
-          "failures": 2,
+          "requests": 1,
+          "failures": 1,
           "last_failure_category": "authentication_failed",
           "status": "authentication_failed",
           "cooldown_remaining_seconds": 0
         },
         "gemini-2.5-flash-lite": {
-          "requests": 2,
-          "failures": 2,
+          "requests": 1,
+          "failures": 1,
           "last_failure_category": "authentication_failed",
           "status": "authentication_failed",
           "cooldown_remaining_seconds": 0
         },
         "gemini-3.5-flash": {
-          "requests": 2,
-          "failures": 2,
+          "requests": 1,
+          "failures": 1,
           "last_failure_category": "authentication_failed",
           "status": "authentication_failed",
           "cooldown_remaining_seconds": 0
@@ -328,7 +1112,7 @@
         "status": "not_supported"
       },
       "last_failure_category": "authentication_failed",
-      "last_failure_at": 1797146199.8755777,
+      "last_failure_at": 1797713340.4989512,
       "cooldown_remaining_seconds": 0
     },
     "groq": {
@@ -336,29 +1120,22 @@
       "provider": "groq",
       "status": "quota_exhausted",
       "disabled_reason": "quota_exhausted",
-      "requests": 6,
+      "requests": 4,
       "successes": 2,
-      "failures": 4,
-      "prompt_tokens": 238,
-      "completion_tokens": 156,
-      "total_tokens": 394,
+      "failures": 2,
+      "prompt_tokens": 2361,
+      "completion_tokens": 1064,
+      "total_tokens": 3425,
       "models": {
         "openai/gpt-oss-120b": {
           "status": "quota_exhausted",
-          "requests": 5,
+          "requests": 4,
           "successes": 2,
-          "prompt_tokens": 238,
-          "completion_tokens": 156,
-          "total_tokens": 394,
-          "failures": 3,
+          "prompt_tokens": 2361,
+          "completion_tokens": 1064,
+          "total_tokens": 3425,
+          "failures": 2,
           "last_failure_category": "quota_exhausted",
-          "cooldown_remaining_seconds": 0
-        },
-        "openai/gpt-oss-20b": {
-          "requests": 1,
-          "failures": 1,
-          "last_failure_category": "quota_exhausted",
-          "status": "quota_exhausted",
           "cooldown_remaining_seconds": 0
         }
       },
@@ -366,7 +1143,7 @@
         "status": "not_supported"
       },
       "last_failure_category": "quota_exhausted",
-      "last_failure_at": 1797147508.0738137,
+      "last_failure_at": 1797713870.160706,
       "cooldown_remaining_seconds": 0
     },
     "openrouter": {
@@ -374,30 +1151,30 @@
       "provider": "openrouter",
       "status": "healthy",
       "disabled_reason": "",
-      "requests": 52,
-      "successes": 3,
-      "failures": 49,
-      "prompt_tokens": 2773,
-      "completion_tokens": 1352,
-      "total_tokens": 4125,
+      "requests": 24,
+      "successes": 1,
+      "failures": 23,
+      "prompt_tokens": 32,
+      "completion_tokens": 104,
+      "total_tokens": 136,
       "models": {
         "openrouter/free": {
           "status": "failed",
-          "requests": 39,
-          "successes": 3,
-          "prompt_tokens": 2773,
-          "completion_tokens": 1352,
-          "total_tokens": 4125,
-          "failures": 36,
+          "requests": 19,
+          "successes": 1,
+          "prompt_tokens": 32,
+          "completion_tokens": 104,
+          "total_tokens": 136,
+          "failures": 18,
           "last_failure_category": "empty_response",
           "cooldown_remaining_seconds": 0
         },
         "liquid/lfm-3-1.7b:free": {
-          "requests": 13,
-          "failures": 13,
-          "last_failure_category": "empty_response",
-          "status": "failed",
-          "cooldown_remaining_seconds": 0
+          "requests": 5,
+          "failures": 5,
+          "last_failure_category": "rate_limited",
+          "status": "cooldown",
+          "cooldown_remaining_seconds": 58.0
         }
       },
       "account": {
@@ -409,8 +1186,8 @@
         "usage_weekly": 0,
         "usage_monthly": 0
       },
-      "last_failure_category": "empty_response",
-      "last_failure_at": 1797147620.9303184,
+      "last_failure_category": "rate_limited",
+      "last_failure_at": 1797716589.5618331,
       "cooldown_remaining_seconds": 0
     },
     "mistral": {
@@ -418,23 +1195,23 @@
       "provider": "mistral",
       "status": "quota_exhausted",
       "disabled_reason": "quota_exhausted",
-      "requests": 4,
+      "requests": 2,
       "successes": 0,
-      "failures": 4,
+      "failures": 2,
       "prompt_tokens": 0,
       "completion_tokens": 0,
       "total_tokens": 0,
       "models": {
         "mistral-small-latest": {
-          "requests": 2,
-          "failures": 2,
+          "requests": 1,
+          "failures": 1,
           "last_failure_category": "quota_exhausted",
           "status": "quota_exhausted",
           "cooldown_remaining_seconds": 0
         },
         "mistral-small-2603": {
-          "requests": 2,
-          "failures": 2,
+          "requests": 1,
+          "failures": 1,
           "last_failure_category": "quota_exhausted",
           "status": "quota_exhausted",
           "cooldown_remaining_seconds": 0
@@ -444,7 +1221,7 @@
         "status": "not_supported"
       },
       "last_failure_category": "quota_exhausted",
-      "last_failure_at": 1797146202.7429938,
+      "last_failure_at": 1797713343.4426458,
       "cooldown_remaining_seconds": 0
     },
     "siliconflow": {
@@ -452,32 +1229,32 @@
       "provider": "siliconflow",
       "status": "healthy",
       "disabled_reason": "",
-      "requests": 197,
-      "successes": 161,
-      "failures": 36,
-      "prompt_tokens": 494911,
-      "completion_tokens": 72338,
-      "total_tokens": 567249,
+      "requests": 70,
+      "successes": 55,
+      "failures": 15,
+      "prompt_tokens": 166715,
+      "completion_tokens": 25233,
+      "total_tokens": 191948,
       "models": {
         "Qwen/Qwen3-8B": {
           "status": "failed",
-          "requests": 175,
-          "successes": 151,
-          "prompt_tokens": 460265,
-          "completion_tokens": 66172,
-          "total_tokens": 526437,
-          "failures": 24,
+          "requests": 62,
+          "successes": 52,
+          "prompt_tokens": 155374,
+          "completion_tokens": 23538,
+          "total_tokens": 178912,
+          "failures": 10,
           "last_failure_category": "validation_failed",
           "cooldown_remaining_seconds": 0
         },
         "LoRA/Qwen/Qwen2.5-7B-Instruct": {
           "status": "failed",
-          "requests": 22,
-          "successes": 10,
-          "prompt_tokens": 34646,
-          "completion_tokens": 6166,
-          "total_tokens": 40812,
-          "failures": 12,
+          "requests": 8,
+          "successes": 3,
+          "prompt_tokens": 11341,
+          "completion_tokens": 1695,
+          "total_tokens": 13036,
+          "failures": 5,
           "last_failure_category": "validation_failed",
           "cooldown_remaining_seconds": 0
         }
@@ -488,7 +1265,7 @@
         "error": "HTTP request failed: https://api.siliconflow.cn/v1/user/info: HTTP status 410: 410 Client Error: Gone for url: https://api.siliconflow.cn/v1/user/info; response={\"code\":20092,\"message\":\"This endpoint is deprecated and is no longer available.\",\"data\":null}"
       },
       "last_failure_category": "validation_failed",
-      "last_failure_at": 1797147541.2575078,
+      "last_failure_at": 1797716576.3182416,
       "cooldown_remaining_seconds": 0
     },
     "bigmodel": {
@@ -496,33 +1273,33 @@
       "provider": "bigmodel",
       "status": "healthy",
       "disabled_reason": "",
-      "requests": 129,
+      "requests": 47,
       "successes": 0,
-      "failures": 129,
+      "failures": 47,
       "prompt_tokens": 0,
       "completion_tokens": 0,
       "total_tokens": 0,
       "models": {
         "glm-5.3-flash": {
-          "requests": 82,
-          "failures": 82,
+          "requests": 30,
+          "failures": 30,
           "last_failure_category": "rate_limited",
           "status": "cooldown",
-          "cooldown_remaining_seconds": 0
+          "cooldown_remaining_seconds": 11.4
         },
         "glm-5.3-flashx": {
-          "requests": 47,
-          "failures": 47,
+          "requests": 17,
+          "failures": 17,
           "last_failure_category": "rate_limited",
           "status": "cooldown",
-          "cooldown_remaining_seconds": 0
+          "cooldown_remaining_seconds": 11.8
         }
       },
       "account": {
         "status": "not_supported"
       },
       "last_failure_category": "rate_limited",
-      "last_failure_at": 1797147509.2388828,
+      "last_failure_at": 1797716543.4194584,
       "cooldown_remaining_seconds": 0
     },
     "deepseek": {
@@ -530,23 +1307,23 @@
       "provider": "deepseek",
       "status": "quota_exhausted",
       "disabled_reason": "quota_exhausted",
-      "requests": 4,
+      "requests": 2,
       "successes": 0,
-      "failures": 4,
+      "failures": 2,
       "prompt_tokens": 0,
       "completion_tokens": 0,
       "total_tokens": 0,
       "models": {
         "deepseek-flash": {
-          "requests": 2,
-          "failures": 2,
+          "requests": 1,
+          "failures": 1,
           "last_failure_category": "quota_exhausted",
           "status": "quota_exhausted",
           "cooldown_remaining_seconds": 0
         },
         "deepseek-v4-pro": {
-          "requests": 2,
-          "failures": 2,
+          "requests": 1,
+          "failures": 1,
           "last_failure_category": "quota_exhausted",
           "status": "quota_exhausted",
           "cooldown_remaining_seconds": 0
@@ -569,7 +1346,7 @@
         ]
       },
       "last_failure_category": "quota_exhausted",
-      "last_failure_at": 1797146207.3998384,
+      "last_failure_at": 1797713350.4487653,
       "cooldown_remaining_seconds": 0
     }
   }
